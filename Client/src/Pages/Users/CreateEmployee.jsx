@@ -1,17 +1,18 @@
-import React, { useState, useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { createEmployee } from "../../redux/action/user";
+import { PiNotepad, PiXLight } from "react-icons/pi";
 import {
-  Divider,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
   Slide,
-  DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { validateField, validateForm, isFormValid } from "../../utils/validation";
+
+import { createEmployee } from "@/redux/action/user";
+import { isFormValid, validateField, validateForm } from "@/utils/validation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -29,7 +30,13 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
     phone: "",
     email: "",
   };
-  const requiredFields = ["firstName", "lastName", "username", "password", "phone"];
+  const requiredFields = [
+    "firstName",
+    "lastName",
+    "username",
+    "password",
+    "phone",
+  ];
   const allFields = [...requiredFields, "email"];
 
   //////////////////////////////////////// STATES /////////////////////////////////////
@@ -38,7 +45,7 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
   const [touched, setTouched] = useState({});
 
   //////////////////////////////////////// FUNCTIONS /////////////////////////////////////
-  
+
   // Validate a single field and update errors state
   const validateSingleField = useCallback((field, value) => {
     const error = validateField(field, value);
@@ -57,19 +64,22 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // Mark all fields as touched
-    const allTouched = allFields.reduce((acc, field) => ({ ...acc, [field]: true }), {});
+    const allTouched = allFields.reduce(
+      (acc, field) => ({ ...acc, [field]: true }),
+      {}
+    );
     setTouched(allTouched);
-    
+
     // Validate all fields
     const formErrors = validateForm(employeeData, allFields);
     setErrors(formErrors);
-    
+
     if (!isFormValid(formErrors)) {
       return;
     }
-    
+
     dispatch(createEmployee(employeeData, setOpen));
     setEmployeeData(initialEmployeeState);
     setErrors({});
@@ -78,7 +88,7 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
 
   const handleChange = (field, value) => {
     setEmployeeData((prev) => ({ ...prev, [field]: value }));
-    
+
     // Validate field in real-time if it has been touched
     if (touched[field]) {
       validateSingleField(field, value);
@@ -128,13 +138,17 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
             <table className="mt-4">
               <tbody>
                 <tr>
-                  <td className="pb-4 text-lg">First Name <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    First Name <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
                       fullWidth
                       value={employeeData.firstName}
-                      onChange={(e) => handleChange("firstName", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("firstName", e.target.value)
+                      }
                       onBlur={() => handleBlur("firstName")}
                       error={hasError("firstName")}
                       helperText={hasError("firstName") ? errors.firstName : ""}
@@ -143,7 +157,9 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="pb-4 text-lg">Last Name <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    Last Name <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
@@ -158,7 +174,9 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="pb-4 text-lg">Username <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    Username <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
@@ -167,7 +185,11 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                       onChange={(e) => handleChange("username", e.target.value)}
                       onBlur={() => handleBlur("username")}
                       error={hasError("username")}
-                      helperText={hasError("username") ? errors.username : "Letters, numbers, underscores only"}
+                      helperText={
+                        hasError("username")
+                          ? errors.username
+                          : "Letters, numbers, underscores only"
+                      }
                       placeholder="Enter username"
                     />
                   </td>
@@ -189,7 +211,9 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="flex items-start pt-2 text-lg">Password <span className="text-red-500">*</span></td>
+                  <td className="flex items-start pt-2 text-lg">
+                    Password <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       type="password"
@@ -199,13 +223,19 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                       size="small"
                       fullWidth
                       error={hasError("password")}
-                      helperText={hasError("password") ? errors.password : "Min 8 chars, uppercase, lowercase, number"}
+                      helperText={
+                        hasError("password")
+                          ? errors.password
+                          : "Min 8 chars, uppercase, lowercase, number"
+                      }
                       placeholder="Enter password"
                     />
                   </td>
                 </tr>
                 <tr>
-                  <td className="flex items-start pt-2 text-lg">Phone <span className="text-red-500">*</span></td>
+                  <td className="flex items-start pt-2 text-lg">
+                    Phone <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       type="tel"
@@ -215,7 +245,9 @@ const CreateEmployee = ({ open, setOpen, scroll }) => {
                       onBlur={() => handleBlur("phone")}
                       fullWidth
                       error={hasError("phone")}
-                      helperText={hasError("phone") ? errors.phone : "10-15 digits"}
+                      helperText={
+                        hasError("phone") ? errors.phone : "10-15 digits"
+                      }
                       placeholder="Enter phone number"
                     />
                   </td>

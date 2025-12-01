@@ -1,52 +1,51 @@
 import React, { useEffect, useState } from "react";
-import { Drawer, Button, TextField, Autocomplete,  } from "@mui/material";
-import { Close } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
-import { filterInventory } from "../../../redux/action/inventory";
-import { FiFilter } from "react-icons/fi";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../../constant";
-import { DatePicker, DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { Drawer, TextField, Autocomplete } from "@mui/material";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { getProjects } from "../../../redux/action/project";
-import { Loader } from "../../../utils";
-import { filterInventoryReducer } from "../../../redux/reducer/inventory";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { filterInventoryReducer } from "@/redux/reducer/inventory";
+import { getProjects } from "@/redux/action/project";
+
+import { pakistanCities } from "@/constants";
 
 const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
-
   //////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////////
   const dispatch = useDispatch();
-  const { projects, isFetching: projectsFetching } = useSelector(state => state.project)
+  const { projects, isFetching: projectsFetching } = useSelector(
+    (state) => state.project
+  );
   const initialFilterState = {
-    sellerCity: '',
-    startingDate: '',
-    endingDate: '',
-    minPrice: '',
-    maxPrice: '',
-    status: '',
-    project: ''
-  }
+    sellerCity: "",
+    startingDate: "",
+    endingDate: "",
+    minPrice: "",
+    maxPrice: "",
+    status: "",
+    project: "",
+  };
 
   //////////////////////////////////////////// STATES /////////////////////////////////////////////////////
   const [filters, setFilters] = useState(initialFilterState);
 
   //////////////////////////////////////////// USE EFFECTS /////////////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getProjects())
-  }, [])
+    dispatch(getProjects());
+  }, []);
 
   //////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////
   const handleChange = (field, value) => {
-    setFilters((pre) => ({ ...pre, [field]: value, }));
+    setFilters((pre) => ({ ...pre, [field]: value }));
   };
 
   const handleFilter = () => {
-    dispatch(filterInventoryReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
+    dispatch(filterInventoryReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
+  };
 
   const handleClose = () => {
     setFilters(initialFilterState);
@@ -55,7 +54,10 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-      <div className="font-primary" style={{ minWidth: "50vh", maxWidth: "60vh" }}>
+      <div
+        className="font-primary"
+        style={{ minWidth: "50vh", maxWidth: "60vh" }}
+      >
         <div className="flex justify-between items-center h-[10vh] bg-[#20aee3] p-5 text-white font-thin">
           <div className="flex items-center text-[25px] gap-2">
             <PiFunnelLight className="text-[25px]" />
@@ -74,7 +76,12 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             onSelect={(e) => handleChange("sellerCity", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} fullWidth label="Seller City" value={filters.sellerCity} />
+              <TextField
+                {...params}
+                fullWidth
+                label="Seller City"
+                value={filters.sellerCity}
+              />
             )}
           />
 
@@ -85,7 +92,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
                       label="Starting"
                       value={filters.startingDate}
                       onChange={(date) => handleChange("startingDate", date.$d)}
@@ -134,16 +143,19 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             </div>
           </div>
 
-
           <Autocomplete
             size="small"
             disablePortal={false}
             options={projects}
             value={filters.project}
-            getOptionLabel={(project) => project.title ? project.title : project}
-            onChange={(e, project) => handleChange('project', project.title)}
+            getOptionLabel={(project) =>
+              project.title ? project.title : project
+            }
+            onChange={(e, project) => handleChange("project", project.title)}
             className="w-full"
-            renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+            renderInput={(params) => (
+              <TextField {...params} autoComplete="false" fullWidth />
+            )}
           />
 
           <Autocomplete
@@ -153,19 +165,23 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             options={["sold", "unsold", "underProcess"]}
             onSelect={(e) => handleChange("status", e.target.value)}
             className="w-full"
-            renderInput={(params) => <TextField {...params} fullWidth label="Status" />}
+            renderInput={(params) => (
+              <TextField {...params} fullWidth label="Status" />
+            )}
           />
 
           <div className="flex gap-4 justify-end">
             <button
               className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-              onClick={handleClose}>
+              onClick={handleClose}
+            >
               Cancel
             </button>
             <button
               className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
               onClick={handleFilter}
-              autoFocus>
+              autoFocus
+            >
               Apply Filters
             </button>
           </div>

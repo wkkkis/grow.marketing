@@ -25,7 +25,7 @@ export { default as AllFollowUps } from "./Leads/AllFollowUps/AllFollowUps";
 export { default as ForgotPassword } from "./Auth/ForgotPassword";
 export { default as InputCode } from "./Auth/InputCode";
 export { default as ResetPassword } from "./Auth/ResetPassword";
-export { default as Transcript } from './Transcript/Transcript'
-export { default as Inventories } from './Inventory/Inventories/Inventory'
-export { default as Societies } from './Inventory/Societies/Societies'
-export { default as Projects } from './Inventory/Projects/Projects'
+export { default as Transcript } from "./Transcript/Transcript";
+export { default as Inventories } from "./Inventory/Inventories/Inventory";
+export { default as Societies } from "./Inventory/Societies/Societies";
+export { default as Projects } from "./Inventory/Projects/Projects";

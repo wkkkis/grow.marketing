@@ -1,71 +1,68 @@
-import React, { useState, useEffect } from "react";
-import { Drawer, Button, TextField, Autocomplete, MenuItem, Select } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { filterTask } from "../../redux/action/task";
-import { FiFilter } from "react-icons/fi";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../constant";
-import { DatePicker, DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { filterTaskReducer } from "../../redux/reducer/task";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+import { Drawer, MenuItem, Select } from "@mui/material";
+
+import { filterTaskReducer } from "@/redux/reducer/task";
 
 const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
   ///////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
   const dispatch = useDispatch();
-  const { tasks } = useSelector(state => state.task)
+  const { tasks } = useSelector((state) => state.task);
   const initialFilterState = {
-    completedTask: '',
-    startingCompletedTaskDate: '',
-    endingCompletedTaskDate: '',
-    completedTaskStatus: '',
-    newTask: '',
-    startingNewTaskDeadline: '',
-    endingNewTaskDeadline: '',
-  }
+    completedTask: "",
+    startingCompletedTaskDate: "",
+    endingCompletedTaskDate: "",
+    completedTaskStatus: "",
+    newTask: "",
+    startingNewTaskDeadline: "",
+    endingNewTaskDeadline: "",
+  };
 
   ///////////////////////////////////////////// STATES ////////////////////////////////////////////////////
   const [filters, setFilters] = useState(initialFilterState);
 
   ///////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////
   const handleChange = (field, value) => {
-    setFilters((pre) => ({ ...pre, [field]: value, }));
+    setFilters((pre) => ({ ...pre, [field]: value }));
   };
 
   const handleFilter = () => {
-    dispatch(filterTaskReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
+    dispatch(filterTaskReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
+  };
 
   const completedTasks = [
-    { title: "New", value: 'new' },
-    { title: "Sent Availablity List", value: 'sentAvailablityList' },
-    { title: "Site Visit", value: 'siteVisit' },
-    { title: "Token Recieved", value: 'tokenRecieved' },
-    { title: "Closed (Won", value: 'closedWon' },
-    { title: "Closed (Lost", value: 'closedLost' },
-    { title: "Followed Up (Call", value: 'followedUpCall' },
-    { title: "Followed Up (Email", value: 'followedUpEmail' },
-    { title: "Contacted Client (Call", value: 'contactedCall' },
-    { title: "Contacted Client (Call Attempt)", value: 'contactedCallAttempt' },
+    { title: "New", value: "new" },
+    { title: "Sent Availablity List", value: "sentAvailablityList" },
+    { title: "Site Visit", value: "siteVisit" },
+    { title: "Token Recieved", value: "tokenRecieved" },
+    { title: "Closed (Won", value: "closedWon" },
+    { title: "Closed (Lost", value: "closedLost" },
+    { title: "Followed Up (Call", value: "followedUpCall" },
+    { title: "Followed Up (Email", value: "followedUpEmail" },
+    { title: "Contacted Client (Call", value: "contactedCall" },
+    { title: "Contacted Client (Call Attempt)", value: "contactedCallAttempt" },
   ];
   const newTasks = [
-    { title: "Do Nothing", value: 'doNothing' },
-    { title: "Contact Client", value: 'contactClient' },
-    { title: "Sent Availablity List", value: 'sentAvailablityList' },
-    { title: "Follow Up", value: 'followUp' },
-    { title: "Arrange Meeting", value: 'arrangeMeeting' },
-    { title: "Push Meeting", value: 'pushMeeting' },
-    { title: "Meet Client", value: 'meetClient' },
-    { title: "Sign Agreement", value: 'signAgreement' },
-    { title: "Recieve Token", value: 'recieveToken' },
+    { title: "Do Nothing", value: "doNothing" },
+    { title: "Contact Client", value: "contactClient" },
+    { title: "Sent Availablity List", value: "sentAvailablityList" },
+    { title: "Follow Up", value: "followUp" },
+    { title: "Arrange Meeting", value: "arrangeMeeting" },
+    { title: "Push Meeting", value: "pushMeeting" },
+    { title: "Meet Client", value: "meetClient" },
+    { title: "Sign Agreement", value: "signAgreement" },
+    { title: "Recieve Token", value: "recieveToken" },
   ];
   const demoStatus = [
-    { title: "Successfull", value: 'successfull' },
-    { title: "Unsuccessfull", value: 'unsuccessfull' },
+    { title: "Successfull", value: "successfull" },
+    { title: "Unsuccessfull", value: "unsuccessfull" },
   ];
 
   return (
@@ -81,7 +78,6 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
           </div>
         </div>
         <div className="p-4 flex flex-col gap-4">
-
           {/* Completed Task */}
           <div className="flex flex-col">
             <div>Completed Task : </div>
@@ -89,11 +85,13 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
               fullWidth
               size="small"
               value={filters.completedTask}
-              onChange={(e) => handleChange('completedTask', e.target.value)}
+              onChange={(e) => handleChange("completedTask", e.target.value)}
             >
               <MenuItem value="">None</MenuItem>
               <MenuItem value="new">New</MenuItem>
-              <MenuItem value="sentAvailablityList">Sent Availablity List</MenuItem>
+              <MenuItem value="sentAvailablityList">
+                Sent Availablity List
+              </MenuItem>
               <MenuItem value="siteVisit">Site Visit</MenuItem>
               <MenuItem value="tokenRecieved">Token Recieved</MenuItem>
               <MenuItem value="closedWon">Closed (Won)</MenuItem>
@@ -104,7 +102,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
               <MenuItem value="contactedCallAttempt">
                 Contacted Client (Call Attempt)
               </MenuItem>
-              <MenuItem value="ContactedEmail">Contacted Client (Email)</MenuItem>
+              <MenuItem value="ContactedEmail">
+                Contacted Client (Email)
+              </MenuItem>
               <MenuItem value="MeetingDone">Meeting (Done)</MenuItem>
               <MenuItem value="MeetingAttempt">Meeting (Attempt)</MenuItem>
             </Select>
@@ -118,7 +118,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
               fullWidth
               size="small"
               value={filters.completedTaskStatus}
-              onChange={(e) => handleChange('completedTaskStatus', e.target.value)}
+              onChange={(e) =>
+                handleChange("completedTaskStatus", e.target.value)
+              }
             >
               <MenuItem value="">None</MenuItem>
               <MenuItem value="successful">Successful</MenuItem>
@@ -134,8 +136,12 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
-                      onChange={(date) => handleChange("startingCompletedTaskDate", date.$d)}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
+                      onChange={(date) =>
+                        handleChange("startingCompletedTaskDate", date.$d)
+                      }
                       label="From"
                     />
                   </DemoContainer>
@@ -147,7 +153,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
                       className="w-3/6"
-                      onChange={(date) => handleChange("endingCompletedTaskDate", date.$d)}
+                      onChange={(date) =>
+                        handleChange("endingCompletedTaskDate", date.$d)
+                      }
                       label="To"
                       slotProps={{ textField: { size: "small" } }}
                     />
@@ -164,12 +172,14 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
               fullWidth
               size="small"
               value={filters.newTask}
-              onChange={(e) => handleChange('newTask', e.target.value)}
+              onChange={(e) => handleChange("newTask", e.target.value)}
             >
               <MenuItem value="">None</MenuItem>
               <MenuItem value="doNothing">Do Nothing</MenuItem>
               <MenuItem value="contactClient">Contact Client</MenuItem>
-              <MenuItem value="sentAvailablityList">Sent Availablity List</MenuItem>
+              <MenuItem value="sentAvailablityList">
+                Sent Availablity List
+              </MenuItem>
               <MenuItem value="followUp">Follow Up</MenuItem>
               <MenuItem value="arrangeMeeting">Arrange Meeting</MenuItem>
               <MenuItem value="pushMeeting">Push Meeting</MenuItem>
@@ -187,8 +197,12 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
-                      onChange={(date) => handleChange("startingNewTaskDeadline", date.$d)}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
+                      onChange={(date) =>
+                        handleChange("startingNewTaskDeadline", date.$d)
+                      }
                       label="From"
                     />
                   </DemoContainer>
@@ -200,7 +214,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
                       className="w-3/6"
-                      onChange={(date) => handleChange("endingNewTaskDeadline", date.$d)}
+                      onChange={(date) =>
+                        handleChange("endingNewTaskDeadline", date.$d)
+                      }
                       label="To"
                       slotProps={{ textField: { size: "small" } }}
                     />
@@ -214,13 +230,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             <button
               variant="contained"
               onClick={() => setFilters(initialFilterState)}
-              className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+              className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+            >
               Reset
             </button>
             <button
               variant="contained"
               className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
-              onClick={handleFilter}>
+              onClick={handleFilter}
+            >
               Apply Filters
             </button>
           </div>

@@ -1,15 +1,16 @@
 import { useEffect } from "react";
-import LedgerTopbar from "./LedgerTopbar";
-import { Table } from "../../../Components";
-import { format } from "timeago.js";
-import LedgerSalesTopbar from "./LedgerSalesTopbar";
-import { Tooltip } from "@mui/material";
-import { PiDownloadSimpleLight, PiTrashLight } from "react-icons/pi";
-import { useLocation, useParams } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { getLeadSales } from "../../../redux/action/sale";
-import { getLeadCashbooks } from "../../../redux/action/cashbook";
-import { getLead } from "../../../redux/action/lead";
+import { useLocation, useParams } from "react-router-dom";
+import { Tooltip } from "@mui/material";
+
+import LedgerSalesTopbar from "./LedgerSalesTopbar";
+import LedgerTopbar from "./LedgerTopbar";
+
+import { Table } from "@/Components";
+
+import { getLeadCashbooks } from "@/redux/action/cashbook";
+import { getLeadSales } from "@/redux/action/sale";
+import { getLead } from "@/redux/action/lead";
 
 const Ledger = () => {
   /////////////////////////////////////////// VARIABLES ////////////////////////////////////////////
@@ -44,7 +45,7 @@ const Ledger = () => {
       headerClassName: "super-app-theme--header",
       width: 120,
       renderCell: (params) => {
-        <Tooltip >
+        <Tooltip>
           <div className="font-primary capitalize">{params.row.staff}</div>
         </Tooltip>;
       },
@@ -82,7 +83,9 @@ const Ledger = () => {
       headerClassName: "super-app-theme--header",
       width: 140,
       renderCell: (params) => {
-        <div className="font-primary">{params.row.net - params.row.received}</div>;
+        <div className="font-primary">
+          {params.row.net - params.row.received}
+        </div>;
       },
     },
     {
@@ -139,7 +142,14 @@ const Ledger = () => {
       headerClassName: "super-app-theme--header",
       width: 170,
       renderCell: (params) => {
-        <div style={{ fontFamily: "'Montserrat', sans-serif", textTransform: "capitalize" }}>{params.row.top}</div>;
+        <div
+          style={{
+            fontFamily: "'Montserrat', sans-serif",
+            textTransform: "capitalize",
+          }}
+        >
+          {params.row.top}
+        </div>;
       },
     },
     {
@@ -148,7 +158,14 @@ const Ledger = () => {
       headerClassName: "super-app-theme--header",
       width: 140,
       renderCell: (params) => {
-        <div style={{ fontFamily: "'Montserrat', sans-serif", textTransform: "capitalize" }}>{params.row.amount}</div>;
+        <div
+          style={{
+            fontFamily: "'Montserrat', sans-serif",
+            textTransform: "capitalize",
+          }}
+        >
+          {params.row.amount}
+        </div>;
       },
     },
     {
@@ -185,7 +202,12 @@ const Ledger = () => {
       />
 
       <LedgerSalesTopbar />
-      <Table rows={sales} isFetching={salesFetching} columns={SalesColumns} rowsPerPage={10} />
+      <Table
+        rows={sales}
+        isFetching={salesFetching}
+        columns={SalesColumns}
+        rowsPerPage={10}
+      />
     </div>
   );
 };

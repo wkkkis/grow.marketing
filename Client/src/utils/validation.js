@@ -23,14 +23,16 @@ export const validationRules = {
     minLength: 3,
     maxLength: 20,
     pattern: /^[a-zA-Z0-9_]+$/,
-    patternMessage: "Username can only contain letters, numbers, and underscores",
+    patternMessage:
+      "Username can only contain letters, numbers, and underscores",
   },
   password: {
     required: true,
     minLength: 8,
     maxLength: 50,
     pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
-    patternMessage: "Password must contain at least one uppercase, one lowercase, and one number",
+    patternMessage:
+      "Password must contain at least one uppercase, one lowercase, and one number",
   },
   phone: {
     required: true,
@@ -73,7 +75,7 @@ export const validationRules = {
  */
 export const validateField = (fieldName, value, customRules = {}) => {
   const rules = { ...validationRules[fieldName], ...customRules };
-  
+
   if (!rules) return "";
 
   const trimmedValue = value?.toString().trim() || "";
@@ -90,17 +92,23 @@ export const validateField = (fieldName, value, customRules = {}) => {
 
   // Check min length
   if (rules.minLength && trimmedValue.length < rules.minLength) {
-    return `${formatFieldName(fieldName)} must be at least ${rules.minLength} characters`;
+    return `${formatFieldName(fieldName)} must be at least ${
+      rules.minLength
+    } characters`;
   }
 
   // Check max length
   if (rules.maxLength && trimmedValue.length > rules.maxLength) {
-    return `${formatFieldName(fieldName)} must be less than ${rules.maxLength} characters`;
+    return `${formatFieldName(fieldName)} must be less than ${
+      rules.maxLength
+    } characters`;
   }
 
   // Check pattern
   if (rules.pattern && !rules.pattern.test(trimmedValue)) {
-    return rules.patternMessage || `${formatFieldName(fieldName)} format is invalid`;
+    return (
+      rules.patternMessage || `${formatFieldName(fieldName)} format is invalid`
+    );
   }
 
   return "";
@@ -114,7 +122,7 @@ export const validateField = (fieldName, value, customRules = {}) => {
  */
 export const validateForm = (formData, fields) => {
   const errors = {};
-  
+
   fields.forEach((field) => {
     const error = validateField(field, formData[field]);
     if (error) {
@@ -152,4 +160,3 @@ export default {
   isFormValid,
   validationRules,
 };
-

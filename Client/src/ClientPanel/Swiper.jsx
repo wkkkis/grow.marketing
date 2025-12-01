@@ -1,16 +1,11 @@
-import React, { useRef, useState } from 'react';
-// Import Swiper React components
-import { Swiper, SwiperSlide } from 'swiper/react';
+import React from "react";
+import { Keyboard, Pagination, Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import "swiper/css";
 
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-
-import './style.css';
-
-// import required modules
-import { Keyboard, Pagination, Navigation } from 'swiper/modules';
+import "./style.css";
 
 const App = (leadImages) => {
   return (
@@ -36,6 +31,6 @@ const App = (leadImages) => {
       </Swiper>
     </>
   );
-}
+};
 
 export default App;

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { PiNotepad, PiXLight } from "react-icons/pi";
 import {
   Divider,
   Dialog,
@@ -8,10 +10,8 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { useDispatch, useSelector } from "react-redux";
-import { getDeduction, getDeductions, updateDeduction } from "../../redux/action/deduction";
-import { getDeductionsReducer } from "../../redux/reducer/deduction";
+
+import { getDeduction, updateDeduction } from "@/redux/action/deduction";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -35,7 +35,7 @@ const SetDeductions = ({ open, setOpen }) => {
   useEffect(() => {
     dispatch(getDeduction());
   }, []);
-  
+
   useEffect(() => {
     setDeductionsData(currentDeduction);
   }, [currentDeduction]);
@@ -54,7 +54,7 @@ const SetDeductions = ({ open, setOpen }) => {
   const handleSubmit = () => {
     dispatch(updateDeduction(deductionsData._id, deductionsData));
     setOpen(false);
-  }
+  };
 
   return (
     <div>
@@ -65,7 +65,8 @@ const SetDeductions = ({ open, setOpen }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="sm"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Set Deduction Amounts</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -84,7 +85,9 @@ const SetDeductions = ({ open, setOpen }) => {
                 <td className="pb-4 text-lg">Late Arrivals </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("lateArrivals", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("lateArrivals", e.target.value)
+                    }
                     value={deductionsData?.lateArrivals}
                     name="lateArrivals"
                     size="small"
@@ -130,13 +133,15 @@ const SetDeductions = ({ open, setOpen }) => {
             onClick={handleClose}
             variant="contained"
             type="reset"
-            className="bg-[#d7d7d7] px-4 font-primary py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] transition-all">
+            className="bg-[#d7d7d7] px-4 font-primary py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] transition-all"
+          >
             Cancel
           </button>
           <button
-          onClick={handleSubmit}
+            onClick={handleSubmit}
             variant="contained"
-            className="bg-primary-red px-4 py-2 font-primary rounded-lg text-white mt-4 hover:bg-red-400">
+            className="bg-primary-red px-4 py-2 font-primary rounded-lg text-white mt-4 hover:bg-red-400"
+          >
             Submit
           </button>
         </DialogActions>

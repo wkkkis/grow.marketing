@@ -1,9 +1,9 @@
 import React from "react";
-import Cards from "./Cards";
+
 import Carousel from "./Carousel";
+import Cards from "./Cards";
 
 const Home = () => {
-
   return (
     <div className="h-screen">
       <Cards />

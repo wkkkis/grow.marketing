@@ -1,23 +1,26 @@
 import React, { useEffect, useState } from "react";
-import { Table } from "../../Components";
-import Topbar from "./Topbar";
 import { useDispatch, useSelector } from "react-redux";
-import { getSales, getEmployeeSales } from "../../redux/action/sale";
-import { DeleteOutline, EditOutlined } from "@mui/icons-material";
-import { Tooltip } from "@mui/material";
-import EditModal from "./EditModal";
-import DeleteModal from "./DeleteModal";
 import { PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
+import { Tooltip } from "@mui/material";
 import { CiEdit } from "react-icons/ci";
-import FilterDrawer from "./Filter";
-import { getSaleReducer, getSalesReducer } from "../../redux/reducer/sale";
 import moment from "moment";
+
+import DeleteModal from "./DeleteModal";
+import FilterDrawer from "./Filter";
+import EditModal from "./EditModal";
+import Topbar from "./Topbar";
+
+import { Table } from "@/Components";
+
+import { getSaleReducer, getSalesReducer } from "@/redux/reducer/sale";
+import { getSales, getEmployeeSales } from "@/redux/action/sale";
 
 function Sales() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const dispatch = useDispatch();
-  const { sales, allSales, isFetching, error } = useSelector((state) => state.sale);
+  const { sales, allSales, isFetching, error } = useSelector(
+    (state) => state.sale
+  );
   const { loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
@@ -45,7 +48,11 @@ function Sales() {
       headerClassName: "super-app-theme--header",
       headerName: "Profit",
       width: 150,
-      renderCell: (params) => <div className="font-primary">{params.row.net - params.row.received}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">
+          {params.row.net - params.row.received}
+        </div>
+      ),
     },
     {
       field: "createdAt",
@@ -53,7 +60,9 @@ function Sales() {
       headerName: "Created At",
       width: 150,
       renderCell: (params) => (
-        <div className="font-primary">{moment(params.row?.createdAt).format("DD-MM-YYYY")}</div>
+        <div className="font-primary">
+          {moment(params.row?.createdAt).format("DD-MM-YYYY")}
+        </div>
       ),
     },
     {
@@ -61,14 +70,18 @@ function Sales() {
       headerClassName: "super-app-theme--header",
       headerName: "Net Worth",
       width: 140,
-      renderCell: (params) => <div className="font-primary">{(params.row.net).toLocaleString()}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.net.toLocaleString()}</div>
+      ),
     },
     {
       field: "received",
       headerClassName: "super-app-theme--header",
       headerName: "Amount Received",
       width: 200,
-      renderCell: (params) => <div className="font-primary">{params.row.received}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.received}</div>
+      ),
     },
 
     {
@@ -76,7 +89,9 @@ function Sales() {
       headerClassName: "super-app-theme--header",
       headerName: "Type of Payment",
       width: 200,
-      renderCell: (params) => <div className="font-primary">{params.row.top}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.top}</div>
+      ),
     },
     {
       field: "action",
@@ -115,17 +130,15 @@ function Sales() {
 
   ////////////////////////////////////// USE EFFECTS //////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeSales())
-      :
-      dispatch(getSales())
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeSales())
+      : dispatch(getSales());
   }, []);
   useEffect(() => {
     if (!isFiltered) {
-      dispatch(getSalesReducer(allSales))
+      dispatch(getSalesReducer(allSales));
     }
-  }, [isFiltered])
+  }, [isFiltered]);
 
   ////////////////////////////////////// FUNCTION //////////////////////////////
   const handleOpenEditModal = (sale) => {
@@ -140,11 +153,32 @@ function Sales() {
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
       <EditModal open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} saleId={selectedSaleId} />
-      <FilterDrawer open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
-      <Topbar view={view} setView={setView} open={openFilters} setOpen={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        saleId={selectedSaleId}
+      />
+      <FilterDrawer
+        open={openFilters}
+        setOpen={setOpenFilters}
+        setIsFiltered={setIsFiltered}
+      />
+      <Topbar
+        view={view}
+        setView={setView}
+        open={openFilters}
+        setOpen={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
 
-      <Table rows={sales} columns={columns} rowsPerPage={10} isFetching={isFetching} error={error} />
+      <Table
+        rows={sales}
+        columns={columns}
+        rowsPerPage={10}
+        isFetching={isFetching}
+        error={error}
+      />
     </div>
   );
 }

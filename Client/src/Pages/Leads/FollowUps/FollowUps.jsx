@@ -1,19 +1,19 @@
-import React from "react";
-import Topbar from "./Topbar";
-import { Table } from "../../../Components";
-import { getFollowUps, getEmployeeFollowUps } from "../../../redux/action/followUp";
+import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
 import moment from "moment";
 
-const FollowUps = () => {
+import { Table } from "@/Components";
+import Topbar from "./Topbar";
 
-  /////////////////////////////////////////// VARIABLES //////////////////////////////////////////// 
-  const { followUps, isFetching } = useSelector(state => state.followUp)
-  const { loggedUser } = useSelector(state => state.user)
-  const { leadId } = useParams()
-  const dispatch = useDispatch()
+import { getFollowUps, getEmployeeFollowUps } from "@/redux/action/followUp";
+
+const FollowUps = () => {
+  /////////////////////////////////////////// VARIABLES ////////////////////////////////////////////
+  const { followUps, isFetching } = useSelector((state) => state.followUp);
+  const { loggedUser } = useSelector((state) => state.user);
+  const { leadId } = useParams();
+  const dispatch = useDispatch();
 
   const columns = [
     {
@@ -21,52 +21,62 @@ const FollowUps = () => {
       headerName: "ID",
       headerClassName: "super-app-theme--header",
       width: 100,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.uid}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.uid}</div>
+      ),
     },
     {
       field: "status",
       headerName: "Current Status",
       headerClassName: "super-app-theme--header",
       width: 200,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.status}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.status}</div>
+      ),
     },
     {
       field: "followUpDate",
       headerName: "Next Follow Up Date",
       headerClassName: "super-app-theme--header",
       width: 200,
-      renderCell: (params) => <div className="font-primary font-light">{moment(params.row?.followUpDate).format("DD-MM-YYYY")}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">
+          {moment(params.row?.followUpDate).format("DD-MM-YYYY")}
+        </div>
+      ),
     },
     {
       field: "remarks",
       headerName: "Remarks",
       headerClassName: "super-app-theme--header",
       width: 400,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.remarks}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.remarks}</div>
+      ),
     },
     {
       field: "createdat",
       headerName: "Created At",
       headerClassName: "super-app-theme--header",
       width: 180,
-      renderCell: (params) => <div className="font-primary font-light">{moment(params.row?.createdAt).format("DD-MM-YYYY")}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">
+          {moment(params.row?.createdAt).format("DD-MM-YYYY")}
+        </div>
+      ),
     },
   ];
 
+  /////////////////////////////////////////// STATES ////////////////////////////////////////////
 
-  /////////////////////////////////////////// STATES //////////////////////////////////////////// 
-
-  /////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////// 
+  /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeFollowUps(leadId))
-      :
-      dispatch(getFollowUps(leadId))
-  }, [])
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeFollowUps(leadId))
+      : dispatch(getFollowUps(leadId));
+  }, []);
 
-  /////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////// 
-
+  /////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////
 
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">

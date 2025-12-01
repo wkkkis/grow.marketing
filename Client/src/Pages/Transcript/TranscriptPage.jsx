@@ -1,13 +1,14 @@
 import React, { useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import numberToWords from "number-to-words";
+import { format, parseISO } from "date-fns";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import numberToWords from 'number-to-words';
-import { useLocation, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { format, parseISO } from "date-fns";
-import { getDeductions } from "../../redux/action/deduction";
 
-const TranscriptPage = ({ }) => {
+import { getDeductions } from "@/redux/action/deduction";
+
+const TranscriptPage = ({}) => {
   ////////////////////////////////////// VARIABLES ///////////////////////////////////
   const dispatch = useDispatch();
 
@@ -21,7 +22,6 @@ const TranscriptPage = ({ }) => {
   const pdfRef = useRef();
 
   ////////////////////////////////////// USE EFFECTS ///////////////////////////////////
-
 
   useEffect(() => {
     const downloadPdf = () => {
@@ -37,7 +37,14 @@ const TranscriptPage = ({ }) => {
           const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
           const imgX = (pdfWidth - imgWidth * ratio) / 2;
           const imgY = 100;
-          pdf.addImage(imgData, "PNG", imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+          pdf.addImage(
+            imgData,
+            "PNG",
+            imgX,
+            imgY,
+            imgWidth * ratio,
+            imgHeight * ratio
+          );
           pdf.save("download.pdf");
           navigate("/transcript");
         })
@@ -46,7 +53,7 @@ const TranscriptPage = ({ }) => {
         });
     };
     downloadPdf();
-    dispatch(getDeductions())
+    dispatch(getDeductions());
   }, []);
 
   ////////////////////////////////////// FUNCTIONS ///////////////////////////////////
@@ -66,7 +73,9 @@ const TranscriptPage = ({ }) => {
           </tr>
           <tr>
             <th className="px-10 text-lg">Salary Month :</th>
-            <td className="w-[18rem] text-lg">{currentTranscript?.salaryMonth}</td>
+            <td className="w-[18rem] text-lg">
+              {currentTranscript?.salaryMonth}
+            </td>
             <th className="px-10 text-lg">Designation :</th>
             <td className="px-10 text-lg">{currentTranscript?.designation}</td>
           </tr>
@@ -84,15 +93,21 @@ const TranscriptPage = ({ }) => {
           </tr>
           <tr className="border-b-[1px] border-gray-700 px-10 pt-2 flex justify-between">
             <td className="text-lg pb-4">Late Comings</td>
-            <td className="text-lg pb-4">-{currentTranscript?.lateArrivals * deductions[0]?.lateArrivals}</td>
+            <td className="text-lg pb-4">
+              -{currentTranscript?.lateArrivals * deductions[0]?.lateArrivals}
+            </td>
           </tr>
           <tr className="border-b-[1px] border-gray-700 px-10 pt-2 flex justify-between">
             <td className="text-lg pb-4">Half Days</td>
-            <td className="text-lg pb-4">-{currentTranscript?.halfDays * deductions[0]?.halfDays}</td>
+            <td className="text-lg pb-4">
+              -{currentTranscript?.halfDays * deductions[0]?.halfDays}
+            </td>
           </tr>
           <tr className="border-b-[1px] border-gray-700 px-10 pt-2 flex justify-between ">
             <td className="text-lg pb-4">Day Offs</td>
-            <td className="text-lg pb-4">-{currentTranscript?.dayOffs * currentTranscript?.amountPerDayOff}</td>
+            <td className="text-lg pb-4">
+              -{currentTranscript?.dayOffs * currentTranscript?.amountPerDayOff}
+            </td>
           </tr>
           <tr className="border-b-[1px] border-gray-700 px-10 pt-9 flex justify-between pb-4"></tr>
           <tr className="border-b-[1px] border-gray-700 px-10 pt-2 flex justify-between">
@@ -103,8 +118,12 @@ const TranscriptPage = ({ }) => {
       </div>
       <div className="flex justify-center pb-10">
         <div className="flex flex-col items-center">
-            <div className="text-lg font-semibold">{currentTranscript?.netSalary}</div>
-            <div className="text-lg capitalize">{numberToWords.toWords(currentTranscript?.netSalary)}</div>
+          <div className="text-lg font-semibold">
+            {currentTranscript?.netSalary}
+          </div>
+          <div className="text-lg capitalize">
+            {numberToWords.toWords(currentTranscript?.netSalary)}
+          </div>
         </div>
       </div>
     </div>

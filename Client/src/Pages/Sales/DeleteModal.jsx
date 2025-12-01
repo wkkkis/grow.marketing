@@ -1,32 +1,33 @@
-import { Modal, Dialog, DialogTitle, DialogContent, DialogActions, Button, DialogContentText } from '@mui/material'
-import React from 'react'
-import { deleteSale } from '../../redux/action/sale'
-import { useDispatch, useSelector } from 'react-redux'
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  DialogContentText,
+} from "@mui/material";
+
+import { deleteSale } from "@/redux/action/sale";
 
 const DeleteModal = ({ open, setOpen, saleId }) => {
-
   ////////////////////////////////////// VARIABLES ///////////////////////////////////////
-  const dispatch = useDispatch()
-  const { isFetching, error } = useSelector(state => state.sale)
+  const dispatch = useDispatch();
+  const { isFetching, error } = useSelector((state) => state.sale);
 
   ////////////////////////////////////// FUNCTIONS ///////////////////////////////////////
   const handleClose = () => {
-    setOpen(false)
-  }
+    setOpen(false);
+  };
   const handleDelete = () => {
-    dispatch(deleteSale(saleId))
-    setOpen(false)
-  }
-
+    dispatch(deleteSale(saleId));
+    setOpen(false);
+  };
 
   return (
-    <Dialog
-      open={open}
-      onClose={() => setOpen(false)}
-    >
-      <DialogTitle id="alert-dialog-title">
-        Delete the Sale?
-      </DialogTitle>
+    <Dialog open={open} onClose={() => setOpen(false)}>
+      <DialogTitle id="alert-dialog-title">Delete the Sale?</DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
           Are you sure you want to delete this sale?
@@ -35,11 +36,11 @@ const DeleteModal = ({ open, setOpen, saleId }) => {
       <DialogActions>
         <Button onClick={handleClose}>Close</Button>
         <Button onClick={handleDelete} autoFocus>
-          {isFetching ? 'Deleting' : 'Delete'}
+          {isFetching ? "Deleting" : "Delete"}
         </Button>
       </DialogActions>
-    </Dialog >
-  )
-}
+    </Dialog>
+  );
+};
 
-export default DeleteModal
+export default DeleteModal;

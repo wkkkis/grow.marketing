@@ -1,20 +1,9 @@
-import {
-  Alert,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  IconButton,
-  Input,
-  InputAdornment,
-  Snackbar,
-} from "@mui/material";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { PiEyeSlashThin, PiEyeThin, PiX } from "react-icons/pi";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { forget_password } from "../../redux/action/user";
+import { Link, useNavigate } from "react-router-dom";
+import { Input } from "@mui/material";
+
+import { forget_password } from "@/redux/action/user";
 
 const ForgotPassword = () => {
   /////////////////////////////////// VARIABLES /////////////////////////////////
@@ -57,7 +46,8 @@ const ForgotPassword = () => {
               Forgot Password
             </p>
             <p className="flex justify-center text-center pt-2 font-Mulish text-slate-500 text-xs px-10">
-              Enter your email address below and we'll send you a link to reset your password.
+              Enter your email address below and we'll send you a link to reset
+              your password.
             </p>
             <div className="flex flex-col gap-[10px] w-auto pl-[2rem] pt-[2rem] ">
               <div className="flex flex-col gap-8">
@@ -75,11 +65,15 @@ const ForgotPassword = () => {
               <button
                 onClick={handleSubmit}
                 className={`w-[20rem] bg-[#42acd2] hover:bg-[#45b8e2] p-2 rounded-lg transition-all text-white font-medium tracking-wider `}
-                variant="contained">
+                variant="contained"
+              >
                 Send Code
               </button>
               <div className="font-primary font-light text-slate-500 flex justify-center p-2 pr-7">
-                <Link to="/auth/login" className="text-sky-400 hover:text-sky-600">
+                <Link
+                  to="/auth/login"
+                  className="text-sky-400 hover:text-sky-600"
+                >
                   Back To Login Page
                 </Link>
               </div>

@@ -1,17 +1,31 @@
 import React, { useEffect, useState } from "react";
-import { Box, CardContent, Chip, FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
-import { PiArchive, PiMagnifyingGlass, PiTrendUp } from "react-icons/pi";
-import { FiFilter, FiList, FiUser } from "react-icons/fi";
-import { useSelector } from "react-redux";
-import { Add, Archive, Close, Person2 } from "@mui/icons-material";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Path } from "../../../utils";
-import { useDispatch } from "react-redux";
-import { searchInventory } from "../../../redux/action/inventory";
-import CreateInventory from "./CreateInventory";
-import { searchInventoryReducer } from "../../../redux/reducer/inventory";
+import { useSelector, useDispatch } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
-const Topbar = ({ options, setOptions, openFilters, setOpenFilters, isFiltered, setIsFiltered }) => {
+import { PiArchive, PiMagnifyingGlass } from "react-icons/pi";
+import { FiFilter, FiList } from "react-icons/fi";
+import { Add, Close } from "@mui/icons-material";
+import {
+  Chip,
+  FormControl,
+  Input,
+  InputAdornment,
+  Tooltip,
+} from "@mui/material";
+
+import CreateInventory from "./CreateInventory";
+
+import { searchInventoryReducer } from "@/redux/reducer/inventory";
+import { Path } from "@/utils";
+
+const Topbar = ({
+  options,
+  setOptions,
+  openFilters,
+  setOpenFilters,
+  isFiltered,
+  setIsFiltered,
+}) => {
   ////////////////////////////////////////// VARIABLES //////////////////////////////////////
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -50,7 +64,7 @@ const Topbar = ({ options, setOptions, openFilters, setOpenFilters, isFiltered, 
   ////////////////////////////////////////// FUNCTIONS //////////////////////////////////////
   const handleSearch = (searchTerm) => {
     dispatch(searchInventoryReducer(searchTerm));
-  }
+  };
   const handleToggleShowArchivedInventories = () => {
     setOptions((pre) => ({
       ...pre,
@@ -87,18 +101,19 @@ const Topbar = ({ options, setOptions, openFilters, setOpenFilters, isFiltered, 
       </div>
 
       <div className="md:flex justify-between items-center flex-none">
-        <h1 className="text-primary-blue text-[32px] capitalize font-light">{title}</h1>
+        <h1 className="text-primary-blue text-[32px] capitalize font-light">
+          {title}
+        </h1>
 
         {showOptionButtons && (
           <div className="flex items-center justify-end gap-2 md:mt-0 mt-4">
-            {
-              isFiltered &&
+            {isFiltered && (
               <Chip
                 label="Filtered"
                 onDelete={() => setIsFiltered(false)}
                 deleteIcon={<Close />}
               />
-            }
+            )}
             <div className="bg-[#ebf2f5] hover:bg-[#dfe6e8] p-1 pl-2 pr-2 rounded-md w-48">
               <FormControl>
                 <Input
@@ -116,30 +131,36 @@ const Topbar = ({ options, setOptions, openFilters, setOpenFilters, isFiltered, 
             <Tooltip title="Archived" arrow placement="top">
               <div
                 onClick={handleToggleShowArchivedInventories}
-                className={` p-2 rounded-md cursor-pointer ${options?.showArchivedInventories
-                  ? "text-[#20aee3] bg-[#e4f1ff]"
-                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
-                  }`}>
+                className={` p-2 rounded-md cursor-pointer ${
+                  options?.showArchivedInventories
+                    ? "text-[#20aee3] bg-[#e4f1ff]"
+                    : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                }`}
+              >
                 <PiArchive className="text-[25px]" />
               </div>
             </Tooltip>
             <Tooltip title="View" arrow placement="top">
               <div
                 onClick={handleToggleIsKanbanView}
-                className={` p-2 rounded-md cursor-pointer ${options?.isKanbanView
-                  ? "text-[#20aee3] bg-[#e4f1ff]"
-                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
-                  }`}>
+                className={` p-2 rounded-md cursor-pointer ${
+                  options?.isKanbanView
+                    ? "text-[#20aee3] bg-[#e4f1ff]"
+                    : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                }`}
+              >
                 <FiList className="text-[25px] " />
               </div>
             </Tooltip>
             <Tooltip title="Filter" arrow placement="top">
               <div
                 onClick={handleToggleFilters}
-                className={` p-2 rounded-md cursor-pointer ${openFilters
-                  ? "text-[#20aee3] bg-[#e4f1ff]"
-                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
-                  }`}>
+                className={` p-2 rounded-md cursor-pointer ${
+                  openFilters
+                    ? "text-[#20aee3] bg-[#e4f1ff]"
+                    : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                }`}
+              >
                 <FiFilter className="text-[25px] " />
               </div>
             </Tooltip>

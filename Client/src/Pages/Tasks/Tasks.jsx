@@ -1,21 +1,30 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Table } from "../../Components";
-import Topbar from "./Topbar";
-import Task from "./Task";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getTasks } from "../../redux/action/task";
-import EditModal from "./EditModal";
-import DeleteModal from "./DeleteModal";
-import { getTaskReducer, getTasksReducer } from "../../redux/reducer/task";
-import { PiArchiveThin, PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
+import { PiDotsThreeOutlineThin } from "react-icons/pi";
+import { styled, Tooltip } from "@mui/material";
+import { IoOpenOutline } from "react-icons/io5";
 import { CiEdit } from "react-icons/ci";
 import { format } from "timeago.js";
-import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
-import { IoOpenOutline } from "react-icons/io5";
-import { Tooltip, styled } from "@mui/material";
+import {
+  Dropdown,
+  Menu,
+  MenuButton,
+  MenuItem,
+  menuItemClasses,
+} from "@mui/base";
+
 import UpateStatusModal from "./UpdateStatus";
+import DeleteModal from "./DeleteModal";
 import Kanban from "./Kanban/Kanban";
+import EditModal from "./EditModal";
+import Topbar from "./Topbar";
 import Filter from "./Filter";
+import Task from "./Task";
+
+import { Table } from "@/Components";
+
+import { getTaskReducer, getTasksReducer } from "@/redux/reducer/task";
+import { getTasks } from "@/redux/action/task";
 
 const blue = {
   100: "#DAECFF",
@@ -52,9 +61,13 @@ const StyledListbox = styled("ul")(
       overflow: auto;
       outline: 0px;
       background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+      border: 1px solid ${
+        theme.palette.mode === "dark" ? grey[700] : grey[200]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
+      box-shadow: 0px 4px 30px ${
+        theme.palette.mode === "dark" ? grey[900] : grey[200]
+      };
       z-index: 1;
       `
 );
@@ -71,8 +84,12 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        outline: 3px solid ${
+          theme.palette.mode === "dark" ? blue[600] : blue[200]
+        };
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
     
@@ -81,7 +98,9 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
       `
@@ -90,7 +109,9 @@ const StyledMenuItem = styled(MenuItem)(
 function Tasks() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const dispatch = useDispatch();
-  const { tasks, allTasks, isFetching, error } = useSelector((state) => state.task);
+  const { tasks, allTasks, isFetching, error } = useSelector(
+    (state) => state.task
+  );
   const archivedTasks = tasks.filter((task) => task.isArchived);
   const unarchivedTasks = tasks.filter((task) => !task.isArchived);
   const columns = [
@@ -113,31 +134,68 @@ function Tasks() {
       renderCell: (params) => (
         <span
           className="cursor-pointer text-[#20aee3] hover:text-[#007bff] capitalize font-primary font-light"
-          onClick={() => handleClickOpen(params.row)}>
+          onClick={() => handleClickOpen(params.row)}
+        >
           {params.row.completedTask == "sentAvailablityList" ? (
             <div>Sent Availability List</div>
           ) : (
             <div></div>
           )}
-          {params.row.completedTask == "siteVisit" ? <div>Site Visit</div> : <div></div>}
-          {params.row.completedTask == "tokenRecieved" ? <div>Token Received</div> : <div></div>}
-          {params.row.completedTask == "closedWon" ? <div>Closed Won</div> : <div></div>}
-          {params.row.completedTask == "closedLost" ? <div>Closed Lost</div> : <div></div>}
-          {params.row.completedTask == "followedUpCall" ? <div>Followed Up Call</div> : <div></div>}
+          {params.row.completedTask == "siteVisit" ? (
+            <div>Site Visit</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "tokenRecieved" ? (
+            <div>Token Received</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "closedWon" ? (
+            <div>Closed Won</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "closedLost" ? (
+            <div>Closed Lost</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "followedUpCall" ? (
+            <div>Followed Up Call</div>
+          ) : (
+            <div></div>
+          )}
           {params.row.completedTask == "followedUpEmail" ? (
             <div>Followed Up Email</div>
           ) : (
             <div></div>
           )}
-          {params.row.completedTask == "contactedCall" ? <div>Contacted Call</div> : <div></div>}
+          {params.row.completedTask == "contactedCall" ? (
+            <div>Contacted Call</div>
+          ) : (
+            <div></div>
+          )}
           {params.row.completedTask == "contactedCallAttempt" ? (
             <div>Contacted Call Attempt</div>
           ) : (
             <div></div>
           )}
-          {params.row.completedTask == "ContactedEmail" ? <div>Contact Email</div> : <div></div>}
-          {params.row.completedTask == "MeetingDone" ? <div>Meeting Done</div> : <div></div>}
-          {params.row.completedTask == "MeetingAttempt" ? <div>Meeting Attempt</div> : <div></div>}
+          {params.row.completedTask == "ContactedEmail" ? (
+            <div>Contact Email</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "MeetingDone" ? (
+            <div>Meeting Done</div>
+          ) : (
+            <div></div>
+          )}
+          {params.row.completedTask == "MeetingAttempt" ? (
+            <div>Meeting Attempt</div>
+          ) : (
+            <div></div>
+          )}
         </span>
       ),
     },
@@ -148,7 +206,9 @@ function Tasks() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip arrow title="">
-          <div className="capitalize font-primary">{format(params.row.completedTaskDate)}</div>
+          <div className="capitalize font-primary">
+            {format(params.row.completedTaskDate)}
+          </div>
         </Tooltip>
       ),
     },
@@ -160,9 +220,18 @@ function Tasks() {
       renderCell: (params) => (
         <span
           className={`border-[1px] px-[8px] py-[4px] rounded-full capitalize  font-primary font-medium
-          ${params.row.completedTaskStatus == "successful" ? "border-green-500 text-green-500" : ""}
-          ${params.row.completedTaskStatus == "unsuccessful" ? "border-red-400 text-red-400" : ""} 
-          `}>
+          ${
+            params.row.completedTaskStatus == "successful"
+              ? "border-green-500 text-green-500"
+              : ""
+          }
+          ${
+            params.row.completedTaskStatus == "unsuccessful"
+              ? "border-red-400 text-red-400"
+              : ""
+          } 
+          `}
+        >
           {params.row.completedTaskStatus}
         </span>
       ),
@@ -173,23 +242,61 @@ function Tasks() {
       width: 200,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
-        <Tooltip className="capitalize font-primary" placeholder="bottom" arrow title="">
-          <span className="cursor-pointer text-[#20aee3] hover:text-[#007bff] capitalize font-primary font-light"
-                onClick={() => handleClickOpen(params.row)}
+        <Tooltip
+          className="capitalize font-primary"
+          placeholder="bottom"
+          arrow
+          title=""
+        >
+          <span
+            className="cursor-pointer text-[#20aee3] hover:text-[#007bff] capitalize font-primary font-light"
+            onClick={() => handleClickOpen(params.row)}
           >
-            {params.row.newTask == "doNothing" ? <div>Do Nothing</div> : <div></div>}
-            {params.row.newTask == "contactClient" ? <div>Contact Client</div> : <div></div>}
+            {params.row.newTask == "doNothing" ? (
+              <div>Do Nothing</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "contactClient" ? (
+              <div>Contact Client</div>
+            ) : (
+              <div></div>
+            )}
             {params.row.newTask == "sentAvailablityList" ? (
               <div>Sent Availability List</div>
             ) : (
               <div></div>
             )}
-            {params.row.newTask == "followUp" ? <div>Follow Up</div> : <div></div>}
-            {params.row.newTask == "arrangeMeeting" ? <div>Arrange Meeting</div> : <div></div>}
-            {params.row.newTask == "pushMeeting" ? <div>Push Meeting</div> : <div></div>}
-            {params.row.newTask == "meetClient" ? <div>Meet Client</div> : <div></div>}
-            {params.row.newTask == "signAgreement" ? <div>Sign Agreement</div> : <div></div>}
-            {params.row.newTask == "recieveToken" ? <div>Recieve Token</div> : <div></div>}
+            {params.row.newTask == "followUp" ? (
+              <div>Follow Up</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "arrangeMeeting" ? (
+              <div>Arrange Meeting</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "pushMeeting" ? (
+              <div>Push Meeting</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "meetClient" ? (
+              <div>Meet Client</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "signAgreement" ? (
+              <div>Sign Agreement</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row.newTask == "recieveToken" ? (
+              <div>Recieve Token</div>
+            ) : (
+              <div></div>
+            )}
           </span>
         </Tooltip>
       ),
@@ -243,7 +350,8 @@ function Tasks() {
             <Menu slots={{ listbox: StyledListbox }}>
               <StyledMenuItem
                 className="text-gray-500 flex font-primary"
-                onClick={() => handleOpenArchive(params.row)}>
+                onClick={() => handleOpenArchive(params.row)}
+              >
                 Archive
               </StyledMenuItem>
             </Menu>
@@ -298,11 +406,15 @@ function Tasks() {
     setSelectedTaskId(taskId);
     setOpenDeleteModal(true);
   };
-console.log('that')
+  console.log("that");
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
       <EditModal open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} taskId={selectedTaskId} />
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        taskId={selectedTaskId}
+      />
       <Task open={openTask} setOpen={setOpenTask} />
       <UpateStatusModal open={openStatusModal} setOpen={setOpenStatusModal} />
       <Filter

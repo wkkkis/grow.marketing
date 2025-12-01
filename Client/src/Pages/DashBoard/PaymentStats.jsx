@@ -1,10 +1,10 @@
-import { CreditCard } from "@mui/icons-material";
-import { Box, Card, CardContent } from "@mui/material";
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getPayments } from "../../redux/action/cashbook";
+import { useDispatch, useSelector } from "react-redux";
+import { Box, CardContent } from "@mui/material";
 import { CiCreditCard1 } from "react-icons/ci";
+
+import { getPayments } from "@/redux/action/cashbook";
 
 const Stats = () => {
   const { payments } = useSelector((state) => state.cashbook);
@@ -20,8 +20,12 @@ const Stats = () => {
         <div className="bg-white border-b-[3px] border-b-emerald-300 md:mt-0 mt-4 shadow-none rounded-md">
           <CardContent className="flex-grow-[1] flex justify-between items-center font-primary">
             <div>
-              <p className="text-2xl text-[#455a64]">${payments?.todayReceived}</p>
-              <p className="text-md text-slate-500 text-opacity-70">Payments - Today</p>
+              <p className="text-2xl text-[#455a64]">
+                ${payments?.todayReceived}
+              </p>
+              <p className="text-md text-slate-500 text-opacity-70">
+                Payments - Today
+              </p>
             </div>
             <div className="flex justify-end">
               <CiCreditCard1 className="text-emerald-300 text-[50px]" />
@@ -34,7 +38,9 @@ const Stats = () => {
         <div className="bg-white border-b-[3px] border-b-sky-400 md:mt-0 mt-4 shadow-none rounded-md">
           <CardContent className="flex-grow-[1] flex justify-between items-center font-primary">
             <div>
-              <p className="text-2xl text-[#455a64]">${payments?.thisMonthReceived}</p>
+              <p className="text-2xl text-[#455a64]">
+                ${payments?.thisMonthReceived}
+              </p>
               <p className="text-md text-slate-500 text-opacity-70">
                 Payments - This Month
               </p>
@@ -50,13 +56,15 @@ const Stats = () => {
         <div className="bg-white border-b-[3px] border-b-amber-400 md:mt-0 mt-4 shadow-none rounded-md">
           <CardContent className="flex-grow-[1] flex justify-between items-center font-primary">
             <div>
-              <p className="text-2xl text-[#455a64]">${payments?.thisYearReceived}</p>
+              <p className="text-2xl text-[#455a64]">
+                ${payments?.thisYearReceived}
+              </p>
               <p className="text-md text-slate-500 text-opacity-70">
                 Payments - This Year
               </p>
             </div>
             <div className="flex justify-end">
-            <CiCreditCard1 className="text-amber-400 text-[50px]" />
+              <CiCreditCard1 className="text-amber-400 text-[50px]" />
             </div>
           </CardContent>
         </div>

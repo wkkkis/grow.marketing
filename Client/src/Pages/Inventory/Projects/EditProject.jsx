@@ -1,22 +1,28 @@
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { PiUser, PiXLight } from "react-icons/pi";
+import { CFormSelect } from "@coreui/react";
 import {
   Checkbox,
   DialogActions,
   FormControlLabel,
   FormGroup,
   TextField,
-  Autocomplete,
 } from "@mui/material";
-import { useEffect, useRef, useState } from "react";
-import React from "react";
-import { updateProject } from "../../../redux/action/project";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
-import { Loader, Upload } from "../../../utils";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
-import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { pakistanCities } from "../../../constant";
-import { getSocieties } from "../../../redux/action/society";
-import { CFormSelect } from "@coreui/react";
+import {
+  Divider,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Slide,
+} from "@mui/material";
+
+import { deleteAllImagesReducer } from "@/redux/reducer/upload";
+import { updateProject } from "@/redux/action/project";
+import { getSocieties } from "@/redux/action/society";
+
+import { pakistanCities } from "@/constants";
+import { Upload } from "@/utils";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -25,9 +31,13 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentProject: project, isFetching } = useSelector((state) => state.project);
+  const { currentProject: project, isFetching } = useSelector(
+    (state) => state.project
+  );
   const { urls } = useSelector((state) => state.upload);
-  const { societies, isFetching: societiesFetching } = useSelector((state) => state.society);
+  const { societies, isFetching: societiesFetching } = useSelector(
+    (state) => state.society
+  );
 
   //////////////////////////////////////// STATES ////////////////////////////////////////////
   const [projectData, setProjectData] = useState(project);
@@ -72,7 +82,8 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Project</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -93,7 +104,9 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={projectData?.title}
-                      onChange={(e) => handleInputChange("title", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("title", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="text"
@@ -101,11 +114,15 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="text-lg pt-1 flex flex-col justify-start">Description </td>
+                  <td className="text-lg pt-1 flex flex-col justify-start">
+                    Description{" "}
+                  </td>
                   <td className="pb-4">
                     <TextField
                       value={projectData?.description}
-                      onChange={(e) => handleInputChange("description", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("description", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="number"
@@ -120,8 +137,11 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                     <CFormSelect
                       size="sm"
                       value={projectData?.city}
-                      onChange={(e) => handleInputChange("city", e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      onChange={(e) =>
+                        handleInputChange("city", e.target.value)
+                      }
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
                       {pakistanCities.map((city, index) => (
                         <option key={index} value={city}>
                           {city}
@@ -136,8 +156,11 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                     <CFormSelect
                       size="sm"
                       value={projectData?.society}
-                      onChange={(e) => handleInputChange("society", e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      onChange={(e) =>
+                        handleInputChange("society", e.target.value)
+                      }
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
                       {societies.map((society, index) => (
                         <option key={index} value={society._id}>
                           {society.title}
@@ -164,7 +187,12 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                             status: e.target.checked ? "active" : "inactive",
                           })
                         }
-                        control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                        control={
+                          <Checkbox
+                            defaultChecked
+                            style={{ color: "#20aee3" }}
+                          />
+                        }
                       />
                     </FormGroup>
                   </td>
@@ -177,13 +205,15 @@ const EditProject = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
           <button
             onClick={handleClose}
             variant="contained"
-            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-thin">
+            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-thin"
+          >
             {isFetching ? "Submitting..." : "Submit"}
           </button>
         </DialogActions>

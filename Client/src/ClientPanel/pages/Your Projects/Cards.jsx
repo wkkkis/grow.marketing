@@ -1,6 +1,6 @@
 import React from "react";
-import { HomeRounded } from "@mui/icons-material";
 import { Box, Card, CardContent } from "@mui/material";
+import { HomeRounded } from "@mui/icons-material";
 
 const Cards = () => {
   return (
@@ -15,7 +15,10 @@ const Cards = () => {
               </p>
             </div>
             <div className="flex justify-end items-center">
-              <HomeRounded sx={{ fontSize: "50px" }} className="text-emerald-300" />
+              <HomeRounded
+                sx={{ fontSize: "50px" }}
+                className="text-emerald-300"
+              />
             </div>
           </CardContent>
         </Card>
@@ -43,7 +46,10 @@ const Cards = () => {
               </p>
             </div>
             <div className="flex justify-end items-center">
-              <HomeRounded sx={{ fontSize: "50px" }} className="text-amber-400" />
+              <HomeRounded
+                sx={{ fontSize: "50px" }}
+                className="text-amber-400"
+              />
             </div>
           </CardContent>
         </Card>

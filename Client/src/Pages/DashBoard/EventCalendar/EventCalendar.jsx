@@ -1,49 +1,43 @@
 import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Calendar, momentLocalizer } from "react-big-calendar";
-import 'react-big-calendar/lib/css/react-big-calendar.css';
+import "react-big-calendar/lib/css/react-big-calendar.css";
+import { Add } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
 import moment from "moment";
-import View from "./View";
+
 import Create from "./Create";
 import Update from "./Update";
 import Delete from "./Delete";
-import { getEvents,getEmployeeEvents } from "../../../redux/action/event";
-import { useDispatch, useSelector } from "react-redux";
-import { Add } from "@mui/icons-material";
-import { Tooltip } from "@mui/material";
+import View from "./View";
+
+import { getEvents, getEmployeeEvents } from "@/redux/action/event";
 
 const localizer = momentLocalizer(moment);
 
-
-
 const EventCalendar = () => {
-
-  const dispatch = useDispatch()
-  const { events } = useSelector(state => state.event)
-  const { loggedUser } = useSelector(state => state.user)
-  const [selectedEvent, setSelectedEvent] = useState(null)
-  const [showViewModal, setShowViewModal] = useState(false)
-  const [showCreateModal, setShowCreateModal] = useState(false)
-  const [showUpdateModal, setShowUpdateModal] = useState(false)
-  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const dispatch = useDispatch();
+  const { events } = useSelector((state) => state.event);
+  const { loggedUser } = useSelector((state) => state.user);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeEvents())
-      :
-      dispatch(getEvents())
-  }, [])
-  useEffect(() => {
-  }, [event, showViewModal])
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeEvents())
+      : dispatch(getEvents());
+  }, []);
+  useEffect(() => {}, [event, showViewModal]);
 
   const handleShowViewModal = (event) => {
-    setSelectedEvent(event)
-    setShowViewModal(true)
-  }
-
+    setSelectedEvent(event);
+    setShowViewModal(true);
+  };
 
   return (
     <div>
-
       <View
         open={showViewModal}
         setOpen={setShowViewModal}
@@ -56,10 +50,7 @@ const EventCalendar = () => {
         setOpen={setShowUpdateModal}
         event={selectedEvent}
       />
-      <Create
-        open={showCreateModal}
-        setOpen={setShowCreateModal}
-      />
+      <Create open={showCreateModal} setOpen={setShowCreateModal} />
       <Delete
         open={showDeleteModal}
         setOpen={setShowDeleteModal}
@@ -74,7 +65,6 @@ const EventCalendar = () => {
           <Add style={{}} />
         </button>
       </Tooltip>
-
 
       <Calendar
         localizer={localizer}

@@ -1,23 +1,23 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { getLead } from "../../../redux/action/lead";
-import { createRefundApproval } from "../../../redux/action/approval";
+import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Loader } from "../../../utils";
-import Topbar from "./Topbar";
-import { Table } from "../../../Components";
+import { PiTrashLight } from "react-icons/pi";
 import { Tooltip } from "@mui/material";
 import { format } from "timeago.js";
-import { getLeadRefunds } from "../../../redux/action/refund";
-import { PiTrashLight } from "react-icons/pi";
+
 import DeleteModal from "./DeleteModal";
+import Topbar from "./Topbar";
+
+import { Table } from "@/Components";
+
+import { getLeadRefunds } from "@/redux/action/refund";
+import { getLead } from "@/redux/action/lead";
 
 const Refund = () => {
-
-  /////////////////////////////////////////// VARIABLES //////////////////////////////////////////// 
-  const { refunds, error, isFetching } = useSelector(state => state.refund)
-  const { leadId } = useParams()
-  const dispatch = useDispatch()
+  /////////////////////////////////////////// VARIABLES ////////////////////////////////////////////
+  const { refunds, error, isFetching } = useSelector((state) => state.refund);
+  const { leadId } = useParams();
+  const dispatch = useDispatch();
 
   const columns = [
     {
@@ -25,60 +25,86 @@ const Refund = () => {
       headerName: "ID",
       headerClassName: "super-app-theme--header",
       width: 80,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.uid}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.uid}</div>
+      ),
     },
     {
       field: "createdAt",
       headerName: "Issuing Date",
       headerClassName: "super-app-theme--header",
       width: 140,
-      renderCell: (params) => <div className="font-primary font-light">{format(params.row.createdAt)}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">
+          {format(params.row.createdAt)}
+        </div>
+      ),
     },
     {
       field: "amount",
       headerName: "Amount",
       headerClassName: "super-app-theme--header",
       width: 140,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.amount}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.amount}</div>
+      ),
     },
     {
       field: "clientName",
       headerName: "Client Name",
       headerClassName: "super-app-theme--header",
       width: 160,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.clientName}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.clientName}</div>
+      ),
     },
     {
       field: "CNIC",
       headerName: "CNIC",
       headerClassName: "super-app-theme--header",
       width: 120,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.CNIC}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.CNIC}</div>
+      ),
     },
     {
       field: "phone",
       headerName: "Phone",
       headerClassName: "super-app-theme--header",
       width: 120,
-      renderCell: (params) => <div className="font-primary font-light">{params.row.phone}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row.phone}</div>
+      ),
     },
     {
       field: "status",
       headerName: "Status",
       headerClassName: "super-app-theme--header",
       width: 150,
-      renderCell: (params) => <div className={`font-primary font-light border-[1px] p-2 rounded-[3rem]
-      ${params.row.status == 'accepted' && 'border-green-400 text-green-400'}
-      ${params.row.status == 'rejected' && 'border-red-400 text-red-400'}
-      ${params.row.status == 'underProcess' && 'border-amber-400 text-amber-400'}
-      `}>{params.row.status}</div>,
+      renderCell: (params) => (
+        <div
+          className={`font-primary font-light border-[1px] p-2 rounded-[3rem]
+      ${params.row.status == "accepted" && "border-green-400 text-green-400"}
+      ${params.row.status == "rejected" && "border-red-400 text-red-400"}
+      ${
+        params.row.status == "underProcess" && "border-amber-400 text-amber-400"
+      }
+      `}
+        >
+          {params.row.status}
+        </div>
+      ),
     },
     {
       field: "reason",
       headerName: "Reason",
       headerClassName: "super-app-theme--header",
       width: 250,
-      renderCell: (params) => <Tooltip title={params.row.reason}><div className="font-primary font-light">{params.row.reason}</div></Tooltip>,
+      renderCell: (params) => (
+        <Tooltip title={params.row.reason}>
+          <div className="font-primary font-light">{params.row.reason}</div>
+        </Tooltip>
+      ),
     },
     {
       field: "actions",
@@ -98,26 +124,29 @@ const Refund = () => {
     },
   ];
 
-  /////////////////////////////////////////// STATES //////////////////////////////////////////// 
+  /////////////////////////////////////////// STATES ////////////////////////////////////////////
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedRefundId, setSelectedRefundId] = useState(null);
 
-
-  /////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////// 
+  /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getLeadRefunds(leadId))
-    dispatch(getLead(leadId))
-  }, [leadId])
+    dispatch(getLeadRefunds(leadId));
+    dispatch(getLead(leadId));
+  }, [leadId]);
 
-  /////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////// 
+  /////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////
   const handleOpenDeleteModal = (refundId) => {
     setOpenDeleteModal(true);
     setSelectedRefundId(refundId);
   };
 
   return (
-    <div className="w-full " >
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} refundId={selectedRefundId} />
+    <div className="w-full ">
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        refundId={selectedRefundId}
+      />
       <Topbar />
       <Table
         rows={refunds}

@@ -1,27 +1,17 @@
-import { Close } from "@mui/icons-material";
-import { Autocomplete, DialogActions, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
-import { updateTask } from "../../redux/action/task";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getTaskReducer } from "../../redux/reducer/task";
-import {
-  PiHandCoins,
-  PiHouseLine,
-  PiImage,
-  PiImages,
-  PiMapPinLine,
-  PiNotepad,
-  PiRuler,
-  PiXLight,
-} from "react-icons/pi";
-import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { pakistanCities } from "../../constant";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DesktopDatePicker } from "@mui/x-date-pickers";
+import { DialogActions, TextField } from "@mui/material";
+import { PiNotepad, PiXLight } from "react-icons/pi";
 import { CFormSelect } from "@coreui/react";
+import {
+  Divider,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Slide,
+} from "@mui/material";
+
+import { updateTask } from "@/redux/action/task";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -30,7 +20,11 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditModal = ({ open, setOpen }) => {
   ///////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentTask: task, isFetching, error } = useSelector((state) => state.task);
+  const {
+    currentTask: task,
+    isFetching,
+    error,
+  } = useSelector((state) => state.task);
   const initialTaskState = {
     completedTask: "",
     completedTaskDate: "",
@@ -116,7 +110,8 @@ const EditModal = ({ open, setOpen }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="sm"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400">Edit Task</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -137,8 +132,11 @@ const EditModal = ({ open, setOpen }) => {
                   <CFormSelect
                     size="sm"
                     value={taskData?.completedTask}
-                    onChange={(e) => handleInputChange("completedTask", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleInputChange("completedTask", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     {completedTasks.map((task, index) => (
                       <option key={index} value={task.value}>
                         {task.name}
@@ -152,7 +150,9 @@ const EditModal = ({ open, setOpen }) => {
                 <td className="pb-4">
                   <TextField
                     type="date"
-                    onChange={(e) => handleInputChange("completedTaskDate", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("completedTaskDate", e.target.value)
+                    }
                     value={taskData?.completedTaskDate}
                     size="small"
                     fullWidth
@@ -165,8 +165,11 @@ const EditModal = ({ open, setOpen }) => {
                   <CFormSelect
                     size="sm"
                     value={taskData?.completedTaskStatus}
-                    onChange={(e) => handleInputChange("completedTaskStatus", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleInputChange("completedTaskStatus", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="successful">Successful</option>
                     <option value="unsuccessful">Unsuccessful</option>
                   </CFormSelect>
@@ -180,7 +183,9 @@ const EditModal = ({ open, setOpen }) => {
                     rows={5}
                     type="text"
                     value={taskData?.completedTaskComment}
-                    onChange={(e) => handleInputChange("completedTaskComment", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("completedTaskComment", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -192,8 +197,11 @@ const EditModal = ({ open, setOpen }) => {
                   <CFormSelect
                     size="sm"
                     value={taskData?.newTask}
-                    onChange={(e) => handleInputChange("newTask", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleInputChange("newTask", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     {newTasks.map((task, index) => (
                       <option key={index} value={task.value}>
                         {task.name}
@@ -207,7 +215,9 @@ const EditModal = ({ open, setOpen }) => {
                 <td className="pb-4">
                   <TextField
                     type="date"
-                    onChange={(e) => handleInputChange("newTaskDeadline", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("newTaskDeadline", e.target.value)
+                    }
                     value={taskData?.newTaskDeadline}
                     size="small"
                     fullWidth
@@ -222,7 +232,9 @@ const EditModal = ({ open, setOpen }) => {
                     rows={5}
                     type="text"
                     value={taskData?.newTaskComment}
-                    onChange={(e) => handleInputChange("newTaskComment", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("newTaskComment", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -236,13 +248,15 @@ const EditModal = ({ open, setOpen }) => {
             onClick={handleClose}
             variant="contained"
             type="reset"
-            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+          >
             Cancel
           </button>
           <button
             variant="contained"
             onClick={handleSubmit}
-            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin">
+            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
+          >
             {isFetching ? "Submitting..." : "Submit"}
           </button>
         </DialogActions>

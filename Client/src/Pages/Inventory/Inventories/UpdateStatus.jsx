@@ -1,20 +1,16 @@
-import { Close } from "@mui/icons-material";
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateInventory } from "../../../redux/action/inventory";
+import { CFormSelect } from "@coreui/react";
+import { PiXLight } from "react-icons/pi";
 import {
-  Autocomplete,
-  Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   Slide,
-  TextField,
 } from "@mui/material";
-import { PiXLight } from "react-icons/pi";
-import { Loader } from "../../../utils";
-import { CFormSelect } from "@coreui/react";
+
+import { updateInventory } from "@/redux/action/inventory";
+import { Loader } from "@/utils";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -23,7 +19,9 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const UpateStatusModal = ({ open, setOpen }) => {
   ////////////////////////////////////// VARIABLES  /////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentInventory, isFetching } = useSelector((state) => state.inventory);
+  const { currentInventory, isFetching } = useSelector(
+    (state) => state.inventory
+  );
   const statuses = [
     { name: "Not Started", value: "notStarted" },
     { name: "Completed", value: "completed" },
@@ -58,7 +56,8 @@ const UpateStatusModal = ({ open, setOpen }) => {
         onClose={() => setOpen(false)}
         fullWidth="xs"
         maxWidth="xs"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-xl text-sky-400 font-primary">Update Status</div>
           <div className="cursor-pointer" onClick={() => setOpen(false)}>
@@ -80,7 +79,8 @@ const UpateStatusModal = ({ open, setOpen }) => {
                       size="sm"
                       value={status?.status}
                       onChange={handleChange}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
                       {statuses.map((status) => (
                         <option key={status.value} value={status.value}>
                           {status.name}
@@ -107,13 +107,15 @@ const UpateStatusModal = ({ open, setOpen }) => {
           <button
             onClick={() => setOpen(false)}
             variant="contained"
-            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin">
+            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
+          >
             {isFetching ? "Saving" : "Save"}
           </button>
         </DialogActions>

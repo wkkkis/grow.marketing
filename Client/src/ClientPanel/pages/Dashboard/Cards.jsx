@@ -1,11 +1,11 @@
-import React from 'react'
+import React from "react";
 import { HomeRounded } from "@mui/icons-material";
 import { Box, Card, CardContent } from "@mui/material";
 
 const Cards = () => {
   return (
     <div>
-        <Box className="w-full columns-3 pt-24 pr-24 pl-24 pb-10">
+      <Box className="w-full columns-3 pt-24 pr-24 pl-24 pb-10">
         <Card className="bg-white border-b-4 border-b-emerald-300">
           <CardContent className="flex-grow-[1] flex justify-between items-center">
             <div>
@@ -15,7 +15,10 @@ const Cards = () => {
               </p>
             </div>
             <div className="flex justify-end items-center">
-              <HomeRounded sx={{ fontSize: "50px" }} className="text-emerald-300" />
+              <HomeRounded
+                sx={{ fontSize: "50px" }}
+                className="text-emerald-300"
+              />
             </div>
           </CardContent>
         </Card>
@@ -43,13 +46,16 @@ const Cards = () => {
               </p>
             </div>
             <div className="flex justify-end items-center">
-              <HomeRounded sx={{ fontSize: "50px" }} className="text-amber-400" />
+              <HomeRounded
+                sx={{ fontSize: "50px" }}
+                className="text-amber-400"
+              />
             </div>
           </CardContent>
         </Card>
       </Box>
     </div>
-  )
-}
+  );
+};
 
-export default Cards
+export default Cards;

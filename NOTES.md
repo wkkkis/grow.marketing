@@ -1,6 +1,7 @@
 # GrowMarketing Technical Assessment - Implementation Notes
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [Completed Requirements](#completed-requirements)
 - [Architecture Decisions](#architecture-decisions)
@@ -22,14 +23,16 @@ This document outlines the technical implementation for the GrowMarketing Full S
 ## Completed Requirements
 
 ### 1. ✅ Time Zone Display in Navigation
+
 - **Implementation**: Browser's `Intl.DateTimeFormat().resolvedOptions().timeZone` API
 - **Location**: `Client/src/Components/Navbar/Navbar.jsx`
 - **Display**: Shows current time with timezone below (e.g., "10:30:45 AM" with "America/New_York" underneath)
 - **Rationale**: Using browser timezone is privacy-friendly and doesn't require backend changes
 
 ### 2. ✅ Create New Employee Form Validation
+
 - **Implementation**: Custom validation utility with real-time inline validation
-- **Location**: 
+- **Location**:
   - `Client/src/utils/validation.js` - Reusable validation utilities
   - `Client/src/Pages/Users/CreateEmployee.jsx` - Updated form component
 - **Features**:
@@ -45,6 +48,7 @@ This document outlines the technical implementation for the GrowMarketing Full S
     - Email: Optional, valid format if provided
 
 ### 3. ✅ Add Client / Edit Client Modals
+
 - **New Components**:
   - `Client/src/Pages/Users/CreateClient.jsx` - Add client modal
   - `Client/src/Pages/Users/EditClient.jsx` - Edit client modal
@@ -56,6 +60,7 @@ This document outlines the technical implementation for the GrowMarketing Full S
 - **Validation**: Same pattern as employee form with client-specific rules
 
 ### 4. ✅ Testing
+
 - **API Tests**: Jest + Supertest (`Server/__tests__/user.test.js`)
 - **UI Tests**: Playwright (`Client/e2e/employees.spec.js`)
 
@@ -105,6 +110,7 @@ Server/
 ## Setup Instructions
 
 ### Prerequisites
+
 - Node.js >= 18.x
 - MongoDB (local or Atlas)
 - npm or yarn
@@ -174,6 +180,7 @@ npm run test:watch
 ```
 
 **Test Coverage:**
+
 - GET /api/v1/user/get/clients - Fetch all clients
 - POST /api/v1/user/create/client - Create new client (success + duplicate email)
 - PUT /api/v1/user/update/client/:userId - Update client (success + not found + not client)
@@ -198,6 +205,7 @@ npm run test:e2e:headed
 ```
 
 **Test Coverage:**
+
 - Login page loads correctly
 - Form elements render properly
 - Login form handles invalid credentials gracefully
@@ -209,20 +217,20 @@ npm run test:e2e:headed
 
 ### Server (`Server/.env`)
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `ATLAS_URL` | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/db` |
-| `COMPASS_URL` | MongoDB local connection string | `mongodb://localhost:27017/growmarketing` |
-| `PORT` | Server port | `4000` |
-| `JWT_SECRET` | JWT signing secret | `your_secret_key` |
-| `EMAIL_HOST` | SMTP host for emails | `smtp.gmail.com` |
-| `EMAIL_USER` | SMTP username | `your@email.com` |
-| `EMAIL_PASS` | SMTP password | `app_specific_password` |
+| Variable      | Description                     | Example                                          |
+| ------------- | ------------------------------- | ------------------------------------------------ |
+| `ATLAS_URL`   | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/db` |
+| `COMPASS_URL` | MongoDB local connection string | `mongodb://localhost:27017/growmarketing`        |
+| `PORT`        | Server port                     | `4000`                                           |
+| `JWT_SECRET`  | JWT signing secret              | `your_secret_key`                                |
+| `EMAIL_HOST`  | SMTP host for emails            | `smtp.gmail.com`                                 |
+| `EMAIL_USER`  | SMTP username                   | `your@email.com`                                 |
+| `EMAIL_PASS`  | SMTP password                   | `app_specific_password`                          |
 
 ### Client (`Client/.env`)
 
-| Variable | Description | Example |
-|----------|-------------|---------|
+| Variable       | Description          | Example                        |
+| -------------- | -------------------- | ------------------------------ |
 | `VITE_API_URL` | Backend API base URL | `http://localhost:4000/api/v1` |
 
 ---
@@ -232,11 +240,13 @@ npm run test:e2e:headed
 ### New/Modified Endpoints
 
 #### Update Client
+
 ```
 PUT /api/v1/user/update/client/:userId
 ```
 
 **Request Body:**
+
 ```json
 {
   "firstName": "John",
@@ -250,15 +260,19 @@ PUT /api/v1/user/update/client/:userId
 ```
 
 **Response (Success):**
+
 ```json
 {
-  "result": { /* updated client object */ },
+  "result": {
+    /* updated client object */
+  },
   "message": "Client updated successfully",
   "success": true
 }
 ```
 
 **Response (Error):**
+
 ```json
 {
   "message": "Client not found",
@@ -315,6 +329,7 @@ PUT /api/v1/user/update/client/:userId
 ## File Changes Summary
 
 ### New Files
+
 - `Client/src/utils/validation.js`
 - `Client/src/Pages/Users/CreateClient.jsx`
 - `Client/src/Pages/Users/EditClient.jsx`
@@ -327,6 +342,7 @@ PUT /api/v1/user/update/client/:userId
 - `NOTES.md`
 
 ### Modified Files
+
 - `Client/src/Components/Navbar/Navbar.jsx` - Added timezone display
 - `Client/src/Pages/Users/CreateEmployee.jsx` - Added validation
 - `Client/src/Pages/Users/Clients.jsx` - Added create/edit modals
@@ -336,4 +352,3 @@ PUT /api/v1/user/update/client/:userId
 - `Server/routes/user.js` - Added updateClient route
 - `Server/package.json` - Added test dependencies
 - `Client/package.json` - Added Playwright
-

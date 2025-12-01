@@ -1,11 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
-// import pdfMake from "pdfmake/build/pdfmake";
-// import pdfFonts from "pdfmake/build/vfs_fonts";
-import { createVoucher } from "../../redux/action/voucher";
-import { getClients } from "../../redux/action/user";
-import { getProjects } from "../../redux/action/project";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { PiNotepad, PiXLight } from "react-icons/pi";
+import { CFormSelect } from "@coreui/react";
 import {
   Divider,
   Dialog,
@@ -15,22 +11,20 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { CFormSelect } from "@coreui/react";
-import { countries } from "../../constant";
+
+import { createVoucher } from "@/redux/action/voucher";
+import { getProjects } from "@/redux/action/project";
+import { getClients } from "@/redux/action/user";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
 });
 
-// pdfMake.vfs = pdfFonts.pdfMake.vfs;
-
 const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
   ////////////////////////////////////// VARIBALES ///////////////////////////////////
-  const { isFetching } = useSelector(state => state.voucher)
-  const { projects } = useSelector(state => state.project)
+  const { isFetching } = useSelector((state) => state.voucher);
+  const { projects } = useSelector((state) => state.project);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const initialVoucherState = {
     issuingDate: "",
     dueDate: "",
@@ -47,7 +41,7 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
     total: "",
     paid: "",
     remained: "",
-    note: ""
+    note: "",
   };
 
   ////////////////////////////////////// STATES //////////////////////////////////////
@@ -66,39 +60,6 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
 
   const handleCreateVoucher = (e) => {
     e.preventDefault();
-    const {
-      issuingDate,
-      dueDate,
-      clientName,
-      phone,
-      type,
-      total,
-      degreeName,
-      note,
-      paid,
-      degree,
-      country,
-      visa,
-      remained,
-      major,
-    } = voucherData;
-    // if (
-    //   !visa ||
-    //   !degree ||
-    //   !issuingDate ||
-    //   !dueDate ||
-    //   !clientName ||
-    //   !phone ||
-    //   !type ||
-    //   !country ||
-    //   !total ||
-    //   !paid ||
-    //   !remained ||
-    //   !major ||
-    //   !note
-    // )
-    //   return alert("Make sure to provide all the fields");
-
     dispatch(createVoucher(voucherData, setOpen, projects));
   };
 
@@ -123,7 +84,7 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
     const paid = parseInt(number2);
     const remained = total - paid;
     return remained + " " + postfix2;
-  }
+  };
 
   return (
     <div>
@@ -135,7 +96,8 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
         onClose={handleClose}
         fullWidth="md"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Voucher</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -158,7 +120,9 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                     name="issuingDate"
                     disabled
                     value={(voucherData.issuingDate = today)}
-                    onChange={(e) => handleChange("issuingDate", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("issuingDate", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -220,7 +184,9 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                 <td className="pb-4">
                   <CFormSelect
                     value={voucherData.project}
-                    onChange={(e) => { handleChange("project", e.target.value) }}
+                    onChange={(e) => {
+                      handleChange("project", e.target.value);
+                    }}
                     className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
                   >
                     <option value={""}>None</option>
@@ -265,7 +231,9 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                 <td className="pb-4">
                   <CFormSelect
                     value={voucherData.propertyType}
-                    onChange={(e) => handleChange("propertyType", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("propertyType", e.target.value)
+                    }
                     className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
                   >
                     <option value={""}>None</option>
@@ -283,7 +251,8 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                   <CFormSelect
                     value={voucherData.type}
                     onChange={(e) => handleChange("type", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value={""}>None</option>
                     <option value={"cash"}>Cash</option>
                     <option value={"cheque"}>Cheque</option>
@@ -324,7 +293,7 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                   <TextField
                     disabled
                     name="remained"
-                    value={voucherData.remained = handleRemainingAmount()}
+                    value={(voucherData.remained = handleRemainingAmount())}
                     onChange={(e) => handleChange("remained", e.target.value)}
                     size="small"
                     type="text"
@@ -333,7 +302,9 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
                 </td>
               </tr>
               <tr>
-                <td className="pt-1 text-lg flex flex-col justify-start">Note </td>
+                <td className="pt-1 text-lg flex flex-col justify-start">
+                  Note{" "}
+                </td>
                 <td className="pb-4">
                   <TextField
                     name="note"
@@ -355,13 +326,15 @@ const CreateVoucher = ({ open, setOpen, scroll, downloadPdf, loader }) => {
             onClick={handleClose}
             variant="contained"
             type="reset"
-            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleCreateVoucher}
             variant="contained"
-            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin">
+            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
+          >
             {isFetching ? <span>Submitting...</span> : <span>Create</span>}
           </button>
         </DialogActions>

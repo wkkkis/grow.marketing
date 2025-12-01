@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
 import { useNavigate } from "react-router-dom";
-import { createLead, getLeads } from "../../redux/action/lead";
-import Topbar from "./Topbar";
-import { register } from "../../redux/action/user";
 import { CFormSelect } from "@coreui/react";
-import { pakistanCities, countries } from "../../constant";
 import {
   Divider,
   Dialog,
@@ -13,17 +10,16 @@ import {
   DialogTitle,
   Slide,
   DialogActions,
-  Button,
   TextField,
-  Autocomplete,
   FormGroup,
   FormControlLabel,
   Checkbox,
-  Select,
-  MenuItem,
 } from "@mui/material";
-import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
-import { getProjects } from "../../redux/action/project";
+
+import { getProjects } from "@/redux/action/project";
+import { createLead } from "@/redux/action/lead";
+
+import { pakistanCities } from "@/constants";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -49,7 +45,7 @@ const CreateLead = ({ setOpen, open, scroll }) => {
     followUpStatus: "",
     remarks: "",
     followUpDate: "",
-  }
+  };
   const priorities = [
     { name: "Very Cold", value: "veryCold" },
     { name: "Cold", value: "cold" },
@@ -79,7 +75,6 @@ const CreateLead = ({ setOpen, open, scroll }) => {
     { name: "Referral", value: "referral" },
   ];
 
-
   //////////////////////////////////////// STATES ////////////////////////////////////
   const [leadData, setLeadData] = useState(initialLeadState);
   const [createMultiple, setCreateMultiple] = useState(false);
@@ -105,7 +100,16 @@ const CreateLead = ({ setOpen, open, scroll }) => {
       description,
     } = leadData;
 
-    dispatch(createLead({ ...leadData, count: leadCountsToCreate < 1 ? 1 : leadCountsToCreate, ...followUpData }, navigate));
+    dispatch(
+      createLead(
+        {
+          ...leadData,
+          count: leadCountsToCreate < 1 ? 1 : leadCountsToCreate,
+          ...followUpData,
+        },
+        navigate
+      )
+    );
 
     setLeadData(initialLeadState);
     setFollowUpData(initialFollowUpState);
@@ -133,7 +137,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Create Lead</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -166,7 +171,9 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                 <td className="pb-4">
                   <TextField
                     name="clientPhone"
-                    onChange={(e) => handleChange("clientPhone", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("clientPhone", e.target.value)
+                    }
                     value={leadData.clientPhone}
                     type="number"
                     size="small"
@@ -190,7 +197,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                   <CFormSelect
                     value={leadData.city}
                     onChange={(e) => handleChange("city", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
 
                     {pakistanCities.map((city, key) => (
@@ -207,7 +215,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                   <CFormSelect
                     value={leadData.property}
                     onChange={(e) => handleChange("property", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
                     {projects.map((project, key) => (
                       <option key={project?._id} value={project?._id}>
@@ -223,7 +232,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                   <CFormSelect
                     value={leadData.priority}
                     onChange={(e) => handleChange("priority", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
 
                     {priorities.map((item, key) => (
@@ -240,7 +250,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                   <CFormSelect
                     value={leadData.status}
                     onChange={(e) => handleChange("status", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
 
                     {statuses.map((item, key) => (
@@ -257,7 +268,8 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                   <CFormSelect
                     value={leadData.source}
                     onChange={(e) => handleChange("source", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
                     {sources.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -268,10 +280,14 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                 </td>
               </tr>
               <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Description </td>
+                <td className="flex flex-col justify-start mt-1 text-lg">
+                  Description{" "}
+                </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("description", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("description", e.target.value)
+                    }
                     value={leadData.description}
                     name="description"
                     type="text"
@@ -290,14 +306,18 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                       className="w-40 text-gray-400"
                       checked={createMultiple ? true : false}
                       onChange={(e) => setCreateMultiple(e.target.checked)}
-                      control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                      control={
+                        <Checkbox defaultChecked style={{ color: "#20aee3" }} />
+                      }
                     />
                   </FormGroup>
                 </td>
               </tr>
               {createMultiple && (
                 <tr>
-                  <td className="flex flex-col justify-start mt-1 text-lg">Lead Count </td>
+                  <td className="flex flex-col justify-start mt-1 text-lg">
+                    Lead Count{" "}
+                  </td>
                   <td className="pb-4">
                     <TextField
                       onChange={(e) => setLeadCountsToCreate(e.target.value)}
@@ -314,15 +334,23 @@ const CreateLead = ({ setOpen, open, scroll }) => {
             <Divider />
             <table className="mt-4">
               <tr>
-                <td className="pb-4 text-lg flex mt-1 items-start">Current Status </td>
+                <td className="pb-4 text-lg flex mt-1 items-start">
+                  Current Status{" "}
+                </td>
                 <td className="pb-4">
                   <CFormSelect
-                    onChange={(e) => setFollowUpData({ ...followUpData, followUpStatus: e.target.value })}
+                    onChange={(e) =>
+                      setFollowUpData({
+                        ...followUpData,
+                        followUpStatus: e.target.value,
+                      })
+                    }
                     value={followUpData.followUpStatus}
                     name="followUpStatus"
                     type="text"
                     size="small"
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select an Option</option>
                     <option value="New Lead">New Lead</option>
                     <option value="Call Not Answer">Call Not Answer</option>
@@ -338,14 +366,20 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                     <option value="Call back Later">Call Back Later</option>
                     <option value="Interested">Interested</option>
                   </CFormSelect>
-                
                 </td>
               </tr>
               <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Next Follow Up Date </td>
+                <td className="flex flex-col justify-start mt-1 text-lg">
+                  Next Follow Up Date{" "}
+                </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => setFollowUpData({ ...followUpData, followUpDate: e.target.value })}
+                    onChange={(e) =>
+                      setFollowUpData({
+                        ...followUpData,
+                        followUpDate: e.target.value,
+                      })
+                    }
                     value={followUpData.followUpDate}
                     name="followUpDate"
                     type="date"
@@ -355,10 +389,17 @@ const CreateLead = ({ setOpen, open, scroll }) => {
                 </td>
               </tr>
               <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Remarks </td>
+                <td className="flex flex-col justify-start mt-1 text-lg">
+                  Remarks{" "}
+                </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => setFollowUpData({ ...followUpData, remarks: e.target.value })}
+                    onChange={(e) =>
+                      setFollowUpData({
+                        ...followUpData,
+                        remarks: e.target.value,
+                      })
+                    }
                     value={followUpData.remarks}
                     name="remarks"
                     type="text"
@@ -375,13 +416,15 @@ const CreateLead = ({ setOpen, open, scroll }) => {
         <DialogActions className="mr-4 mb-2">
           <button
             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-            onClick={handleClose}>
+            onClick={handleClose}
+          >
             Cancel
           </button>
           <button
             className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
             onClick={handleSubmit}
-            autoFocus>
+            autoFocus
+          >
             Create
           </button>
         </DialogActions>

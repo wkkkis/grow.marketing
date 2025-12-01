@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Add } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Path } from "../../../utils";
-import { FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
-import { PiMagnifyingGlass } from "react-icons/pi";
-import CreateFollowUps from "./CreateFollowUps";
-import { searchFollowUpReducer } from "../../../redux/reducer/followUp";
 import { useDispatch } from "react-redux";
+import { Add } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+
+import CreateFollowUps from "./CreateFollowUps";
+
+import { searchFollowUpReducer } from "@/redux/reducer/followUp";
 
 const Topbar = () => {
   ////////////////////////////////////////// VARIABLES //////////////////////////////////////
@@ -33,7 +33,7 @@ const Topbar = () => {
   ////////////////////////////////////////// FUNCTIONS //////////////////////////////////////
   const handleSearch = (searchTerm) => {
     dispatch(searchFollowUpReducer(searchTerm));
-  }
+  };
 
   const handleCreateopen = (scrollType) => () => {
     setOpen(true);
@@ -42,9 +42,10 @@ const Topbar = () => {
 
   return (
     <div className="tracking-wide pb-4 font-primary">
-
       <div className="flex justify-between w-full items-center">
-        <h1 className="text-primary-red flex justify-end text-[20px]">All Follow Ups History</h1>
+        <h1 className="text-primary-red flex justify-end text-[20px]">
+          All Follow Ups History
+        </h1>
 
         <div className="gap-2 flex justify-start md:mt-0 mt-4">
           <div>

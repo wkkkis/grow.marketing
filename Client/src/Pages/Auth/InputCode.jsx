@@ -1,9 +1,6 @@
-import {
-  Input,
-} from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
-import { PiEyeSlashThin, PiEyeThin, PiX } from "react-icons/pi";
+import { Input } from "@mui/material";
 
 const InputCode = () => {
   /////////////////////////////////// VARIABLES /////////////////////////////////
@@ -29,8 +26,8 @@ const InputCode = () => {
               Forgot Password
             </p>
             <p className="flex justify-center text-center pt-2 font-Mulish text-slate-500 text-xs px-10">
-              We have sent a code to your phone number. Please enter the code below to reset your
-              password.
+              We have sent a code to your phone number. Please enter the code
+              below to reset your password.
             </p>
             <form className="flex flex-col gap-[10px] w-auto pl-[2rem] pt-[2rem] ">
               <div className="flex flex-col gap-8">
@@ -46,17 +43,22 @@ const InputCode = () => {
               <div className="flex items-center justify-end gap-4 mr-8">
                 <button
                   className={`w-2/4 bg-red-400 hover:bg-red-500 p-2 rounded-lg transition-all text-white font-medium tracking-wider `}
-                  variant="contained">
+                  variant="contained"
+                >
                   Send Again
                 </button>
                 <button
                   className={`w-2/4 bg-[#42acd2] hover:bg-[#45b8e2] p-2 rounded-lg transition-all text-white font-medium tracking-wider `}
-                  variant="contained">
+                  variant="contained"
+                >
                   <Link to="/auth/forgot_password/reset">Submit</Link>
                 </button>
               </div>
               <div className="font-primary font-light text-slate-500 flex justify-center p-2 pr-7">
-                <Link to="/auth/login" className="text-sky-400 hover:text-sky-600">
+                <Link
+                  to="/auth/login"
+                  className="text-sky-400 hover:text-sky-600"
+                >
                   Back To Login Page
                 </Link>
               </div>

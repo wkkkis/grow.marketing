@@ -1,30 +1,32 @@
-import { Modal, Dialog, DialogTitle, DialogContent, DialogActions, Button, DialogContentText } from '@mui/material'
-import React from 'react'
-import { deleteApproval } from '../../../redux/action/approval'
-import { useDispatch } from 'react-redux'
+import React from "react";
+import { useDispatch } from "react-redux";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  DialogContentText,
+} from "@mui/material";
+
+import { deleteApproval } from "@/redux/action/approval";
 
 const DeleteModal = ({ open, setOpen, approvalId }) => {
-
   ////////////////////////////////////// VARIABLES ///////////////////////////////////////
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   ////////////////////////////////////// FUNCTIONS ///////////////////////////////////////
   const handleClose = () => {
-    setOpen(false)
-  }
+    setOpen(false);
+  };
   const handleDelete = () => {
-    dispatch(deleteApproval(approvalId, "voucher"))
-    setOpen(false)
-  }
+    dispatch(deleteApproval(approvalId, "voucher"));
+    setOpen(false);
+  };
 
   return (
-    <Dialog
-      open={open}
-      onClose={() => setOpen(false)}
-    >
-      <DialogTitle id="alert-dialog-title">
-        Delete the Request?
-      </DialogTitle>
+    <Dialog open={open} onClose={() => setOpen(false)}>
+      <DialogTitle id="alert-dialog-title">Delete the Request?</DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
           Are you sure you want to delete this aproval request?
@@ -36,8 +38,8 @@ const DeleteModal = ({ open, setOpen, approvalId }) => {
           Delete
         </Button>
       </DialogActions>
-    </Dialog >
-  )
-}
+    </Dialog>
+  );
+};
 
-export default DeleteModal
+export default DeleteModal;

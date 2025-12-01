@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Path } from '../../utils';
-import { Add, } from '@mui/icons-material';
-import CreateCashBook from './CreateCashBook';
-import { searchCashbookReducer } from '../../redux/reducer/cashbook';
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Add } from "@mui/icons-material";
+
+import CreateCashBook from "./CreateCashBook";
+
+import { searchCashbookReducer } from "@/redux/reducer/cashbook";
+import { Path } from "@/utils";
 
 const Topbar = (view, setView) => {
-
   const [open, setOpen] = useState(false);
   const [scroll, setScroll] = useState("paper");
 
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const title = pathname.split('/')[1];
-  const pathArr = pathname.split('/').filter(item => item != '');
-  const showAddButton = !pathArr.includes('create');
+  const title = pathname.split("/")[1];
+  const pathArr = pathname.split("/").filter((item) => item != "");
+  const showAddButton = !pathArr.includes("create");
   const descriptionElementRef = React.useRef(null);
 
   useEffect(() => {
@@ -28,21 +29,20 @@ const Topbar = (view, setView) => {
 
   const handleSearch = (searchTerm) => {
     dispatch(searchCashbookReducer(searchTerm));
-  }
+  };
   const handleCreateopen = (scrollType) => () => {
     setOpen(true);
     setScroll(scrollType);
   };
 
   return (
-    <div className='flex flex-col font-primary'>
+    <div className="flex flex-col font-primary">
       <div className="w-full text-[14px] ">
         <Path />
       </div>
 
-      <div className='flex justify-between items-center '>
-        <h1 className='text-primary-blue text-[32px] capitalize'>{title}</h1>
-
+      <div className="flex justify-between items-center ">
+        <h1 className="text-primary-blue text-[32px] capitalize">{title}</h1>
 
         {showAddButton && (
           <button

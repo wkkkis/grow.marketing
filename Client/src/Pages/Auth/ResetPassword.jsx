@@ -1,18 +1,17 @@
-import {
-  Input,
-} from "@mui/material";
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { newpassword } from '../../redux/action/user'
+import { Link, useNavigate } from "react-router-dom";
+import { Input } from "@mui/material";
+
+import { newpassword } from "@/redux/action/user";
 
 const ResetPassword = () => {
   /////////////////////////////////// VARIABLES /////////////////////////////////
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   /////////////////////////////////// STATES /////////////////////////////////////
-  const [OTP, setOTP] = useState({ otp: '', password: '' })
+  const [OTP, setOTP] = useState({ otp: "", password: "" });
 
   /////////////////////////////////// USE EFFECTS ////////////////////////////////
 
@@ -22,16 +21,14 @@ const ResetPassword = () => {
       ...OTP,
       [e.target.name]: e.target.value,
     });
-
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(newpassword({ otp: OTP.otp, password: OTP.password}))
-    setOTP({ otp: '', password: '' })
+    dispatch(newpassword({ otp: OTP.otp, password: OTP.password }));
+    setOTP({ otp: "", password: "" });
     navigate("/auth/login");
   };
-
 
   return (
     <div className="font-primary">
@@ -48,7 +45,8 @@ const ResetPassword = () => {
               Forgot Password
             </p>
             <p className="flex justify-center text-center pt-2 font-Mulish text-slate-500 text-xs px-10">
-              Enter your new password below. Then press the "Reset Password" button. Then you will be able to log in with your new password.
+              Enter your new password below. Then press the "Reset Password"
+              button. Then you will be able to log in with your new password.
             </p>
             <form className="flex flex-col gap-[10px] w-auto pl-[2rem] pt-[2rem] ">
               <div className="flex flex-col gap-8">
@@ -75,11 +73,15 @@ const ResetPassword = () => {
               <button
                 onClick={handleSubmit}
                 className={`w-[20rem] bg-[#42acd2] hover:bg-[#45b8e2] p-2 rounded-lg transition-all text-white font-medium tracking-wider `}
-                variant="contained">
+                variant="contained"
+              >
                 Reset Password
               </button>
               <div className="font-primary font-light text-slate-500 flex justify-center p-2 pr-7">
-                <Link to="/auth/login" className="text-sky-400 hover:text-sky-600">
+                <Link
+                  to="/auth/login"
+                  className="text-sky-400 hover:text-sky-600"
+                >
                   Back To Login Page
                 </Link>
               </div>

@@ -1,22 +1,35 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Path } from '../../utils';
-import { Add, Close } from '@mui/icons-material';
-import CreateSale from './CreateSale'
-import { Chip, FormControl, Input, InputAdornment, Tooltip } from '@mui/material';
-import { FiFilter } from 'react-icons/fi';
-import { PiMagnifyingGlass } from 'react-icons/pi';
-import FilterDrawer from './Filter';
-import { searchSaleReducer } from '../../redux/reducer/sale';
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { PiMagnifyingGlass } from "react-icons/pi";
+import { Add, Close } from "@mui/icons-material";
+import { FiFilter } from "react-icons/fi";
+import {
+  Chip,
+  FormControl,
+  Input,
+  InputAdornment,
+  Tooltip,
+} from "@mui/material";
 
-const Topbar = ({ view, setView, open, setOpen, setIsFiltered, isFiltered }) => {
+import CreateSale from "./CreateSale";
 
+import { searchSaleReducer } from "@/redux/reducer/sale";
+import { Path } from "@/utils";
+
+const Topbar = ({
+  view,
+  setView,
+  open,
+  setOpen,
+  setIsFiltered,
+  isFiltered,
+}) => {
   ///////////////////////////////////////// VARIABLES ////////////////////////////////////////////////
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const title = pathname.split('/')[1];
-  const pathArr = pathname.split('/').filter(item => item != '');
-  const showAddButton = !pathArr.includes('create');
+  const title = pathname.split("/")[1];
+  const pathArr = pathname.split("/").filter((item) => item != "");
+  const showAddButton = !pathArr.includes("create");
   const descriptionElementRef = React.useRef(null);
 
   /////////////////////////////////////////STATES ////////////////////////////////////////////////
@@ -36,7 +49,7 @@ const Topbar = ({ view, setView, open, setOpen, setIsFiltered, isFiltered }) => 
   ///////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////
   const handleSearch = (searchTerm) => {
     dispatch(searchSaleReducer(searchTerm));
-  }
+  };
   const handleCreateopen = (scrollType) => () => {
     setOpenCreateModal(true);
     setScroll(scrollType);
@@ -46,24 +59,23 @@ const Topbar = ({ view, setView, open, setOpen, setIsFiltered, isFiltered }) => 
   };
 
   return (
-    <div className='flex flex-col pb-6'>
+    <div className="flex flex-col pb-6">
       <div className="w-full text-[14px] ">
         <Path />
       </div>
 
-      <div className='flex justify-between items-center '>
-        <h1 className='text-primary-blue text-[32px] capitalize'>{title}</h1>
+      <div className="flex justify-between items-center ">
+        <h1 className="text-primary-blue text-[32px] capitalize">{title}</h1>
 
         {showAddButton && (
           <div className="flex items-center justify-end gap-2 md:mt-0 mt-4">
-            {
-              isFiltered &&
+            {isFiltered && (
               <Chip
                 label="Filtered"
                 onDelete={() => setIsFiltered(false)}
                 deleteIcon={<Close />}
               />
-            }
+            )}
             <div className="bg-[#ebf2f5] hover:bg-[#dfe6e8] p-1 pl-2 pr-2 rounded-md w-48">
               <FormControl>
                 <Input
@@ -81,10 +93,12 @@ const Topbar = ({ view, setView, open, setOpen, setIsFiltered, isFiltered }) => 
             <Tooltip title="Filter" arrow placement="top">
               <div
                 onClick={handleToggleFilters}
-                className={` p-2 rounded-md cursor-pointer ${open
-                  ? "text-[#20aee3] bg-[#e4f1ff]"
-                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
-                  }`}>
+                className={` p-2 rounded-md cursor-pointer ${
+                  open
+                    ? "text-[#20aee3] bg-[#e4f1ff]"
+                    : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                }`}
+              >
                 <FiFilter className="text-[25px] " />
               </div>
             </Tooltip>
@@ -100,7 +114,11 @@ const Topbar = ({ view, setView, open, setOpen, setIsFiltered, isFiltered }) => 
           </div>
         )}
       </div>
-      <CreateSale scroll={scroll} open={openCreateModal} setOpen={setOpenCreateModal} />
+      <CreateSale
+        scroll={scroll}
+        open={openCreateModal}
+        setOpen={setOpenCreateModal}
+      />
     </div>
   );
 };

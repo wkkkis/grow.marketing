@@ -1,27 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { Drawer, Button, TextField, Autocomplete, Select, MenuItem } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { filterLead } from "../../redux/action/lead";
-import { FiFilter } from "react-icons/fi";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { countries, pakistanCities } from "../../constant";
-import { DatePicker, DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { filterLeadReducer } from "../../redux/reducer/lead";
+import { Drawer, TextField, Autocomplete } from "@mui/material";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { filterLeadReducer } from "@/redux/reducer/lead";
+import { countries, pakistanCities } from "@/constants";
 
 const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
-
   //////////////////////////////// VARIABLES ///////////////////////////////////////////////////
-  const dispatch = useDispatch()
-  const { leads } = useSelector(state => state.lead)
+  const dispatch = useDispatch();
+  const { leads } = useSelector((state) => state.lead);
   const priorities = [
-    { name: "Very Cold", value: 'veryCold' },
-    { name: "Cold", value: 'cold' },
-    { name: "Moderate", value: 'moderate' },
-    { name: "Hot", value: 'hot' },
-    { name: "Very Hot", value: 'veryHot' },
+    { name: "Very Cold", value: "veryCold" },
+    { name: "Cold", value: "cold" },
+    { name: "Moderate", value: "moderate" },
+    { name: "Hot", value: "hot" },
+    { name: "Very Hot", value: "veryHot" },
   ];
   // const priorities = ["Very Cold", "Cold", "Moderate", "Hot", "Very Hot"];
 
@@ -46,37 +43,41 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
     "Direct Call",
     "Referral",
   ];
-  const degrees = [
-    "Bacholers",
-    "Masters",
-    "PHD",
-    "Other"
-  ]
-  const visa = [
-    "Student Visa",
-    "Visit Visa"
-  ]
-  const initialFilterState = { city: '', startingDate: '', endingDate: '', status: '', priority: '', country: '', degree: '', visa: ''}
+  const degrees = ["Bacholers", "Masters", "PHD", "Other"];
+  const visa = ["Student Visa", "Visit Visa"];
+  const initialFilterState = {
+    city: "",
+    startingDate: "",
+    endingDate: "",
+    status: "",
+    priority: "",
+    country: "",
+    degree: "",
+    visa: "",
+  };
   //////////////////////////////// STATES ///////////////////////////////////////////////////
-  const [filters, setFilters] = useState(initialFilterState)
+  const [filters, setFilters] = useState(initialFilterState);
 
   //////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
 
   //////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleFilter = () => {
-    dispatch(filterLeadReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
+    dispatch(filterLeadReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
+  };
 
   const handleChange = (field, value) => {
-    setFilters((pre) => ({ ...pre, [field]: value }))
-  }
+    setFilters((pre) => ({ ...pre, [field]: value }));
+  };
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-      <div className="font-primary" style={{ minWidth: "50vh", maxWidth: "60vh" }}>
+      <div
+        className="font-primary"
+        style={{ minWidth: "50vh", maxWidth: "60vh" }}
+      >
         <div className="flex justify-between items-center h-[10vh] bg-[#20aee3] p-5 text-white font-thin">
           <div className="flex items-center text-[25px] gap-2">
             <PiFunnelLight className="text-[25px]" />
@@ -92,10 +93,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={pakistanCities}
-            onSelect={(e) => handleChange('city', e.target.value)}
+            onSelect={(e) => handleChange("city", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="City" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="City"
+              />
             )}
           />
           <Autocomplete
@@ -104,9 +110,16 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             options={priorities}
             getOptionLabel={(option) => option.name} // Customize the displayed option
             getOptionSelected={(option, value) => option.value === value} // Compare by the 'value' property
-            onChange={(e, input) => handleChange('priority', input.value)} // Handle the selected value
+            onChange={(e, input) => handleChange("priority", input.value)} // Handle the selected value
             className="w-full"
-            renderInput={(params) => <TextField   {...params} autoComplete="false" label="Priority" fullWidth />}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                autoComplete="false"
+                label="Priority"
+                fullWidth
+              />
+            )}
           />
 
           <div className="flex flex-col">
@@ -117,7 +130,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
                       onChange={(date) => handleChange("startingDate", date.$d)}
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
                       label="From"
                     />
                   </DemoContainer>
@@ -142,10 +157,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={countries.map((country) => country.name)}
-            onSelect={(e) => handleChange('country', e.target.value)}
+            onSelect={(e) => handleChange("country", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Country" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Country"
+              />
             )}
           />
           <Autocomplete
@@ -153,10 +173,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={degrees}
-            onSelect={(e) => handleChange('degree', e.target.value)}
+            onSelect={(e) => handleChange("degree", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Degree" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Degree"
+              />
             )}
           />
           <Autocomplete
@@ -164,10 +189,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={visa}
-            onSelect={(e) => handleChange('visa', e.target.value)}
+            onSelect={(e) => handleChange("visa", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Visa" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Visa"
+              />
             )}
           />
           <Autocomplete
@@ -175,10 +205,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={statuses}
-            onSelect={(e) => handleChange('status', e.target.value)}
+            onSelect={(e) => handleChange("status", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Status" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Status"
+              />
             )}
           />
 
@@ -187,10 +222,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             disablePortal
             id="combo-box-demo"
             options={sources}
-            onSelect={(e) => handleChange('source', e.target.value)}
+            onSelect={(e) => handleChange("source", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Source" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Source"
+              />
             )}
           />
 
@@ -201,7 +241,8 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
             <button
               className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
               onClick={handleFilter}
-              autoFocus>
+              autoFocus
+            >
               Apply Filters
             </button>
           </div>

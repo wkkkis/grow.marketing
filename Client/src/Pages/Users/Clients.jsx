@@ -1,19 +1,22 @@
-import React, { useEffect, useState } from "react";
-import Topbar from "./Topbar";
-import { Table } from "../../Components";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getClients, getEmployeeClients } from "../../redux/action/user";
-import { getUserReducer } from "../../redux/reducer/user";
-import { Tooltip, styled } from "@mui/material";
+import { MenuItem, menuItemClasses } from "@mui/base";
+import { styled, Tooltip } from "@mui/material";
 import { PiTrashLight } from "react-icons/pi";
+import { Add } from "@mui/icons-material";
 import { CiEdit } from "react-icons/ci";
-import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
-import Filter from "./Filter";
-import User from "./User";
-import DeleteClient from "./Delete";
+
 import CreateClient from "./CreateClient";
 import EditClient from "./EditClient";
-import { Add } from "@mui/icons-material";
+import DeleteClient from "./Delete";
+import Filter from "./Filter";
+import Topbar from "./Topbar";
+import User from "./User";
+
+import { Table } from "@/Components";
+
+import { getEmployeeClients, getClients } from "@/redux/action/user";
+import { getUserReducer } from "@/redux/reducer/user";
 
 const blue = {
   100: "#DAECFF",
@@ -50,9 +53,13 @@ const StyledListbox = styled("ul")(
       overflow: auto;
       outline: 0px;
       background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+      border: 1px solid ${
+        theme.palette.mode === "dark" ? grey[700] : grey[200]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
+      box-shadow: 0px 4px 30px ${
+        theme.palette.mode === "dark" ? grey[900] : grey[200]
+      };
       z-index: 1;
       `
 );
@@ -69,8 +76,12 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        outline: 3px solid ${
+          theme.palette.mode === "dark" ? blue[600] : blue[200]
+        };
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
     
@@ -79,7 +90,9 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
       `
@@ -88,7 +101,9 @@ const StyledMenuItem = styled(MenuItem)(
 const Clients = () => {
   ////////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
-  const { clients, isFetching, error, loggedUser } = useSelector((state) => state.user);
+  const { clients, isFetching, error, loggedUser } = useSelector(
+    (state) => state.user
+  );
   const columns = [
     {
       field: "uid",
@@ -117,21 +132,27 @@ const Clients = () => {
       headerName: "Client Username",
       headerClassName: "super-app-theme--header",
       width: "200",
-      renderCell: (params) => <div className="capitalize font-primary">{params.row.username}</div>,
+      renderCell: (params) => (
+        <div className="capitalize font-primary">{params.row.username}</div>
+      ),
     },
     {
       field: "phone",
       headerName: "Phone",
       headerClassName: "super-app-theme--header",
       width: "150",
-      renderCell: (params) => <div className="font-primary">{params.row.phone}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.phone}</div>
+      ),
     },
     {
       field: "email",
       headerName: "Email",
       headerClassName: "super-app-theme--header",
       width: "220",
-      renderCell: (params) => <div className="font-primary">{params.row?.email}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row?.email}</div>
+      ),
     },
     {
       field: "action",
@@ -192,9 +213,17 @@ const Clients = () => {
 
   return (
     <div className="w-full">
-      <CreateClient open={openCreateModal} setOpen={setOpenCreateModal} scroll="paper" />
+      <CreateClient
+        open={openCreateModal}
+        setOpen={setOpenCreateModal}
+        scroll="paper"
+      />
       <EditClient open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteClient open={openDeleteModal} setOpen={setOpenDeleteModal} userId={selectedUserId} />
+      <DeleteClient
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        userId={selectedUserId}
+      />
       <Filter open={openFilters} setOpen={setOpenFilters} />
       <User open={openUser} setOpen={setOpenUser} />
 
@@ -209,7 +238,7 @@ const Clients = () => {
           </button>
         </Tooltip>
       </div>
-      
+
       <Table
         rows={clients}
         columns={columns}

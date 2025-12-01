@@ -1,6 +1,22 @@
 import express from 'express'
-import { getUsers, getUser, getEmployeeClients, filterUser, createClient, createEmployee, updateRole, updateUser, updateClient, deleteUser, getClients, getEmployees, deleteWholeCollection } from '../controllers/user.js'
-import { verifyManager, verifyEmployee, verifyToken, verifySuperAdmin } from '../middleware/auth.js'
+
+import { verifyEmployee, verifyManager, verifySuperAdmin, verifyToken } from '../middleware/auth.js'
+import {
+    createClient,
+    createEmployee,
+    deleteUser,
+    deleteWholeCollection,
+    filterUser,
+    getClients,
+    getEmployeeClients,
+    getEmployees,
+    getUser,
+    getUsers,
+    updateClient,
+    updateRole,
+    updateUser,
+} from '../controllers/user.js'
+
 import { createError } from '../utils/error.js'
 
 const router = express.Router()

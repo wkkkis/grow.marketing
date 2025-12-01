@@ -1,16 +1,25 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-
-import {CashStack, HouseAdd, HouseCheck, HouseDash, HouseDown} from 'react-bootstrap-icons'
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
+import { Button } from "@mui/material";
+import {
+  CashStack,
+  HouseAdd,
+  HouseCheck,
+  HouseDash,
+  HouseDown,
+} from "react-bootstrap-icons";
+import {
+  EffectCoverflow,
+  Pagination,
+  Navigation,
+  Keyboard,
+} from "swiper/modules";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
+import "swiper/css";
 
 import "./Carousel.css";
-
-import { EffectCoverflow, Pagination, Navigation, Keyboard } from "swiper/modules";
-import { Button } from "@mui/material";
 
 const Carousel = () => {
   return (
@@ -35,33 +44,44 @@ const Carousel = () => {
         }}
         navigation={true}
         modules={[EffectCoverflow, Pagination, Navigation, Keyboard]}
-        className="mySwiper">
+        className="mySwiper"
+      >
         <SwiperSlide className="shadow-lg border-[1px] border-gray-400">
-          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center"><HouseAdd className="text-emerald-400" size={60} /></div>
+          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center">
+            <HouseAdd className="text-emerald-400" size={60} />
+          </div>
           <div className="flex justify-center bg-emerald-400 p-[39px] text-2xl font-semibold text-white">
             Houses For Sale
           </div>
         </SwiperSlide>
         <SwiperSlide className="shadow-lg border-[1px] border-gray-400">
-          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center"><HouseCheck className="text-red-400" size={60} /></div>
+          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center">
+            <HouseCheck className="text-red-400" size={60} />
+          </div>
           <div className="flex justify-center bg-red-400 p-[39px] text-2xl font-semibold text-white">
             Houses For Rent
           </div>
         </SwiperSlide>
         <SwiperSlide className="shadow-lg border-[1px] border-gray-400">
-          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center"><CashStack className="text-amber-400" size={60} /></div>
+          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center">
+            <CashStack className="text-amber-400" size={60} />
+          </div>
           <div className="flex justify-center bg-amber-400 p-[39px] text-2xl font-semibold text-white">
             Want a Mortgage
           </div>
         </SwiperSlide>
         <SwiperSlide className="shadow-lg border-[1px] border-gray-400">
-          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center"><HouseDown className="text-cyan-400" size={60} /></div>
+          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center">
+            <HouseDown className="text-cyan-400" size={60} />
+          </div>
           <div className="flex justify-center bg-cyan-400 p-[39px] text-2xl font-semibold text-white">
             Houses For Lease
           </div>
         </SwiperSlide>
         <SwiperSlide className="shadow-lg border-[1px] border-gray-400">
-          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center"><HouseDash className="text-fuchsia-400" size={60} /></div>
+          <div className="border-b-[1px] border-b-gray-400 p-16 flex justify-center">
+            <HouseDash className="text-fuchsia-400" size={60} />
+          </div>
           <div className="flex justify-center bg-fuchsia-400 p-[39px] text-2xl font-semibold text-white">
             Are you a Seller ?
           </div>

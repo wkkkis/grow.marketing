@@ -1,8 +1,16 @@
-import { Dialog, DialogTitle, DialogActions, DialogContent, Divider } from "@mui/material";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getLead } from "../redux/action/lead";
+import {
+  DialogContent,
+  DialogActions,
+  DialogTitle,
+  Divider,
+  Dialog,
+} from "@mui/material";
+
 import Swiper from "./Swiper";
+
+import { getLead } from "@/redux/action/lead";
 
 const ViewAttachments = ({ open, setOpen, leadId }) => {
   ////////////////////////////////////// VARIABLES ///////////////////////////////////////
@@ -35,7 +43,8 @@ const ViewAttachments = ({ open, setOpen, leadId }) => {
         <DialogActions className="mr-4 mb-2">
           <button
             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-            onClick={handleClose}>
+            onClick={handleClose}
+          >
             Close
           </button>
         </DialogActions>

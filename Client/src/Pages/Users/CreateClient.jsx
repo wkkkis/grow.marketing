@@ -1,17 +1,18 @@
-import React, { useState, useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { createClient } from "../../redux/action/user";
+import { PiNotepad, PiXLight } from "react-icons/pi";
 import {
-  Divider,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
   Slide,
-  DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { validateField, validateForm, isFormValid } from "../../utils/validation";
+
+import { createClient } from "@/redux/action/user";
+import { isFormValid, validateField } from "@/utils/validation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -39,7 +40,7 @@ const CreateClient = ({ open, setOpen, scroll }) => {
   const [touched, setTouched] = useState({});
 
   //////////////////////////////////////// FUNCTIONS /////////////////////////////////////
-  
+
   // Validate a single field and update errors state
   const validateSingleField = useCallback((field, value) => {
     // Use clientEmail validation for email field (required for clients)
@@ -61,23 +62,26 @@ const CreateClient = ({ open, setOpen, scroll }) => {
       const error = validateField(validationField, clientData[field]);
       if (error) hasErrors = true;
     });
-    
+
     // Also check email if provided
     if (clientData.email) {
       const emailError = validateField("clientEmail", clientData.email);
       if (emailError) hasErrors = true;
     }
-    
+
     return !hasErrors && !isFetching;
   }, [clientData, isFetching]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // Mark all fields as touched
-    const allTouched = allFields.reduce((acc, field) => ({ ...acc, [field]: true }), {});
+    const allTouched = allFields.reduce(
+      (acc, field) => ({ ...acc, [field]: true }),
+      {}
+    );
     setTouched(allTouched);
-    
+
     // Validate all fields
     const formErrors = {};
     allFields.forEach((field) => {
@@ -86,11 +90,11 @@ const CreateClient = ({ open, setOpen, scroll }) => {
       if (error) formErrors[field] = error;
     });
     setErrors(formErrors);
-    
+
     if (!isFormValid(formErrors)) {
       return;
     }
-    
+
     dispatch(createClient(clientData, setOpen));
     setClientData(initialClientState);
     setErrors({});
@@ -99,7 +103,7 @@ const CreateClient = ({ open, setOpen, scroll }) => {
 
   const handleChange = (field, value) => {
     setClientData((prev) => ({ ...prev, [field]: value }));
-    
+
     // Validate field in real-time if it has been touched
     if (touched[field]) {
       validateSingleField(field, value);
@@ -149,13 +153,17 @@ const CreateClient = ({ open, setOpen, scroll }) => {
             <table className="mt-4">
               <tbody>
                 <tr>
-                  <td className="pb-4 text-lg">First Name <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    First Name <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
                       fullWidth
                       value={clientData.firstName}
-                      onChange={(e) => handleChange("firstName", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("firstName", e.target.value)
+                      }
                       onBlur={() => handleBlur("firstName")}
                       error={hasError("firstName")}
                       helperText={hasError("firstName") ? errors.firstName : ""}
@@ -164,7 +172,9 @@ const CreateClient = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="pb-4 text-lg">Last Name <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    Last Name <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
@@ -179,7 +189,9 @@ const CreateClient = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="pb-4 text-lg">Username <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    Username <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
@@ -188,13 +200,19 @@ const CreateClient = ({ open, setOpen, scroll }) => {
                       onChange={(e) => handleChange("username", e.target.value)}
                       onBlur={() => handleBlur("username")}
                       error={hasError("username")}
-                      helperText={hasError("username") ? errors.username : "Letters, numbers, underscores only"}
+                      helperText={
+                        hasError("username")
+                          ? errors.username
+                          : "Letters, numbers, underscores only"
+                      }
                       placeholder="Enter username"
                     />
                   </td>
                 </tr>
                 <tr>
-                  <td className="pb-4 text-lg">Email <span className="text-red-500">*</span></td>
+                  <td className="pb-4 text-lg">
+                    Email <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       size="small"
@@ -210,7 +228,9 @@ const CreateClient = ({ open, setOpen, scroll }) => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="flex items-start pt-2 text-lg">Phone <span className="text-red-500">*</span></td>
+                  <td className="flex items-start pt-2 text-lg">
+                    Phone <span className="text-red-500">*</span>
+                  </td>
                   <td className="pb-4">
                     <TextField
                       type="tel"
@@ -220,7 +240,9 @@ const CreateClient = ({ open, setOpen, scroll }) => {
                       onBlur={() => handleBlur("phone")}
                       fullWidth
                       error={hasError("phone")}
-                      helperText={hasError("phone") ? errors.phone : "10-15 digits"}
+                      helperText={
+                        hasError("phone") ? errors.phone : "10-15 digits"
+                      }
                       placeholder="Enter phone number"
                     />
                   </td>
@@ -287,4 +309,3 @@ const CreateClient = ({ open, setOpen, scroll }) => {
 };
 
 export default CreateClient;
-

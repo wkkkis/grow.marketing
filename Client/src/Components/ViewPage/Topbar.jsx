@@ -1,6 +1,11 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { MenuItem, menuItemClasses } from "@mui/base/MenuItem";
+import { MenuButton } from "@mui/base/MenuButton";
+import { Dropdown } from "@mui/base/Dropdown";
+import { Menu } from "@mui/base/Menu";
+import { styled } from "@mui/system";
 import {
-  Add,
   DeleteOutlined,
   EditOutlined,
   FilterTiltShift,
@@ -9,15 +14,8 @@ import {
   SellOutlined,
   Upgrade,
 } from "@mui/icons-material";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Path } from "../../utils";
-import { Dropdown } from "@mui/base/Dropdown";
-import { Menu } from "@mui/base/Menu";
-import { MenuButton } from "@mui/base/MenuButton";
-import { MenuItem, menuItemClasses } from "@mui/base/MenuItem";
-import { styled } from "@mui/system";
-import { Add } from '@mui/icons-material';
 
+import { Path } from "@/utils";
 
 const blue = {
   100: "#DAECFF",
@@ -55,7 +53,9 @@ const StyledListbox = styled("ul")(
     background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
     border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
     color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-    box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
+    box-shadow: 0px 4px 30px ${
+      theme.palette.mode === "dark" ? grey[900] : grey[200]
+    };
     z-index: 1;
     `
 );
@@ -73,8 +73,12 @@ const StyledMenuItem = styled(MenuItem)(
     }
   
     &.${menuItemClasses.focusVisible} {
-      outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-      background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+      outline: 3px solid ${
+        theme.palette.mode === "dark" ? blue[600] : blue[200]
+      };
+      background-color: ${
+        theme.palette.mode === "dark" ? grey[800] : grey[100]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
     }
   
@@ -83,19 +87,18 @@ const StyledMenuItem = styled(MenuItem)(
     }
   
     &:hover:not(.${menuItemClasses.disabled}) {
-      background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+      background-color: ${
+        theme.palette.mode === "dark" ? grey[800] : grey[100]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
     }
     `
 );
 
 const Topbar = (view, setView) => {
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const title = pathname.split("/")[1];
-  const pathArr = pathname.split("/").filter((item) => item != "");
 
-  
   return (
     <div className="flex flex-col ">
       <div className="w-full text-[14px] ">

@@ -1,13 +1,20 @@
-import { Close, Description, Flag, PriorityHigh, Timeline } from "@mui/icons-material";
-import { IconButton, Modal } from "@mui/material";
-import { useEffect, useState } from "react";
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { getTask } from "../../redux/action/task";
-import { PiCalendar, PiNotepad, PiSealCheck, PiSealQuestion, PiXLight } from "react-icons/pi";
-import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
+import { useSelector } from "react-redux";
 import { format } from "timeago.js";
+import {
+  PiCalendar,
+  PiNotepad,
+  PiSealCheck,
+  PiSealQuestion,
+  PiXLight,
+} from "react-icons/pi";
+import {
+  Divider,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Slide,
+} from "@mui/material";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -15,7 +22,11 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 const Task = ({ open, setOpen }) => {
   /////////////////////////////////////// VARIABLES //////////////////////////////////////
-  const { currentTask: task, isFetching, error } = useSelector((state) => state.task);
+  const {
+    currentTask: task,
+    isFetching,
+    error,
+  } = useSelector((state) => state.task);
 
   /////////////////////////////////////// STATES //////////////////////////////////////
 
@@ -35,14 +46,17 @@ const Task = ({ open, setOpen }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-end">
           <div className="cursor-pointer" onClick={handleClose}>
             <PiXLight className="text-[25px]" />
           </div>
         </DialogTitle>
         <DialogContent>
-          <div className="text-2xl flex justify-center">Completed Task Details</div>
+          <div className="text-2xl flex justify-center">
+            Completed Task Details
+          </div>
           <div className="md:flex text-[#67757c]">
             <div className="bg-white md:w-7/12 w-full h-full px-4">
               <div className="flex items-center pt-6 pb-2 gap-3 text-[20px]">
@@ -69,15 +83,21 @@ const Task = ({ open, setOpen }) => {
                 <div className="bg-[#d1dfe4] px-2 py-1 w-full rounded-lg">
                   <div className="flex items-center gap-2">
                     <PiCalendar className="text-gray-700" /> Completed :{" "}
-                    <span className="text-black">{format(task?.completedTaskDate)}</span>
+                    <span className="text-black">
+                      {format(task?.completedTaskDate)}
+                    </span>
                   </div>
                 </div>
                 <div className="bg-[#d1dfe4] px-2 py-1 w-full rounded-lg">
                   <div className="flex items-center gap-2">
                     <PiSealQuestion className="text-gray-700" /> Status :{" "}
                     <span className="text-black">
-                      {task?.completedTaskStatus == "successful" ? "Successful" : ""}
-                      {task?.completedTaskStatus == "unsuccessful" ? "Unsuccessful" : ""}
+                      {task?.completedTaskStatus == "successful"
+                        ? "Successful"
+                        : ""}
+                      {task?.completedTaskStatus == "unsuccessful"
+                        ? "Unsuccessful"
+                        : ""}
                     </span>
                   </div>
                 </div>
@@ -85,7 +105,9 @@ const Task = ({ open, setOpen }) => {
             </div>
           </div>
 
-          <div className="text-2xl flex justify-center py-4">New Task Details</div>
+          <div className="text-2xl flex justify-center py-4">
+            New Task Details
+          </div>
 
           <Divider className="" />
           <div className="md:flex text-[#67757c]">
@@ -95,7 +117,9 @@ const Task = ({ open, setOpen }) => {
                 Next Task
               </div>
               <Divider />
-              <div className="pt-2 text-lg font-[350] capitalize text-black">{task?.newTask}</div>
+              <div className="pt-2 text-lg font-[350] capitalize text-black">
+                {task?.newTask}
+              </div>
 
               <div className="flex items-center pt-6 pb-2 gap-3 text-[20px]">
                 <PiNotepad className="text-[25px]" />
@@ -112,7 +136,9 @@ const Task = ({ open, setOpen }) => {
                   <div className="flex items-center gap-2">
                     <PiCalendar className="text-gray-700" />
                     Deadline in :{" "}
-                    <span className="text-black capitalize">{format(task?.newTaskDeadline)}</span>
+                    <span className="text-black capitalize">
+                      {format(task?.newTaskDeadline)}
+                    </span>
                   </div>
                 </div>
               </div>

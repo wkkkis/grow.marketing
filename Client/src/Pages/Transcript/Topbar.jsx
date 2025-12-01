@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Path } from "../../utils";
-import { Add } from "@mui/icons-material";
 import { FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
-import { PiBackspace, PiMagnifyingGlass, PiTag, PiXCircle } from "react-icons/pi";
+import { PiMagnifyingGlass, PiTag } from "react-icons/pi";
+import { Add } from "@mui/icons-material";
+
 import CreateTranscript from "./CreateTranscript";
-import { FiFilter } from "react-icons/fi";
-import SetDeductions from "./SetDeductions";
 import ShowDeductions from "./ShowDeductions";
+
+import { Path } from "@/utils";
 
 const Topbar = () => {
   ///////////////////////////////////////// VARIABLES ////////////////////////////////////////////////
@@ -70,7 +70,8 @@ const Topbar = () => {
           <Tooltip title="Set Deductions" arrow placement="top">
             <div
               onClick={handleDeductionopen("body")}
-              className={` p-2 rounded-md cursor-pointer bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]`}>
+              className={` p-2 rounded-md cursor-pointer bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]`}
+            >
               <PiTag className="text-[25px] " />
             </div>
           </Tooltip>
@@ -86,8 +87,16 @@ const Topbar = () => {
         </div>
       </div>
 
-      <ShowDeductions scroll={scroll} open={openDeductionModal} setOpen={setOpenDeductionModal} />
-      <CreateTranscript scroll={scroll} open={openCreateModal} setOpen={setOpenCreateModal} />
+      <ShowDeductions
+        scroll={scroll}
+        open={openDeductionModal}
+        setOpen={setOpenDeductionModal}
+      />
+      <CreateTranscript
+        scroll={scroll}
+        open={openCreateModal}
+        setOpen={setOpenCreateModal}
+      />
     </div>
   );
 };

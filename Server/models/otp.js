@@ -1,27 +1,29 @@
-import { Schema, model } from 'mongoose'
+import { Schema, model } from "mongoose";
 
-const otpSchema = Schema({
+const otpSchema = Schema(
+  {
     name: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     email: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     otp: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     createdAt: {
-        type: Date,
-        default: Date.now,
-        index: { expires: 300 }
-    }
-
+      type: Date,
+      default: Date.now,
+      index: { expires: 300 },
+    },
     // After 5 minutes, it will be deleted from database automatically
-}, { timestamps: true })
+  },
+  { timestamps: true }
+);
 
-const otpModel = model('OTP', otpSchema)
+const otpModel = model("OTP", otpSchema);
 
-export default otpModel
+export default otpModel;

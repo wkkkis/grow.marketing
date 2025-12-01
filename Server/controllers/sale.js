@@ -1,6 +1,7 @@
+import Lead from '../models/lead.js'
 import Sale from '../models/sale.js'
-import { createError } from '../utils/error.js'
 
+import { createError } from '../utils/error.js'
 
 export const getSale = async (req, res, next) => {
     try {

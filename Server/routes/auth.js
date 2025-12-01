@@ -1,15 +1,21 @@
-import express from 'express'
-import { register, login, changePassword, sendForgetPasswordOTP, setNewPassword } from '../controllers/auth.js'
-import { verifyToken } from '../middleware/auth.js'
+import express from "express";
 
-const router = express.Router()
+import { verifyToken } from "../middleware/auth.js";
+import {
+  changePassword,
+  login,
+  register,
+  sendForgetPasswordOTP,
+  setNewPassword,
+} from "../controllers/auth.js";
+
+const router = express.Router();
 
 // POST
-router.post('/register', register)
-router.post('/login', login)
-router.put('/change_password', verifyToken, changePassword)
-router.put('/forget_password', sendForgetPasswordOTP)
-router.put('/newpassword', setNewPassword)
+router.post("/register", register);
+router.post("/login", login);
+router.put("/change_password", verifyToken, changePassword);
+router.put("/forget_password", sendForgetPasswordOTP);
+router.put("/newpassword", setNewPassword);
 
-
-export default router
+export default router;

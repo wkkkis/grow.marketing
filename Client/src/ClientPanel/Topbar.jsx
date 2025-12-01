@@ -1,9 +1,8 @@
 import React from "react";
-import { FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
-import { PiArchive, PiMagnifyingGlass } from "react-icons/pi";
+import { FormControl, Input, InputAdornment } from "@mui/material";
+import { PiMagnifyingGlass } from "react-icons/pi";
 
 const Topbar = () => {
-
   ////////////////////////////////////////// VARIABLES //////////////////////////////////////
 
   ////////////////////////////////////////// STATES //////////////////////////////////////

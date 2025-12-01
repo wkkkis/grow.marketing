@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getLead, updateLead } from "../../redux/action/lead";
-import { pakistanCities, countries } from "../../constant";
+import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
+import { CFormSelect } from "@coreui/react";
 import {
   Divider,
   Dialog,
@@ -12,9 +11,11 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
-import { CFormSelect } from "@coreui/react";
-import { getLeadReducer } from "../../redux/reducer/lead";
+
+import { getLead, updateLead } from "@/redux/action/lead";
+import { getLeadReducer } from "@/redux/reducer/lead";
+
+import { countries } from "@/constants";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -101,19 +102,6 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
-    const {
-      clientName,
-      clientPhone,
-      country,
-      priority,
-      status,
-      degree,
-      major,
-      visa,
-      source,
-      description,
-    } = leadData;
-
     dispatch(updateLead(currentLead?._id, leadData));
     dispatch(getLeadReducer(null));
     setLeadData(initialLeadState);
@@ -125,13 +113,12 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
   };
 
   const handleClose = () => {
-    setLeadData(initialLeadState)
+    setLeadData(initialLeadState);
     setOpen(false);
   };
 
-
   return (
-    <div>
+    <>
       <Dialog
         open={open}
         scroll={scroll}
@@ -140,7 +127,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Edit Lead</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -172,7 +160,9 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                 <td className="pb-4">
                   <TextField
                     name="clientPhone"
-                    onChange={(e) => handleChange("clientPhone", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("clientPhone", e.target.value)
+                    }
                     value={leadData?.clientPhone}
                     type="number"
                     size="small"
@@ -196,7 +186,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.country}
                     onChange={(e) => handleChange("country", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Country</option>
                     {countries.map((country, key) => (
                       <option key={key} value={country.name}>
@@ -212,7 +203,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.degree}
                     onChange={(e) => handleChange("degree", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Degree</option>
                     {degrees.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -227,7 +219,9 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <td className="pb-4 text-lg">Degree Name </td>
                   <td className="pb-4">
                     <TextField
-                      onChange={(e) => handleChange("degreeName", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("degreeName", e.target.value)
+                      }
                       value={leadData?.degreeName}
                       name="degreeName"
                       type="text"
@@ -243,7 +237,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.visa}
                     onChange={(e) => handleChange("visa", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Visa</option>
                     {Visa.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -259,7 +254,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.priority}
                     onChange={(e) => handleChange("priority", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Priority</option>
                     {priorities.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -275,7 +271,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.status}
                     onChange={(e) => handleChange("status", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Status</option>
                     {statuses.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -291,7 +288,8 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                   <CFormSelect
                     value={leadData?.source}
                     onChange={(e) => handleChange("source", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value="">Select Source</option>
                     {sources.map((item, key) => (
                       <option key={key} value={item.value}>
@@ -302,10 +300,14 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
                 </td>
               </tr>
               <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Description </td>
+                <td className="flex flex-col justify-start mt-1 text-lg">
+                  Description{" "}
+                </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("description", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("description", e.target.value)
+                    }
                     value={leadData?.description}
                     name="description"
                     type="text"
@@ -322,18 +324,20 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
         <DialogActions className="mr-4 mb-2">
           <button
             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-            onClick={handleClose}>
+            onClick={handleClose}
+          >
             Cancel
           </button>
           <button
             className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
             onClick={handleSubmit}
-            autoFocus>
+            autoFocus
+          >
             Save
           </button>
         </DialogActions>
       </Dialog>
-    </div>
+    </>
   );
 };
 

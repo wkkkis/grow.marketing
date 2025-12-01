@@ -1,11 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { createInventory } from "../../../redux/action/inventory";
-import { Clear, UploadFile } from "@mui/icons-material";
-import FileBase from "react-file-base64";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Upload } from "../../../utils";
-import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
+import { useDispatch, useSelector } from "react-redux";
+import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
 import {
   Divider,
   Dialog,
@@ -16,9 +12,11 @@ import {
   TextField,
   Autocomplete,
 } from "@mui/material";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../../constant";
-import { Loader } from "../../../utils";
+
+import { deleteAllImagesReducer } from "@/redux/reducer/upload";
+import { createInventory } from "@/redux/action/inventory";
+
+import { pakistanCities } from "@/constants";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -33,7 +31,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { isFetching: projectsFetching, projects } = useSelector((state) => state.project);
+  const { isFetching: projectsFetching, projects } = useSelector(
+    (state) => state.project
+  );
   const { isFetching } = useSelector((state) => state.inventory);
   const InventoryinitialState = {
     project: "",
@@ -52,13 +52,12 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
   const [inventoryData, setInventoryData] = useState(InventoryinitialState);
 
   //////////////////////////////////////// USE EFFECTS ////////////////////////////////
- 
 
   //////////////////////////////////////// FUNCTIONS //////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
-    const project = projects.find(p => p.title == inventoryData.project)
-    let inventory = { ...inventoryData, project: project._id }
+    const project = projects.find((p) => p.title == inventoryData.project);
+    let inventory = { ...inventoryData, project: project._id };
     dispatch(createInventory(inventory, navigate));
     dispatch(deleteAllImagesReducer());
     setInventoryData(InventoryinitialState);
@@ -87,7 +86,8 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Inventory</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -108,7 +108,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData.sellerEmail}
-                      onChange={(e) => handleChange("sellerEmail", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("sellerEmail", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       placeholder="Optional"
@@ -121,7 +123,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData.sellerPhone}
-                      onChange={(e) => handleChange("sellerPhone", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("sellerPhone", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="number"
@@ -134,7 +138,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                     <TextField
                       fullWidth
                       value={inventoryData.sellerName}
-                      onChange={(e) => handleChange("sellerName", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("sellerName", e.target.value)
+                      }
                       size="small"
                       type="text"
                     />
@@ -145,7 +151,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData.sellerCompamyName}
-                      onChange={(e) => handleChange("sellerCompamyName", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("sellerCompamyName", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="text"
@@ -162,9 +170,11 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                       options={pakistanCities}
                       value={inventoryData.sellerCity}
                       getOptionLabel={(top) => top}
-                      onChange={(e, city) => handleChange('sellerCity', city)}
+                      onChange={(e, city) => handleChange("sellerCity", city)}
                       className="w-full"
-                      renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+                      renderInput={(params) => (
+                        <TextField {...params} autoComplete="false" fullWidth />
+                      )}
                     />
                   </td>
                 </tr>
@@ -186,10 +196,16 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                     disablePortal={false}
                     options={projects}
                     value={inventoryData.project}
-                    getOptionLabel={(project) => project.title ? project.title : project}
-                    onChange={(e, project) => handleChange('project', project.title)}
+                    getOptionLabel={(project) =>
+                      project.title ? project.title : project
+                    }
+                    onChange={(e, project) =>
+                      handleChange("project", project.title)
+                    }
                     className="w-full"
-                    renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+                    renderInput={(params) => (
+                      <TextField {...params} autoComplete="false" fullWidth />
+                    )}
                   />
                 </td>
               </tr>
@@ -198,7 +214,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                 <td className="pb-4">
                   <TextField
                     value={inventoryData.propertyNumber}
-                    onChange={(e) => handleChange("propertyNumber", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("propertyNumber", e.target.value)
+                    }
                     size="small"
                     placeholder="Plot/Shop/Appartment etc. No."
                     fullWidth
@@ -210,7 +228,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                 <td className="pb-4">
                   <TextField
                     value={inventoryData.propertyStreetNumber}
-                    onChange={(e) => handleChange("propertyStreetNumber", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("propertyStreetNumber", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -228,7 +248,9 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
                 </td>
               </tr>
               <tr>
-                <td className="text-lg pt-1 flex flex-col justify-start">Remarks </td>
+                <td className="text-lg pt-1 flex flex-col justify-start">
+                  Remarks{" "}
+                </td>
                 <td>
                   <TextField
                     value={inventoryData.remarks}
@@ -247,13 +269,15 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
           <button
             onClick={handleClose}
             variant="contained"
-            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-primary transition-all">
+            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-primary transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-primary">
+            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-primary"
+          >
             {isFetching ? "Submitting..." : "Submit"}
           </button>
         </DialogActions>

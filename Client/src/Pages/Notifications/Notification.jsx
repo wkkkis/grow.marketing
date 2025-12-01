@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Loader } from "../../utils";
-import { PiXLight } from "react-icons/pi";
 import { Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { getNotification } from "../../redux/action/notification";
+import { PiXLight } from "react-icons/pi";
+
+import { getNotification } from "@/redux/action/notification";
+import { Loader } from "@/utils";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -11,8 +12,9 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 const Notification = ({ open, setOpen, notificationId }) => {
   const dispatch = useDispatch();
-  const { currentNotification, isFetching } = useSelector((state) => state.notification);
- 
+  const { currentNotification, isFetching } = useSelector(
+    (state) => state.notification
+  );
 
   useEffect(() => {
     if (notificationId) {
@@ -46,18 +48,23 @@ const Notification = ({ open, setOpen, notificationId }) => {
       ) : (
         <DialogContent>
           <div className="md:flex flex-col gap-[12px] text-[#67757c] font-primary">
-          <span className="text-2xl font-extralight text-sky-400">{currentNotification.title}</span>
+            <span className="text-2xl font-extralight text-sky-400">
+              {currentNotification.title}
+            </span>
             <p>{currentNotification?.description}</p>
 
             <div className="flex flex-wrap w-full ">
-              {currentNotification?.data && Object.keys(currentNotification?.data).map((key) =>
-                key != '_id' ? (
-                  <div key={key} className="flex md:w-[47%] w-full ">
-                    <span className="font-semibold capitalize ">{key}:&nbsp;</span>
-                    <span>{currentNotification?.data[key]}</span>
-                  </div>
-                ) : null
-              )}
+              {currentNotification?.data &&
+                Object.keys(currentNotification?.data).map((key) =>
+                  key != "_id" ? (
+                    <div key={key} className="flex md:w-[47%] w-full ">
+                      <span className="font-semibold capitalize ">
+                        {key}:&nbsp;
+                      </span>
+                      <span>{currentNotification?.data[key]}</span>
+                    </div>
+                  ) : null
+                )}
             </div>
           </div>
         </DialogContent>

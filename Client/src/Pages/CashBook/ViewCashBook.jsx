@@ -1,22 +1,25 @@
-import { DeleteOutline, FormatAlignCenter, KeyboardArrowRight } from "@mui/icons-material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import React, { useEffect, useState } from "react";
-import { Button, IconButton, Tooltip } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
-import { Table } from "../../Components";
-import { getSpecificDateCashbook } from "../../redux/action/cashbook";
-import DeleteModal from "./DeleteModal";
-import Topbar from "./Topbar";
-import { format } from "timeago.js";
+import { Button, Tooltip } from "@mui/material";
 import { PiTrashThin } from "react-icons/pi";
+import { format } from "timeago.js";
+
+import DeleteModal from "./DeleteModal";
+import { Table } from "@/Components";
+import Topbar from "./Topbar";
+
+import { getSpecificDateCashbook } from "@/redux/action/cashbook";
 
 const ViewCashBook = () => {
   ////////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
-  const { cashbooksIn, cashbooksOut, isFetching, error } = useSelector((state) => state.cashbook);
+  const { cashbooksIn, cashbooksOut, isFetching, error } = useSelector(
+    (state) => state.cashbook
+  );
   const { loggedUser } = useSelector((state) => state.user);
 
   const columns = [
@@ -25,7 +28,9 @@ const ViewCashBook = () => {
       headerName: "ID",
       width: 70,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary font-light">{params.row?._id}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row?._id}</div>
+      ),
     },
     {
       field: "clientName",
@@ -58,7 +63,9 @@ const ViewCashBook = () => {
       width: 250,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
-        <div className="font-primary font-light">{params.row?.paymentDetails}</div>
+        <div className="font-primary font-light">
+          {params.row?.paymentDetails}
+        </div>
       ),
     },
     {
@@ -75,7 +82,9 @@ const ViewCashBook = () => {
       headerName: "Branch",
       width: 190,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary font-light">{params.row?.branch}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row?.branch}</div>
+      ),
     },
     {
       field: "action",
@@ -84,12 +93,14 @@ const ViewCashBook = () => {
       headerClassName: "super-app-theme--header",
       renderCell: () => (
         <div className="flex gap-[4px] ">
-          {
-            loggedUser?.role != 'employee' &&
+          {loggedUser?.role != "employee" && (
             <Tooltip arrow placement="top" title="Delete">
-              <PiTrashThin onClick={() => handleOpenDeleteModal(params.row._id)} className="text-red-500 text-[23px] cursor-pointer" />
+              <PiTrashThin
+                onClick={() => handleOpenDeleteModal(params.row._id)}
+                className="text-red-500 text-[23px] cursor-pointer"
+              />
             </Tooltip>
-          }
+          )}
         </div>
       ),
     },
@@ -116,7 +127,11 @@ const ViewCashBook = () => {
 
   return (
     <div className="w-full h-full">
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} cashbookId={cashbookId} />
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        cashbookId={cashbookId}
+      />
 
       <Topbar />
 
@@ -125,7 +140,10 @@ const ViewCashBook = () => {
           <div className="flex justify-center">
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DemoContainer components={["DatePicker"]}>
-                <DatePicker label="Select Date" onChange={(date) => setSelectedDate(date.$d)} />
+                <DatePicker
+                  label="Select Date"
+                  onChange={(date) => setSelectedDate(date.$d)}
+                />
               </DemoContainer>
             </LocalizationProvider>
           </div>
@@ -134,7 +152,8 @@ const ViewCashBook = () => {
               onClick={handleGetCashbook}
               className="w-80"
               variant="contained"
-              color="primary">
+              color="primary"
+            >
               View This Date's CashBook
             </Button>
           </div>

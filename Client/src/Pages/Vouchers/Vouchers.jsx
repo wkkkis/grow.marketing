@@ -1,18 +1,15 @@
-import { Add, KeyboardArrowRight, Search } from "@mui/icons-material";
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Table } from "../../Components";
-import { getVouchers,getEmployeeVouchers } from "../../redux/action/voucher";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  IconButton,
-  Tooltip,
-} from "@mui/material";
-import { DeleteOutline, OpenInNewOutlined } from "@mui/icons-material";
-import View from "./View";
-import Topbar from "./Topbar";
-import DeleteModal from "./DeleteModal";
 import { PiDownloadSimpleLight, PiTrashLight } from "react-icons/pi";
+import { IconButton, Tooltip } from "@mui/material";
+
+import DeleteModal from "./DeleteModal";
+import Topbar from "./Topbar";
+import View from "./View";
+
+import { Table } from "@/Components";
+
+import { getVouchers, getEmployeeVouchers } from "@/redux/action/voucher";
 
 function Vouchers() {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////
@@ -49,35 +46,45 @@ function Vouchers() {
       headerName: "CNIC",
       width: 150,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary">{params.row.CNIC}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.CNIC}</div>
+      ),
     },
     {
       field: "issuingDate",
       headerName: "Issue Date",
       width: 150,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary">{params.row.issuingDate}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.issuingDate}</div>
+      ),
     },
     {
       field: "type",
       headerName: "Payment Type",
       width: 180,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary capitalize">{params.row.type}</div>,
+      renderCell: (params) => (
+        <div className="font-primary capitalize">{params.row.type}</div>
+      ),
     },
     {
       field: "status",
       headerName: "Status",
       width: 200,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary capitalize">{params.row?.status}</div>,
+      renderCell: (params) => (
+        <div className="font-primary capitalize">{params.row?.status}</div>
+      ),
     },
     {
       field: "paid",
       headerName: "Amount Paid",
       width: 170,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary">{params.row.paid}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.paid}</div>
+      ),
     },
     {
       field: "action",
@@ -93,14 +100,18 @@ function Vouchers() {
                   setOpenDeleteModal(true);
                   setSelectedVoucherId(params.row._id);
                 }}
-                className="hover:text-red-500">
+                className="hover:text-red-500"
+              >
                 <PiTrashLight className="text-red-500" />
               </IconButton>
             </Tooltip>
           )}
           {params.row.status == "accepted" && (
             <Tooltip placement="top" title="Download">
-              <IconButton onClick={() => handleDownload(params.row)} className="hover:text-red-500">
+              <IconButton
+                onClick={() => handleDownload(params.row)}
+                className="hover:text-red-500"
+              >
                 <PiDownloadSimpleLight className="text-green-500" />
               </IconButton>
             </Tooltip>
@@ -117,12 +128,14 @@ function Vouchers() {
 
   //////////////////////////////////////// USE EFFECTS //////////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee' ? dispatch(getEmployeeVouchers()) : dispatch(getVouchers())
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeVouchers())
+      : dispatch(getVouchers());
   }, []);
 
   //////////////////////////////////////// FUNCTIONS ////////////////////////////////////
   const handleDownload = (voucher) => {
-    navigate("/download/voucher", { 
+    navigate("/download/voucher", {
       state: { voucher },
     });
   };

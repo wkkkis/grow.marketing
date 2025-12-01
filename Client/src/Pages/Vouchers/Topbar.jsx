@@ -1,15 +1,12 @@
 import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { Add, TableBar, ViewKanban } from "@mui/icons-material";
-import { Path } from "../../utils";
-import { IconButton } from "@mui/material";
+import { useLocation } from "react-router-dom";
+import { Add } from "@mui/icons-material";
+
 import CreateVoucher from "./CreateVoucher";
-import { searchVoucherReducer } from "../../redux/reducer/voucher";
+import { Path } from "@/utils";
 
 const Topbar = (view, setView) => {
-
   //////////////////////////////////// VARIABLES ///////////////////////////////////////////////
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const title = pathname.split("/")[1];
   const pathArr = pathname.split("/").filter((item) => item != "");
@@ -22,19 +19,10 @@ const Topbar = (view, setView) => {
   //////////////////////////////////// USE EFFECTS ///////////////////////////////////////////////
 
   //////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////
-  const handleSearch = (searchTerm) => {
-    // dispatch(searchVoucherReducer(searchTerm));
-  }
-  const handleAddClick = () => {
-    navigate(`${pathname}/create`);
-  };
-
   const handleCreateopen = (scrollType) => () => {
     setOpen(true);
     setScroll(scrollType);
   };
-
-
 
   return (
     <div className="flex flex-col ">
@@ -48,7 +36,8 @@ const Topbar = (view, setView) => {
         {showAddButton && (
           <button
             onClick={handleCreateopen("body")}
-            className="bg-primary-red text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-lg">
+            className="bg-primary-red text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-lg"
+          >
             <Add />
           </button>
         )}

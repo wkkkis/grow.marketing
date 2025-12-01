@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { PiXLight } from "react-icons/pi";
 import {
-  Divider,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -10,11 +9,8 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiUser, PiXLight } from "react-icons/pi";
-import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { updateEvent } from "../../../redux/action/event";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+
+import { updateEvent } from "@/redux/action/event";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -58,7 +54,8 @@ const Update = ({ setOpen, open, event }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Event</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -86,7 +83,9 @@ const Update = ({ setOpen, open, event }) => {
                   <TextField
                     name="description"
                     value={eventData?.description}
-                    onChange={(e) => handleChange("description", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("description", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -123,13 +122,15 @@ const Update = ({ setOpen, open, event }) => {
         <DialogActions className="mr-4 mb-2">
           <button
             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-            onClick={handleClose}>
+            onClick={handleClose}
+          >
             Cancel
           </button>
           <button
             className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
             onClick={handleSubmit}
-            autoFocus>
+            autoFocus
+          >
             {isFetching ? "Updating..." : "Update"}
           </button>
         </DialogActions>

@@ -1,46 +1,45 @@
 import React, { useState } from "react";
-import { Drawer, TextField, Select, MenuItem } from "@mui/material";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useDispatch, useSelector } from "react-redux";
-import { filterSaleReducer } from "../../redux/reducer/sale";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { Drawer, TextField, Select, MenuItem } from "@mui/material";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { filterSaleReducer } from "@/redux/reducer/sale";
 
 const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
-
   //////////////////////////////////////// VARIABLES ////////////////////////////////////////////
-  const dispatch = useDispatch()
-  const { employees } = useSelector(state => state.user)
+  const dispatch = useDispatch();
+  const { employees } = useSelector((state) => state.user);
   const initialFilterState = {
-    staff: '',
-    startingDate: '',
-    endingDate: '',
-    minNet: '',
-    maxNet: '',
-    minReceived: '',
-    maxReceived: '',
-    minProfit: '',
-    maxProfit: '',
-    top: '',
-  }
+    staff: "",
+    startingDate: "",
+    endingDate: "",
+    minNet: "",
+    maxNet: "",
+    minReceived: "",
+    maxReceived: "",
+    minProfit: "",
+    maxProfit: "",
+    top: "",
+  };
 
   //////////////////////////////////////// STATES ////////////////////////////////////////////
-  const [filters, setFilters] = useState(initialFilterState)
+  const [filters, setFilters] = useState(initialFilterState);
 
   //////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
 
   //////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////
   const handleChange = (field, value) => {
-    setFilters(pre => ({ ...pre, [field]: value }))
-  }
+    setFilters((pre) => ({ ...pre, [field]: value }));
+  };
   const handleFilter = () => {
-    dispatch(filterSaleReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
-
+    dispatch(filterSaleReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
+  };
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
@@ -62,12 +61,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                 <Select
                   name="staff"
                   type="text"
-                  onChange={(e) => handleChange('staff', e.target.value)}
+                  onChange={(e) => handleChange("staff", e.target.value)}
                   size="small"
-                  fullWidth>
-                  <MenuItem value={''} >None</MenuItem>
+                  fullWidth
+                >
+                  <MenuItem value={""}>None</MenuItem>
                   {employees.map((employee, index) => (
-                    <MenuItem value={employee.username} key={index}>{employee.username}{" "}</MenuItem>
+                    <MenuItem value={employee.username} key={index}>
+                      {employee.username}{" "}
+                    </MenuItem>
                   ))}
                 </Select>
               </div>
@@ -80,8 +82,12 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DemoContainer components={["DesktopDatePicker"]}>
                         <DesktopDatePicker
-                          slotProps={{ textField: { size: "small", maxWidth: 200 } }}
-                          onChange={(date) => handleChange("startindDate", date.$d)}
+                          slotProps={{
+                            textField: { size: "small", maxWidth: 200 },
+                          }}
+                          onChange={(date) =>
+                            handleChange("startindDate", date.$d)
+                          }
                           label="From"
                         />
                       </DemoContainer>
@@ -94,7 +100,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                         <DesktopDatePicker
                           className="w-3/6"
                           label="To"
-                          onChange={(date) => handleChange("endingDate", date.$d)}
+                          onChange={(date) =>
+                            handleChange("endingDate", date.$d)
+                          }
                           slotProps={{ textField: { size: "small" } }}
                         />
                       </DemoContainer>
@@ -114,7 +122,7 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.minNet}
-                      onChange={(e) => handleChange('minNet', e.target.value)}
+                      onChange={(e) => handleChange("minNet", e.target.value)}
                     />
                   </div>
                   <div>
@@ -123,7 +131,7 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.maxNet}
-                      onChange={(e) => handleChange('maxNet', e.target.value)}
+                      onChange={(e) => handleChange("maxNet", e.target.value)}
                     />
                   </div>
                 </div>
@@ -140,7 +148,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.minReceived}
-                      onChange={(e) => handleChange('minReceived', e.target.value)}
+                      onChange={(e) =>
+                        handleChange("minReceived", e.target.value)
+                      }
                     />
                   </div>
                   <div>
@@ -149,7 +159,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.maxReceived}
-                      onChange={(e) => handleChange('maxReceived', e.target.value)}
+                      onChange={(e) =>
+                        handleChange("maxReceived", e.target.value)
+                      }
                     />
                   </div>
                 </div>
@@ -166,7 +178,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.minProfit}
-                      onChange={(e) => handleChange('minProfit', e.target.value)}
+                      onChange={(e) =>
+                        handleChange("minProfit", e.target.value)
+                      }
                     />
                   </div>
                   <div>
@@ -175,7 +189,9 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
                       type="number"
                       size="small"
                       value={filters.maxProfit}
-                      onChange={(e) => handleChange('maxProfit', e.target.value)}
+                      onChange={(e) =>
+                        handleChange("maxProfit", e.target.value)
+                      }
                     />
                   </div>
                 </div>
@@ -186,7 +202,7 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
               <div className="flex flex-col gap-2 pt-5">
                 <div>Type of Payment : </div>
                 <Select
-                  onChange={(e) => handleChange('top', e.target.value)}
+                  onChange={(e) => handleChange("top", e.target.value)}
                   name="top"
                   type="text"
                   size="small"
@@ -202,13 +218,15 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
           <div className="flex gap-4 justify-end">
             <button
               variant="contained"
-              className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+              className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+            >
               Reset
             </button>
             <button
               variant="contained"
               className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
-              onClick={handleFilter}>
+              onClick={handleFilter}
+            >
               Apply Filters
             </button>
           </div>

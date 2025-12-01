@@ -1,16 +1,22 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Add, Close } from "@mui/icons-material";
-import { Path } from "../../utils";
-import { Chip, FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { PiMagnifyingGlass } from "react-icons/pi";
+import { Add, Close } from "@mui/icons-material";
 import { FiFilter } from "react-icons/fi";
+import {
+  Chip,
+  FormControl,
+  Input,
+  InputAdornment,
+  Tooltip,
+} from "@mui/material";
+
 import CreateUser from "./CreateEmployee";
 import Filter from "./Filter";
-import { searchUserReducer } from "../../redux/reducer/user";
+
+import { Path } from "@/utils";
 
 const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
-
   ///////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////
   const { pathname } = useLocation();
   const pathArr = pathname.split("/").filter((item) => item != "");
@@ -40,7 +46,7 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
   ///////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleSearch = (searchTerm) => {
     dispatch(searchUserReducer(searchTerm));
-  }
+  };
   const handleToggleFilters = () => {
     setOpenFilters((pre) => !pre);
   };
@@ -51,24 +57,25 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
   };
 
   return (
-    <div className="flex flex-col ">
+    <div className="w-full flex flex-col">
       <div className="w-full text-[14px] ">
         <Path />
       </div>
 
-      <div className="flex justify-between items-center mb-5">
-        <h1 className="text-primary-blue text-[32px] capitalize font-light">{title}</h1>
+      <div className="w-full flex justify-between items-center mb-6 pr-2">
+        <h1 className="text-primary-blue text-[32px] capitalize font-light">
+          {title}
+        </h1>
 
         {showEmployeeTopBar && (
           <div className="flex items-center gap-2">
-            {
-              isFiltered &&
+            {isFiltered && (
               <Chip
                 label="Filtered"
                 onDelete={() => setIsFiltered(false)}
                 deleteIcon={<Close />}
               />
-            }
+            )}
             <div className="bg-[#ebf2f5] hover:bg-[#dfe6e8] p-1 pl-2 pr-2 rounded-md w-48">
               <FormControl>
                 <Input
@@ -85,10 +92,12 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
             <Tooltip title="Filter" arrow placement="top">
               <div
                 onClick={handleToggleFilters}
-                className={` p-2 rounded-md cursor-pointer ${openFilters
-                  ? "text-[#20aee3] bg-[#e4f1ff]"
-                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
-                  }`}>
+                className={` p-2 rounded-md cursor-pointer ${
+                  openFilters
+                    ? "text-[#20aee3] bg-[#e4f1ff]"
+                    : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                }`}
+              >
                 <FiFilter className="text-[25px] " />
               </div>
             </Tooltip>
@@ -124,7 +133,11 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
         )}
       </div>
       <CreateUser open={open} scroll={scroll} setOpen={setOpen} />
-      <Filter open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
+      <Filter
+        open={openFilters}
+        setOpen={setOpenFilters}
+        setIsFiltered={setIsFiltered}
+      />
     </div>
   );
 };

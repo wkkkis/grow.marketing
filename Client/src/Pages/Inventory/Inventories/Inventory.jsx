@@ -1,23 +1,37 @@
 import React, { useEffect, useState } from "react";
-import { Table } from "../../../Components";
-import Topbar from "./Topbar";
 import { useDispatch, useSelector } from "react-redux";
-import { getEmployeeInventories, getInventories, updateInventory } from "../../../redux/action/inventory";
-import { getInventoriesReducer, getInventoryReducer, } from "../../../redux/reducer/inventory";
-import { Avatar, AvatarGroup, Tooltip, styled } from "@mui/material";
-import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
-import { PiArchiveBoxLight, PiArchiveLight, PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
+
+import { MenuItem, menuItemClasses } from "@mui/base";
+import { Tooltip, styled } from "@mui/material";
 import { CiEdit } from "react-icons/ci";
+import { format } from "timeago.js";
+import {
+  PiArchiveBoxLight,
+  PiArchiveLight,
+  PiTrashLight,
+} from "react-icons/pi";
+
+import { Table } from "@/Components";
+
+import DeleteInventory from "./DeleteInventory";
 import UpdateStatusModal from "./UpdateStatus";
 import ViewInventory from "./ViewInventory";
-import Filter from "./Filter";
-import Kanban from "./Kanban/Kanban";
-import DeleteInventory from "./DeleteInventory";
 import EditInventory from "./EditInventory";
-import { format } from "timeago.js";
-import { Loader } from "../../../utils";
-import { Archive, Unarchive } from "@mui/icons-material";
+import Kanban from "./Kanban/Kanban";
+import Filter from "./Filter";
+import Topbar from "./Topbar";
+
+import {
+  getEmployeeInventories,
+  getInventories,
+  updateInventory,
+} from "@/redux/action/inventory";
+import {
+  getInventoriesReducer,
+  getInventoryReducer,
+} from "@/redux/reducer/inventory";
+
+import { Loader } from "@/utils";
 
 const blue = {
   100: "#DAECFF",
@@ -54,9 +68,13 @@ const StyledListbox = styled("ul")(
       overflow: auto;
       outline: 0px;
       background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+      border: 1px solid ${
+        theme.palette.mode === "dark" ? grey[700] : grey[200]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
+      box-shadow: 0px 4px 30px ${
+        theme.palette.mode === "dark" ? grey[900] : grey[200]
+      };
       z-index: 1;
       `
 );
@@ -73,8 +91,12 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        outline: 3px solid ${
+          theme.palette.mode === "dark" ? blue[600] : blue[200]
+        };
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
     
@@ -83,7 +105,9 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
       `
@@ -93,8 +117,10 @@ function Inventory() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const descriptionElementRef = React.useRef(null);
   const dispatch = useDispatch();
-  const { inventories, allInventories, isFetching, error } = useSelector((state) => state.inventory);
-  const { loggedUser } = useSelector(state => state.user)
+  const { inventories, allInventories, isFetching, error } = useSelector(
+    (state) => state.inventory
+  );
+  const { loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
       field: "uid",
@@ -114,7 +140,9 @@ function Inventory() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.sellerName}</span>
+          <span className="font-primary capitalize">
+            {params.row.sellerName}
+          </span>
         </Tooltip>
       ),
     },
@@ -125,7 +153,9 @@ function Inventory() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.sellerPhone}</span>
+          <span className="font-primary capitalize">
+            {params.row.sellerPhone}
+          </span>
         </Tooltip>
       ),
     },
@@ -136,7 +166,9 @@ function Inventory() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.sellerCity}</span>
+          <span className="font-primary capitalize">
+            {params.row.sellerCity}
+          </span>
         </Tooltip>
       ),
     },
@@ -147,7 +179,9 @@ function Inventory() {
       width: 180,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.project?.title}</span>
+          <span className="font-primary capitalize">
+            {params.row.project?.title}
+          </span>
         </Tooltip>
       ),
     },
@@ -158,7 +192,9 @@ function Inventory() {
       width: 180,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.propertyNumber}</span>
+          <span className="font-primary capitalize">
+            {params.row.propertyNumber}
+          </span>
         </Tooltip>
       ),
     },
@@ -191,7 +227,9 @@ function Inventory() {
       width: 150,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{format(params.row.createdAt)}</span>
+          <span className="font-primary capitalize">
+            {format(params.row.createdAt)}
+          </span>
         </Tooltip>
       ),
     },
@@ -202,8 +240,7 @@ function Inventory() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px] items-center transition-all">
-          {
-            loggedUser?.role != 'employee' &&
+          {loggedUser?.role != "employee" && (
             <Tooltip arrow placement="top" title="Delete">
               {" "}
               <PiTrashLight
@@ -211,28 +248,43 @@ function Inventory() {
                 className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
               />
             </Tooltip>
-          }
+          )}
           <Tooltip arrow placement="top" title="Edit">
             {" "}
-            <CiEdit onClick={() => handleOpenEditModal(params.row)} className="cursor-pointer text-green-500 text-[23px] hover:text-green-600" />
+            <CiEdit
+              onClick={() => handleOpenEditModal(params.row)}
+              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+            />
           </Tooltip>
-          <Tooltip arrow placement="top" title={params.row.isArchived ? "Un Archive" : "Archive"}>
+          <Tooltip
+            arrow
+            placement="top"
+            title={params.row.isArchived ? "Un Archive" : "Archive"}
+          >
             {" "}
-            {
-              params.row.isArchived
-                ?
-                <PiArchiveLight onClick={() => handleUnArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-                :
-                <PiArchiveBoxLight onClick={() => handleArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-            }
+            {params.row.isArchived ? (
+              <PiArchiveLight
+                onClick={() => handleUnArchive(params.row)}
+                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+              />
+            ) : (
+              <PiArchiveBoxLight
+                onClick={() => handleArchive(params.row)}
+                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+              />
+            )}
           </Tooltip>
         </div>
       ),
     },
   ];
 
-  const unarchivedInventories = inventories.filter(inventory => !inventory.isArchived)
-  const archivedInventories = inventories.filter(inventory => inventory.isArchived)
+  const unarchivedInventories = inventories.filter(
+    (inventory) => !inventory.isArchived
+  );
+  const archivedInventories = inventories.filter(
+    (inventory) => inventory.isArchived
+  );
 
   ////////////////////////////////////// STATES //////////////////////////////
   const [scroll, setScroll] = useState("paper");
@@ -250,11 +302,9 @@ function Inventory() {
 
   ////////////////////////////////////// USE EFFECTS //////////////////////////////
   useEffect(() => {
-    loggedUser?.role == 'employee'
-      ?
-      dispatch(getInventories())
-      :
-      dispatch(getEmployeeInventories());
+    loggedUser?.role == "employee"
+      ? dispatch(getInventories())
+      : dispatch(getEmployeeInventories());
   }, [options.showArchivedInventories]);
 
   useEffect(() => {
@@ -267,19 +317,23 @@ function Inventory() {
   }, [open]);
   useEffect(() => {
     if (!isFiltered) {
-      dispatch(getInventoriesReducer(allInventories))
+      dispatch(getInventoriesReducer(allInventories));
     }
-  }, [isFiltered])
+  }, [isFiltered]);
   ////////////////////////////////////// FUNCTION //////////////////////////////\
   const handleOpenStatusModal = (inventory) => {
     setOpenStatusModal(true);
     dispatch(getInventoryReducer(inventory));
   };
   const handleArchive = (inventory) => {
-    dispatch(updateInventory(inventory._id, { isArchived: true }, { loading: false }));
+    dispatch(
+      updateInventory(inventory._id, { isArchived: true }, { loading: false })
+    );
   };
   const handleUnArchive = (inventory) => {
-    dispatch(updateInventory(inventory._id, { isArchived: false }, { loading: false }));
+    dispatch(
+      updateInventory(inventory._id, { isArchived: false }, { loading: false })
+    );
   };
   const handleOpenViewModal = (leadId) => {
     setOpenViewModal(true);
@@ -296,28 +350,57 @@ function Inventory() {
 
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
-
-      <EditInventory scroll={scroll} open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteInventory open={openDeleteModal} setOpen={setOpenDeleteModal} inventoryId={selectedInventoryId} />
-      <UpdateStatusModal open={openStatusModal} setOpen={setOpenStatusModal} inventoryId={selectedInventoryId} />
-      <Filter open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
-      <ViewInventory scroll={scroll} open={openViewModel} setOpen={setOpenViewModal} inventoryId={selectedInventoryId} />
-      <Topbar options={options} setOptions={setOptions} openFilters={openFilters} setOpenFilters={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />
-      {
-        options.isKanbanView
-          ?
-          <Kanban options={options} setOptions={setOptions} />
-          :
-          <div className="flex justify-center items-center " >
-            <Table
-              rows={options.showArchivedInventories ? archivedInventories : unarchivedInventories}
-              columns={columns}
-              rowsPerPage={10}
-              isFetching={isFetching}
-              error={error}
-            />
-          </div>
-      }
+      <EditInventory
+        scroll={scroll}
+        open={openEditModal}
+        setOpen={setOpenEditModal}
+      />
+      <DeleteInventory
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        inventoryId={selectedInventoryId}
+      />
+      <UpdateStatusModal
+        open={openStatusModal}
+        setOpen={setOpenStatusModal}
+        inventoryId={selectedInventoryId}
+      />
+      <Filter
+        open={openFilters}
+        setOpen={setOpenFilters}
+        setIsFiltered={setIsFiltered}
+      />
+      <ViewInventory
+        scroll={scroll}
+        open={openViewModel}
+        setOpen={setOpenViewModal}
+        inventoryId={selectedInventoryId}
+      />
+      <Topbar
+        options={options}
+        setOptions={setOptions}
+        openFilters={openFilters}
+        setOpenFilters={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
+      {options.isKanbanView ? (
+        <Kanban options={options} setOptions={setOptions} />
+      ) : (
+        <div className="flex justify-center items-center ">
+          <Table
+            rows={
+              options.showArchivedInventories
+                ? archivedInventories
+                : unarchivedInventories
+            }
+            columns={columns}
+            rowsPerPage={10}
+            isFetching={isFetching}
+            error={error}
+          />
+        </div>
+      )}
     </div>
   );
 }

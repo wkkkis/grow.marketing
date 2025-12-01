@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from "react";
-import Board from "./Board";
-import { DragDropContext } from "react-beautiful-dnd";
 import { useDispatch, useSelector } from "react-redux";
-import { updateLead } from "../../../redux/action/lead";
-import { CircularProgress } from "@mui/material";
+import { DragDropContext } from "react-beautiful-dnd";
 import { ThreeDots } from "react-loader-spinner";
+
+import Board from "./Board";
+
+import { updateLead } from "@/redux/action/lead";
 
 const Kanban = ({ options, setOptions }) => {
   /////////////////////////////////////// VARIABLES ////////////////////////////////////////
   const dispatch = useDispatch();
   const { leads, isFetching } = useSelector((state) => state.lead);
-  const archivedLeads = leads.filter(lead => lead.isArchived)
-  const unarchivedLeads = leads.filter(lead => !lead.isArchived)
+  const archivedLeads = leads.filter((lead) => lead.isArchived);
+  const unarchivedLeads = leads.filter((lead) => !lead.isArchived);
   let initialFilteredLeadsState = {
     closedLost: [],
     followedUpCall: [],
@@ -26,28 +27,39 @@ const Kanban = ({ options, setOptions }) => {
   };
 
   const statuses = [
-    'closedLost',
-    'followedUpCall',
-    'contactedCallAttempt',
-    'contactedCall',
-    'followedUpEmail',
-    'contactedEmail',
-    'new',
-    'meetingDone',
-    'closedWon',
-    'meetingAttempt',
-  ]
+    "closedLost",
+    "followedUpCall",
+    "contactedCallAttempt",
+    "contactedCall",
+    "followedUpEmail",
+    "contactedEmail",
+    "new",
+    "meetingDone",
+    "closedWon",
+    "meetingAttempt",
+  ];
   /////////////////////////////////////// STATE ////////////////////////////////////////
   let [filteredLeads, setFilteredLeads] = useState(initialFilteredLeadsState);
-  const { closedLost, followedUpCall, contactedCallAttempt, contactedCall, followedUpEmail, contactedEmail, new: newLeads, meetingDone, closedWon, meetingAttempt, } = filteredLeads;
+  const {
+    closedLost,
+    followedUpCall,
+    contactedCallAttempt,
+    contactedCall,
+    followedUpEmail,
+    contactedEmail,
+    new: newLeads,
+    meetingDone,
+    closedWon,
+    meetingAttempt,
+  } = filteredLeads;
 
   /////////////////////////////////////// USE EFFECT /////////////////////////////////////
   useEffect(() => {
     statuses.forEach(
       (status) =>
-      (filteredLeads[status] = (options.showArchivedLeads ? archivedLeads : unarchivedLeads).filter(
-        (lead) => lead.status == status
-      ))
+        (filteredLeads[status] = (
+          options.showArchivedLeads ? archivedLeads : unarchivedLeads
+        ).filter((lead) => lead.status == status))
     );
     setFilteredLeads({ ...filteredLeads });
   }, [unarchivedLeads, archivedLeads]);
@@ -63,7 +75,11 @@ const Kanban = ({ options, setOptions }) => {
     // Move the dragged lead from the source to the destination column
     const draggedLead = sourceColumn.leads[result.source.index];
     filteredLeads[sourceColumn.title].splice(result.source.index, 1);
-    filteredLeads[destinationColumn.title].splice(result.destination.index, 0, draggedLead);
+    filteredLeads[destinationColumn.title].splice(
+      result.destination.index,
+      0,
+      draggedLead
+    );
     setFilteredLeads({ ...filteredLeads });
 
     // upating lead status in backend/database
@@ -115,9 +131,13 @@ const Kanban = ({ options, setOptions }) => {
       ) : (
         <DragDropContext onDragEnd={handleDragEnd}>
           <div className="flex justify-start gap-[1rem] w-full min-h-[30rem] h-fit pb-[1rem] overflow-x-scroll capitalize">
-            <Board leads={closedLost} title='closed Lost' _id='1' />
+            <Board leads={closedLost} title="closed Lost" _id="1" />
             <Board leads={followedUpCall} title="followed Up Call" _id="2" />
-            <Board leads={contactedCallAttempt} title="contacted Call Attempt" _id="3" />
+            <Board
+              leads={contactedCallAttempt}
+              title="contacted Call Attempt"
+              _id="3"
+            />
             <Board leads={contactedCall} title="contacted Call" _id="4" />
             <Board leads={followedUpEmail} title="followed Up Email" _id="5" />
             <Board leads={contactedEmail} title="contacted Email" _id="6" />

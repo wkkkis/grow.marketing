@@ -1,30 +1,35 @@
-import React, { useEffect, useState } from "react";
-import Topbar from "./Topbar";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { getEmployeeLeads, getLead, getLeads } from "../../redux/action/lead";
-import EditModal from "./EditModal";
-import DeleteModal from "./DeleteModal";
-import { Tooltip } from "@mui/material";
-import { styled } from "@mui/system";
-import { Table } from "../../Components";
-import { format } from "timeago.js";
-import { getLeadReducer, getLeadsReducer } from "../../redux/reducer/lead";
-import UpateStatusModal from "./UpdateStatus";
-import ShiftLeadModal from "./ShiftLead";
-import ShareLeadModal from "./ShareLead";
-import Filter from "./Filter";
-import Kanban from "./Kanban/Kanban";
-import { CCallout } from "@coreui/react";
-import { CiEdit } from "react-icons/ci";
 import { PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
 import { IoOpenOutline } from "react-icons/io5";
-import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
-import Lead from "./Lead";
-import { Link, useNavigate } from "react-router-dom";
-import Attachments from "./Attachments/Attachments";
+import { CCallout } from "@coreui/react";
+import { Tooltip } from "@mui/material";
+import { CiEdit } from "react-icons/ci";
+import { styled } from "@mui/system";
 import moment from "moment";
-import { getProjectReducer } from "../../redux/reducer/project";
-import { getProject } from "../../redux/action/project";
+import {
+  Dropdown,
+  Menu,
+  MenuButton,
+  MenuItem,
+  menuItemClasses,
+} from "@mui/base";
+
+import Attachments from "./Attachments/Attachments";
+import UpateStatusModal from "./UpdateStatus";
+import ShareLeadModal from "./ShareLead";
+import ShiftLeadModal from "./ShiftLead";
+import DeleteModal from "./DeleteModal";
+import Kanban from "./Kanban/Kanban";
+import EditModal from "./EditModal";
+import Filter from "./Filter";
+import Topbar from "./Topbar";
+
+import { Table } from "@/Components";
+
+import { getLeadReducer, getLeadsReducer } from "@/redux/reducer/lead";
+import { getEmployeeLeads, getLeads } from "@/redux/action/lead";
 
 const blue = {
   100: "#DAECFF",
@@ -61,9 +66,13 @@ const StyledListbox = styled("ul")(
       overflow: auto;
       outline: 0px;
       background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+      border: 1px solid ${
+        theme.palette.mode === "dark" ? grey[700] : grey[200]
+      };
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
+      box-shadow: 0px 4px 30px ${
+        theme.palette.mode === "dark" ? grey[900] : grey[200]
+      };
       z-index: 1;
       `
 );
@@ -80,8 +89,12 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        outline: 3px solid ${
+          theme.palette.mode === "dark" ? blue[600] : blue[200]
+        };
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
     
@@ -90,7 +103,9 @@ const StyledMenuItem = styled(MenuItem)(
       }
     
       &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
+        background-color: ${
+          theme.palette.mode === "dark" ? grey[800] : grey[100]
+        };
         color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       }
       `
@@ -100,8 +115,10 @@ function Leads({ type, showSidebar }) {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { leads, allLeads, isFetching, error } = useSelector((state) => state.lead);
-  console.log('leads', leads)
+  const { leads, allLeads, isFetching, error } = useSelector(
+    (state) => state.lead
+  );
+  console.log("leads", leads);
   const { currentProject } = useSelector((state) => state.project);
   const archivedLeads = leads.filter((lead) => lead.isArchived);
   const unarchivedLeads = leads.filter((lead) => !lead.isArchived);
@@ -113,7 +130,9 @@ function Leads({ type, showSidebar }) {
       headerName: "ID",
       headerClassName: "super-app-theme--header",
       width: 70,
-      renderCell: (params) => <div className="font-primary font-light">{params.row?.uid}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row?.uid}</div>
+      ),
     },
     {
       field: "allocatedTo",
@@ -123,14 +142,17 @@ function Leads({ type, showSidebar }) {
       renderCell: (params) => (
         <div
           className={`capitalize font-primary font-light`}
-          onClick={() => handleOpenViewModal(params.row?._id)}>
-          {
-            params.row?.allocatedTo?.length > 0
-              ?
-              params.row?.allocatedTo?.map((user) => <span className="text-[#20aee3] hover:text-[#007bff] cursor-pointer " >{user?.username} </span>)
-              :
-              <span >Not Allocated</span>
-          }
+          onClick={() => handleOpenViewModal(params.row?._id)}
+        >
+          {params.row?.allocatedTo?.length > 0 ? (
+            params.row?.allocatedTo?.map((user) => (
+              <span className="text-[#20aee3] hover:text-[#007bff] cursor-pointer ">
+                {user?.username}{" "}
+              </span>
+            ))
+          ) : (
+            <span>Not Allocated</span>
+          )}
         </div>
       ),
     },
@@ -142,7 +164,8 @@ function Leads({ type, showSidebar }) {
       renderCell: (params) => (
         <div
           className={`text-[#20aee3] hover:text-[#007bff] capitalize cursor-pointer font-primary font-light`}
-          onClick={() => handleOpenViewModal(params.row?._id)}>
+          onClick={() => handleOpenViewModal(params.row?._id)}
+        >
           {params.row?.clientName}
         </div>
       ),
@@ -153,7 +176,9 @@ function Leads({ type, showSidebar }) {
       headerClassName: "super-app-theme--header",
       width: 150,
       renderCell: (params) => (
-        <div className={`font-primary font-light`}>{params.row?.client?.phone || params.row?.clientPhone}</div>
+        <div className={`font-primary font-light`}>
+          {params.row?.client?.phone || params.row?.clientPhone}
+        </div>
       ),
     },
     {
@@ -162,7 +187,9 @@ function Leads({ type, showSidebar }) {
       width: 110,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
-        <div className="font-primary font-light">{moment(params.row?.createdAt).format("DD-MM-YYYY")}</div>
+        <div className="font-primary font-light">
+          {moment(params.row?.createdAt).format("DD-MM-YYYY")}
+        </div>
       ),
     },
     {
@@ -171,7 +198,9 @@ function Leads({ type, showSidebar }) {
       headerName: "Priority",
       width: 120,
       renderCell: (params) => (
-        <div className="capitalize font-primary font-light">{params.row?.priority}</div>
+        <div className="capitalize font-primary font-light">
+          {params.row?.priority}
+        </div>
       ),
     },
     {
@@ -182,26 +211,101 @@ function Leads({ type, showSidebar }) {
       renderCell: (params) => (
         <span
           className={`border-[1px] px-[8px] py-[4px] rounded-full capitalize font-primary font-medium 
-          ${params.row?.status == "closedWon" ? "border-green-500 text-green-500" : ""} 
-          ${params.row?.status == "closedLost" ? "border-red-400 text-red-400" : ""} 
-          ${params.row?.status == "followedUpCall" ? "border-sky-400 text-sky-400" : ""}
-          ${params.row?.status == "contactedCallAttempt" ? "border-orange-400 text-orange-400" : ""} 
-          ${params.row?.status == "contactedCall" ? "border-yellow-500 text-yellow-500" : ""}
-          ${params.row?.status == "followedUpEmail" ? "border-lime-400 text-lime-500" : ""} 
-          ${params.row?.status == "contactedEmail" ? "border-teal-400 text-teal-500" : ""} 
-          ${params.row?.status == "meetingDone" ? "border-indigo-400 text-indigo-500" : ""}
-          ${params.row?.status == "meetingAttempt" ? "border-pink-400 text-pink-500" : ""}
-          ${params.row?.status == "new" ? "border-rose-700 text-rose-700" : ""}`}>
+          ${
+            params.row?.status == "closedWon"
+              ? "border-green-500 text-green-500"
+              : ""
+          } 
+          ${
+            params.row?.status == "closedLost"
+              ? "border-red-400 text-red-400"
+              : ""
+          } 
+          ${
+            params.row?.status == "followedUpCall"
+              ? "border-sky-400 text-sky-400"
+              : ""
+          }
+          ${
+            params.row?.status == "contactedCallAttempt"
+              ? "border-orange-400 text-orange-400"
+              : ""
+          } 
+          ${
+            params.row?.status == "contactedCall"
+              ? "border-yellow-500 text-yellow-500"
+              : ""
+          }
+          ${
+            params.row?.status == "followedUpEmail"
+              ? "border-lime-400 text-lime-500"
+              : ""
+          } 
+          ${
+            params.row?.status == "contactedEmail"
+              ? "border-teal-400 text-teal-500"
+              : ""
+          } 
+          ${
+            params.row?.status == "meetingDone"
+              ? "border-indigo-400 text-indigo-500"
+              : ""
+          }
+          ${
+            params.row?.status == "meetingAttempt"
+              ? "border-pink-400 text-pink-500"
+              : ""
+          }
+          ${
+            params.row?.status == "new" ? "border-rose-700 text-rose-700" : ""
+          }`}
+        >
           <span>
-            {params.row?.status == "closedWon" ? <div>Closed Won</div> : <div></div>}
-            {params.row?.status == "closedLost" ? <div>Closed Lost</div> : <div></div>}
-            {params.row?.status == "followedUpCall" ? <div>Followed Up Call</div> : <div></div>}
-            {params.row?.status == "contactedCallAttempt" ? <div>Contacted Call Attempt</div> : <div></div>}
-            {params.row?.status == "contactedCall" ? <div>Contacted Call</div> : <div></div>}
-            {params.row?.status == "followedUpEmail" ? <div>Followed Up Email</div> : <div></div>}
-            {params.row?.status == "contactedEmail" ? <div>Contacted Email</div> : <div></div>}
-            {params.row?.status == "meetingDone" ? <div>Meeting Done</div> : <div></div>}
-            {params.row?.status == "meetingAttempt" ? <div>Meeting Attempt</div> : <div></div>}
+            {params.row?.status == "closedWon" ? (
+              <div>Closed Won</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "closedLost" ? (
+              <div>Closed Lost</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "followedUpCall" ? (
+              <div>Followed Up Call</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "contactedCallAttempt" ? (
+              <div>Contacted Call Attempt</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "contactedCall" ? (
+              <div>Contacted Call</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "followedUpEmail" ? (
+              <div>Followed Up Email</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "contactedEmail" ? (
+              <div>Contacted Email</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "meetingDone" ? (
+              <div>Meeting Done</div>
+            ) : (
+              <div></div>
+            )}
+            {params.row?.status == "meetingAttempt" ? (
+              <div>Meeting Attempt</div>
+            ) : (
+              <div></div>
+            )}
             {params.row?.status == "new" ? <div>New</div> : <div></div>}
           </span>
         </span>
@@ -212,7 +316,11 @@ function Leads({ type, showSidebar }) {
       headerName: "Property",
       width: 150,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary font-light capitalize">{params.row?.project?.title || params.row?.property?.title}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light capitalize">
+          {params.row?.project?.title || params.row?.property?.title}
+        </div>
+      ),
     },
     {
       field: "actions",
@@ -231,7 +339,10 @@ function Leads({ type, showSidebar }) {
             </Tooltip>
           )}
           <Tooltip placement="top" title="View">
-            <div className="cursor-pointer" onClick={() => handleOpenViewModal(params.row?._id)}>
+            <div
+              className="cursor-pointer"
+              onClick={() => handleOpenViewModal(params.row?._id)}
+            >
               <IoOpenOutline className="cursor-pointer text-orange-500 text-[23px] hover:text-orange-400" />
             </div>
           </Tooltip>
@@ -253,27 +364,34 @@ function Leads({ type, showSidebar }) {
             <Menu slots={{ listbox: StyledListbox }}>
               <StyledMenuItem
                 className="text-gray-600 flex font-primary"
-                onClick={() => handleOpenStatusModal(params.row)}>
+                onClick={() => handleOpenStatusModal(params.row)}
+              >
                 Update Status
               </StyledMenuItem>
               <StyledMenuItem
                 className="text-gray-600 flex font-primary"
-                onClick={() => handleOpenShiftLeadModal(params.row)}>
+                onClick={() => handleOpenShiftLeadModal(params.row)}
+              >
                 Shift Lead
               </StyledMenuItem>
               <StyledMenuItem
                 className="text-gray-600 flex font-primary"
-                onClick={() => handleOpenShareLeadModal(params.row)}>
-                {params.row?.allocatedTo?.length > 0 ? 'Share Lead' : 'Allocate Lead'}
+                onClick={() => handleOpenShareLeadModal(params.row)}
+              >
+                {params.row?.allocatedTo?.length > 0
+                  ? "Share Lead"
+                  : "Allocate Lead"}
               </StyledMenuItem>
               <StyledMenuItem
                 className="text-gray-600 flex font-primary"
-                onClick={() => navigateToRefund(params.row)}>
+                onClick={() => navigateToRefund(params.row)}
+              >
                 Refunds
               </StyledMenuItem>
               <StyledMenuItem
                 onClick={() => handleOpenAttachmentModal(params.row._id)}
-                className="text-gray-600 flex font-primary">
+                className="text-gray-600 flex font-primary"
+              >
                 Attachments
               </StyledMenuItem>
             </Menu>
@@ -282,10 +400,12 @@ function Leads({ type, showSidebar }) {
       ),
     },
   ];
-  const filteredColumns = () => { }
+  const filteredColumns = () => {};
   let modifiedColumns = columns;
   if (role == "employee" && type == "all") {
-    modifiedColumns = modifiedColumns.filter((column) => column.field != "allocatedTo");
+    modifiedColumns = modifiedColumns.filter(
+      (column) => column.field != "allocatedTo"
+    );
   }
 
   ////////////////////////////////////// STATES //////////////////////////////
@@ -305,11 +425,9 @@ function Leads({ type, showSidebar }) {
   });
   ////////////////////////////////////// USE EFFECTS //////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeLeads())
-      :
-      dispatch(getLeads());
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeLeads())
+      : dispatch(getLeads());
   }, []);
 
   useEffect(() => {
@@ -317,7 +435,6 @@ function Leads({ type, showSidebar }) {
       dispatch(getLeadsReducer(allLeads));
     }
   }, [isFiltered]);
-
 
   ////////////////////////////////////// FUNCTION //////////////////////////////
   const handleOpenAttachmentModal = (leadId) => {
@@ -359,11 +476,25 @@ function Leads({ type, showSidebar }) {
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
       <EditModal open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} leadId={selectedLeadId} />
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        leadId={selectedLeadId}
+      />
       <UpateStatusModal open={openStatusModal} setOpen={setOpenStatusModal} />
-      <ShiftLeadModal open={openShiftLeadModal} setOpen={setOpenShiftLeadModal} />
-      <ShareLeadModal open={openShareLeadModal} setOpen={setOpenShareLeadModal} />
-      <Filter open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
+      <ShiftLeadModal
+        open={openShiftLeadModal}
+        setOpen={setOpenShiftLeadModal}
+      />
+      <ShareLeadModal
+        open={openShareLeadModal}
+        setOpen={setOpenShareLeadModal}
+      />
+      <Filter
+        open={openFilters}
+        setOpen={setOpenFilters}
+        setIsFiltered={setIsFiltered}
+      />
       <Attachments
         open={openAttachmentModal}
         setOpen={setOpenAttachmentModal}

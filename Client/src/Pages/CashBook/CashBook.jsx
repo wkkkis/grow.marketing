@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from "react";
-import { Tooltip } from "@mui/material";
-import Cards from "./Cards";
-import { Table } from "../../Components";
-import { Link } from "react-router-dom";
-import Topbar from "./Topbar";
 import { useDispatch, useSelector } from "react-redux";
-import { getCashbooks,getEmployeeCashbooks } from "../../redux/action/cashbook";
+import { PiTrashThin } from "react-icons/pi";
+import { Tooltip } from "@mui/material";
+
 import DeleteModal from "./DeleteModal";
-import { format } from "timeago.js";
-import { PiTrashLight, PiTrashThin } from "react-icons/pi";
+import { Table } from "@/Components";
+import Topbar from "./Topbar";
+import Cards from "./Cards";
+
+import { getCashbooks, getEmployeeCashbooks } from "@/redux/action/cashbook";
 
 function CashBook() {
   ///////////////////////////////////// VARIABLES ////////////////////////////////////////
   const dispatch = useDispatch();
-  const { cashbooks, isFetching, error } = useSelector((state) => state.cashbook);
+  const { cashbooks, isFetching, error } = useSelector(
+    (state) => state.cashbook
+  );
   const { loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
@@ -33,7 +35,9 @@ function CashBook() {
       headerClassName: "super-app-theme--header",
       width: 170,
       renderCell: (params) => (
-        <div className="font-primary capitalize px-8">{params.row.clientName}</div>
+        <div className="font-primary capitalize px-8">
+          {params.row.clientName}
+        </div>
       ),
     },
     {
@@ -41,7 +45,11 @@ function CashBook() {
       headerName: "Created",
       width: 120,
       headerClassName: "super-app-theme--header",
-      renderCell: (params) => <div className="font-primary">{new Date(params.row.createdAt).toLocaleDateString()}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">
+          {new Date(params.row.createdAt).toLocaleDateString()}
+        </div>
+      ),
     },
     {
       field: "top",
@@ -57,14 +65,18 @@ function CashBook() {
       headerName: "Payment details",
       headerClassName: "super-app-theme--header",
       width: 250,
-      renderCell: (params) => <div className="font-primary">{params.row.remarks}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.remarks}</div>
+      ),
     },
     {
       field: "amount",
       headerName: "Amount",
       headerClassName: "super-app-theme--header",
       width: 140,
-      renderCell: (params) => <div className="font-primary">{params.row.amount}</div>,
+      renderCell: (params) => (
+        <div className="font-primary">{params.row.amount}</div>
+      ),
     },
     // {
     //   field: "branch",
@@ -80,18 +92,20 @@ function CashBook() {
       width: 100,
       renderCell: (params) => (
         <div className="flex gap-[4px] ">
-          {
-            loggedUser?.role != 'employee' &&
+          {loggedUser?.role != "employee" && (
             <Tooltip arrow placement="top" title="Delete">
-              <PiTrashThin onClick={() => handleOpenDeleteModal(params.row._id)} className="text-red-500 text-[23px] cursor-pointer" />
+              <PiTrashThin
+                onClick={() => handleOpenDeleteModal(params.row._id)}
+                className="text-red-500 text-[23px] cursor-pointer"
+              />
             </Tooltip>
-          }
+          )}
         </div>
       ),
     },
   ];
-  const cashbooksIn = cashbooks.filter(cashbook => cashbook.type == 'in')
-  const cashbooksOut = cashbooks.filter(cashbook => cashbook.type == 'out')
+  const cashbooksIn = cashbooks.filter((cashbook) => cashbook.type == "in");
+  const cashbooksOut = cashbooks.filter((cashbook) => cashbook.type == "out");
 
   ///////////////////////////////////// STATES //////////////////////////////////////
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
@@ -99,11 +113,9 @@ function CashBook() {
 
   ///////////////////////////////////// USE EFFECTS //////////////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeCashbooks())
-      :
-      dispatch(getCashbooks());
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeCashbooks())
+      : dispatch(getCashbooks());
   }, []);
 
   ///////////////////////////////////// FUNCTIONS //////////////////////////////////////
@@ -114,7 +126,11 @@ function CashBook() {
 
   return (
     <div className="h-auto w-full font-primary">
-      <DeleteModal open={openDeleteModal} setOpen={setOpenDeleteModal} cashbookId={cashbookId} />
+      <DeleteModal
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        cashbookId={cashbookId}
+      />
 
       <Topbar />
 

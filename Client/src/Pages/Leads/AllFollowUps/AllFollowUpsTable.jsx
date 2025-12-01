@@ -1,20 +1,32 @@
-import React, { useState } from "react";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { getFollowUpsStats, getEmployeeFollowUpsStats } from "../../../redux/action/followUp";
-import Lead from "../Lead";
-import moment from "moment";
-import { Table } from "../../../Components";
-import { Tooltip } from "@mui/material";
-import { IoOpenOutline } from "react-icons/io5";
-import { getLeadReducer } from "../../../redux/reducer/lead";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Loader } from "../../../utils";
+import { useDispatch, useSelector } from "react-redux";
+import { IoOpenOutline } from "react-icons/io5";
+import { Tooltip } from "@mui/material";
+import moment from "moment";
+
+import { Table } from "@/Components";
+
+import { getLeadReducer } from "@/redux/reducer/lead";
+import {
+  getFollowUpsStats,
+  getEmployeeFollowUpsStats,
+} from "@/redux/action/followUp";
+
+import { Loader } from "@/utils";
 
 const AllFollowUpsTable = () => {
   /////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////
   const dispatch = useDispatch();
-  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const DAYS = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
   const { followUpsStats, isFetching } = useSelector((state) => state.followUp);
   const { loggedUser } = useSelector((state) => state.user);
   const navigate = useNavigate();
@@ -50,8 +62,9 @@ const AllFollowUpsTable = () => {
     return createData(stat.date, DAYS[inputDate.getDay()], stat.followUps);
   });
 
-  const sortedRows = rows
-    .sort((a, b) => moment(a.date, "MM/DD/YYYY").diff(moment(b.date, "MM/DD/YYYY"))) // Sort by date
+  const sortedRows = rows.sort((a, b) =>
+    moment(a.date, "MM/DD/YYYY").diff(moment(b.date, "MM/DD/YYYY"))
+  ); // Sort by date
 
   const filteredRows = sortedRows.filter((stat) => {
     const dateParts = stat.date.split("/");
@@ -83,7 +96,9 @@ const AllFollowUpsTable = () => {
       headerName: "ID",
       headerClassName: "super-app-theme--header",
       width: 70,
-      renderCell: (params) => <div className="font-primary font-light">{params.row?.uid}</div>,
+      renderCell: (params) => (
+        <div className="font-primary font-light">{params.row?.uid}</div>
+      ),
     },
     {
       field: "leadId?.source",
@@ -92,7 +107,9 @@ const AllFollowUpsTable = () => {
       width: 100,
       renderCell: (params) => (
         <Tooltip title={params.row?.leadId?.source} arrow placement="bottom">
-          <div className="font-primary font-light capitalize">{params.row?.leadId?.source}</div>
+          <div className="font-primary font-light capitalize">
+            {params.row?.leadId?.source}
+          </div>
         </Tooltip>
       ),
     },
@@ -102,8 +119,14 @@ const AllFollowUpsTable = () => {
       headerClassName: "super-app-theme--header",
       width: 130,
       renderCell: (params) => (
-        <Tooltip title={params.row?.leadId?.property?.title} arrow placement="bottom">
-          <div className="font-primary font-light capitalize">{params.row?.leadId?.property?.title}</div>
+        <Tooltip
+          title={params.row?.leadId?.property?.title}
+          arrow
+          placement="bottom"
+        >
+          <div className="font-primary font-light capitalize">
+            {params.row?.leadId?.property?.title}
+          </div>
         </Tooltip>
       ),
     },
@@ -114,7 +137,9 @@ const AllFollowUpsTable = () => {
       width: 100,
       renderCell: (params) => (
         <Tooltip title={params.row?.leadId?.city} arrow placement="bottom">
-          <div className="font-primary font-light capitalize">{params.row?.leadId?.city}</div>
+          <div className="font-primary font-light capitalize">
+            {params.row?.leadId?.city}
+          </div>
         </Tooltip>
       ),
     },
@@ -124,8 +149,14 @@ const AllFollowUpsTable = () => {
       headerClassName: "super-app-theme--header",
       width: 110,
       renderCell: (params) => (
-        <Tooltip title={params.row?.leadId?.clientPhone} arrow placement="bottom">
-          <div className="font-primary font-light capitalize">{params.row?.leadId?.clientPhone}</div>
+        <Tooltip
+          title={params.row?.leadId?.clientPhone}
+          arrow
+          placement="bottom"
+        >
+          <div className="font-primary font-light capitalize">
+            {params.row?.leadId?.clientPhone}
+          </div>
         </Tooltip>
       ),
     },
@@ -135,8 +166,14 @@ const AllFollowUpsTable = () => {
       headerClassName: "super-app-theme--header",
       width: 130,
       renderCell: (params) => (
-        <Tooltip title={params.row?.leadId?.clientName} arrow placement="bottom">
-          <div className="font-primary font-light capitalize">{params.row?.leadId?.clientName}</div>
+        <Tooltip
+          title={params.row?.leadId?.clientName}
+          arrow
+          placement="bottom"
+        >
+          <div className="font-primary font-light capitalize">
+            {params.row?.leadId?.clientName}
+          </div>
         </Tooltip>
       ),
     },
@@ -183,7 +220,8 @@ const AllFollowUpsTable = () => {
           <Tooltip arrow placement="bottom" title="View">
             <div
               className="cursor-pointer"
-              onClick={() => handleOpenViewModal(params.row?.leadId?._id)}>
+              onClick={() => handleOpenViewModal(params.row?.leadId?._id)}
+            >
               <IoOpenOutline className="cursor-pointer text-orange-500 text-[23px] hover:text-orange-400" />
             </div>
           </Tooltip>

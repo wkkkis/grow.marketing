@@ -1,6 +1,7 @@
 import React from "react";
-import Cards from "./Cards";
+
 import Progress from "./Progress";
+import Cards from "./Cards";
 
 function ClientProjects() {
   return (

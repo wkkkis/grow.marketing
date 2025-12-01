@@ -1,13 +1,7 @@
-import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Divider, IconButton } from "@mui/material";
-import { useState, useTransition } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { PiCaretDownLight, PiCaretUpLight } from "react-icons/pi";
-import { Link } from "react-router-dom";
-import { TransitionGroup } from "react-transition-group";
-import { getLeadReducer } from "../../redux/reducer/lead";
-import { useLocation } from "react-router-dom";
 
-const SidebarItem = ({ item, child, openedMenu, setOpenedMenu, setShowSidebar }) => {
+const SidebarItem = ({ item, child, openedMenu, setOpenedMenu }) => {
   const isMenuOpen = openedMenu === item?.title?.toLowerCase();
   const { pathname } = useLocation();
 

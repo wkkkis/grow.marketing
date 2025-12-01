@@ -1,23 +1,20 @@
 import React, { useState } from "react";
-import { Drawer, TextField, Autocomplete } from "@mui/material";
 import { useDispatch } from "react-redux";
-import { filterProject } from "../../../redux/action/project";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../../constant";
-import { DatePicker, DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { filterSociety } from "../../../redux/action/society";
-import { filterSocietyReducer } from "../../../redux/reducer/society";
+import { Drawer, TextField, Autocomplete } from "@mui/material";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { filterSocietyReducer } from "@/redux/reducer/society";
 
 const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
-
   ////////////////////////////////////////////////VARIABLES ////////////////////////////////////////////////////////
   const dispatch = useDispatch();
   const initialFilterState = {
-    startingDate: '',
-    endingDate: '',
-    status: ''
+    startingDate: "",
+    endingDate: "",
+    status: "",
   };
 
   ////////////////////////////////////////////////STATES ////////////////////////////////////////////////////////
@@ -27,17 +24,15 @@ const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
 
   ////////////////////////////////////////////////FUNCTION ////////////////////////////////////////////////////////
   const handleFilter = () => {
-    dispatch(filterSocietyReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
-
-  const handleInputChange = (field, value) => {
-    setFilters((pre) => ({ ...pre, [field]: value, }));
+    dispatch(filterSocietyReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
   };
 
-
+  const handleInputChange = (field, value) => {
+    setFilters((pre) => ({ ...pre, [field]: value }));
+  };
 
   const handleClose = () => {
     setOpen(false);
@@ -45,7 +40,10 @@ const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-      <div className="font-primary" style={{ minWidth: "50vh", maxWidth: "60vh" }}>
+      <div
+        className="font-primary"
+        style={{ minWidth: "50vh", maxWidth: "60vh" }}
+      >
         <div className="flex justify-between items-center h-[10vh] bg-[#20aee3] p-5 text-white">
           <div className="flex items-center text-[25px] gap-2 font-light">
             <PiFunnelLight className="text-[25px]" />
@@ -63,10 +61,14 @@ const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
                       label="From"
                       value={filters.startingDate}
-                      onChange={(date) => handleInputChange("startingDate", date.$d)}
+                      onChange={(date) =>
+                        handleInputChange("startingDate", date.$d)
+                      }
                     />
                   </DemoContainer>
                 </LocalizationProvider>
@@ -80,7 +82,9 @@ const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
                       label="to"
                       slotProps={{ textField: { size: "small" } }}
                       value={filters.endingDate}
-                      onChange={(date) => handleInputChange("endingDate", date.$d)}
+                      onChange={(date) =>
+                        handleInputChange("endingDate", date.$d)
+                      }
                     />
                   </DemoContainer>
                 </LocalizationProvider>
@@ -95,19 +99,23 @@ const SocietyFilter = ({ open, setOpen, setIsFiltered }) => {
             options={["active", "inactive"]}
             onSelect={(e) => handleInputChange("status", e.target.value)}
             className="w-full"
-            renderInput={(params) => <TextField {...params} fullWidth label="Status" />}
+            renderInput={(params) => (
+              <TextField {...params} fullWidth label="Status" />
+            )}
           />
 
           <div className="flex gap-4 justify-end">
             <button
               className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-              onClick={handleClose}>
+              onClick={handleClose}
+            >
               Cancel
             </button>
             <button
               className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
               onClick={handleFilter}
-              autoFocus>
+              autoFocus
+            >
               Apply Filters
             </button>
           </div>

@@ -1,29 +1,38 @@
 import React, { useEffect, useState } from "react";
-import { Table } from "../../../Components";
-import Topbar from "./Topbar";
+import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { getSocieties, updateSociety } from "../../../redux/action/society";
+import { Tooltip } from "@mui/material";
+import { CiEdit } from "react-icons/ci";
+import { format } from "timeago.js";
+import {
+  PiArchiveBoxLight,
+  PiArchiveLight,
+  PiTrashLight,
+} from "react-icons/pi";
+
+import DeleteSociety from "./DeleteSociety";
+import SocietyFilter from "./SocietyFilter";
+import EditSociety from "./EditSociety";
+import Topbar from "./Topbar";
+
+import { Table } from "@/Components";
+
 import {
   getSocietiesReducer,
   getSocietyReducer,
-} from "../../../redux/reducer/society";
-import { Tooltip } from "@mui/material";
-import { PiArchiveBoxLight, PiArchiveLight, PiTrashLight } from "react-icons/pi";
-import { format } from "timeago.js";
-import { CiEdit } from "react-icons/ci";
-import DeleteSociety from "./DeleteSociety";
-import EditSociety from "./EditSociety";
-import SocietyFilter from "./SocietyFilter";
-import { Loader } from "../../../utils";
-import { Archive, Unarchive } from "@mui/icons-material";
-import { useLocation } from "react-router-dom";
+} from "@/redux/reducer/society";
+import { getSocieties, updateSociety } from "@/redux/action/society";
+
+import { Loader } from "@/utils";
 
 function Societies() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const descriptionElementRef = React.useRef(null);
   const dispatch = useDispatch();
-  const { pathname } = useLocation()
-  const { societies, allSocieties, isFetching, error } = useSelector((state) => state.society);
+  const { pathname } = useLocation();
+  const { societies, allSocieties, isFetching, error } = useSelector(
+    (state) => state.society
+  );
   const { loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
@@ -55,7 +64,9 @@ function Societies() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row.description}</span>
+          <span className="font-primary capitalize">
+            {params.row.description}
+          </span>
         </Tooltip>
       ),
     },
@@ -77,7 +88,9 @@ function Societies() {
       width: 200,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{format(params.row.createdAt)}</span>
+          <span className="font-primary capitalize">
+            {format(params.row.createdAt)}
+          </span>
         </Tooltip>
       ),
     },
@@ -88,8 +101,7 @@ function Societies() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px] items-center transition-all">
-          {
-            loggedUser?.role != 'employee' &&
+          {loggedUser?.role != "employee" && (
             <Tooltip arrow placement="top" title="Delete">
               {" "}
               <PiTrashLight
@@ -97,28 +109,41 @@ function Societies() {
                 className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
               />
             </Tooltip>
-          }
+          )}
           <Tooltip arrow placement="top" title="Edit">
             {" "}
-            <CiEdit onClick={() => handleOpenEditModal(params.row)} className="cursor-pointer text-green-500 text-[23px] hover:text-green-600" />
+            <CiEdit
+              onClick={() => handleOpenEditModal(params.row)}
+              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+            />
           </Tooltip>
-          <Tooltip arrow placement="top" title={params.row.isArchived ? "Un Archive" : "Archive"}>
+          <Tooltip
+            arrow
+            placement="top"
+            title={params.row.isArchived ? "Un Archive" : "Archive"}
+          >
             {" "}
-            {
-              params.row.isArchived
-                ?
-                <PiArchiveLight onClick={() => handleUnArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-                :
-                <PiArchiveBoxLight onClick={() => handleArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-            }
+            {params.row.isArchived ? (
+              <PiArchiveLight
+                onClick={() => handleUnArchive(params.row)}
+                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+              />
+            ) : (
+              <PiArchiveBoxLight
+                onClick={() => handleArchive(params.row)}
+                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+              />
+            )}
           </Tooltip>
         </div>
       ),
     },
   ];
 
-  const unarchivedSocieties = societies.filter(society => !society.isArchived)
-  const archivedSocieties = societies.filter(society => society.isArchived)
+  const unarchivedSocieties = societies.filter(
+    (society) => !society.isArchived
+  );
+  const archivedSocieties = societies.filter((society) => society.isArchived);
 
   ////////////////////////////////////// STATES //////////////////////////////
   const [scroll, setScroll] = useState("paper");
@@ -128,7 +153,7 @@ function Societies() {
   const [openFilters, setOpenFilters] = useState(false);
   const [selectedSocietyId, setSelectedSocietyId] = useState(null);
   const [openStatusModal, setOpenStatusModal] = useState(false);
-  const [isFiltered, setIsFiltered] = useState(false)
+  const [isFiltered, setIsFiltered] = useState(false);
   const [options, setOptions] = useState({
     isKanbanView: false,
     showArchivedSocieties: false,
@@ -148,9 +173,9 @@ function Societies() {
   }, [open]);
   useEffect(() => {
     if (!isFiltered) {
-      dispatch(getSocietiesReducer(allSocieties))
+      dispatch(getSocietiesReducer(allSocieties));
     }
-  }, [isFiltered])
+  }, [isFiltered]);
 
   ////////////////////////////////////// FUNCTION //////////////////////////////\
   const handleOpenStatusModal = (society) => {
@@ -158,10 +183,14 @@ function Societies() {
     dispatch(getSocietyReducer(society));
   };
   const handleArchive = (society) => {
-    dispatch(updateSociety(society._id, { isArchived: true }, { loading: false }));
+    dispatch(
+      updateSociety(society._id, { isArchived: true }, { loading: false })
+    );
   };
   const handleUnArchive = (society) => {
-    dispatch(updateSociety(society._id, { isArchived: false }, { loading: false }));
+    dispatch(
+      updateSociety(society._id, { isArchived: false }, { loading: false })
+    );
   };
   const handleOpenViewModal = (leadId) => {
     setOpenViewModal(true);
@@ -178,9 +207,17 @@ function Societies() {
 
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
-
-      <EditSociety scroll={scroll} open={openEditModal} setOpen={setOpenEditModal} />
-      <SocietyFilter open={openFilters} setOpen={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />
+      <EditSociety
+        scroll={scroll}
+        open={openEditModal}
+        setOpen={setOpenEditModal}
+      />
+      <SocietyFilter
+        open={openFilters}
+        setOpen={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
       <DeleteSociety
         open={openDeleteModal}
         setOpen={setOpenDeleteModal}
@@ -195,21 +232,22 @@ function Societies() {
         setIsFiltered={setIsFiltered}
       />
 
-      <div className="flex justify-center items-center " >
-        {
-          isFetching
-            ?
-            <Loader />
-            :
-            <Table
-              rows={options.showArchivedSocieties ? archivedSocieties : unarchivedSocieties}
-              columns={columns}
-              rowsPerPage={10}
-              error={error}
-            />
-        }
+      <div className="flex justify-center items-center ">
+        {isFetching ? (
+          <Loader />
+        ) : (
+          <Table
+            rows={
+              options.showArchivedSocieties
+                ? archivedSocieties
+                : unarchivedSocieties
+            }
+            columns={columns}
+            rowsPerPage={10}
+            error={error}
+          />
+        )}
       </div>
-
     </div>
   );
 }

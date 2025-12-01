@@ -1,55 +1,64 @@
-import { MenuItem, Select } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
-import { getLeadsStat } from "../../redux/action/lead";
 import { useDispatch, useSelector } from "react-redux";
+import { MenuItem, Select } from "@mui/material";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
 
+import { getLeadsStat } from "@/redux/action/lead";
 
 const priorities = [
-  { name: "Very Hot", value: 'veryHot' },
-  { name: "Hot", value: 'hot' },
-  { name: "Moderate", value: 'moderate' },
-  { name: "Cold", value: 'cold' },
-  { name: "Very Cold", value: 'veryCold' },
+  { name: "Very Hot", value: "veryHot" },
+  { name: "Hot", value: "hot" },
+  { name: "Moderate", value: "moderate" },
+  { name: "Cold", value: "cold" },
+  { name: "Very Cold", value: "veryCold" },
 ];
-  
+
 const sources = [
-  { name: "Instagram", value: 'instagram' },
-  { name: "Facebook", value: 'facebook' },
-  { name: "Facebook Comment", value: 'facebookComment' },
-  { name: "Friend and Family", value: 'friendAndFamily' },
-  { name: "Direct Call", value: 'directCall' },
-  { name: "Google", value: 'google' },
-  { name: "Referral", value: 'referral' },
+  { name: "Instagram", value: "instagram" },
+  { name: "Facebook", value: "facebook" },
+  { name: "Facebook Comment", value: "facebookComment" },
+  { name: "Friend and Family", value: "friendAndFamily" },
+  { name: "Direct Call", value: "directCall" },
+  { name: "Google", value: "google" },
+  { name: "Referral", value: "referral" },
 ];
 
 const statuses = [
-  { name: "New", value: 'new' },
-  { name: "Closed (Lost)", value: 'closedLost' },
-  { name: "Closed (Won)", value: 'closedWon' },
-  { name: "Meeting (Done)", value: 'meetingDone' },
-  { name: "Meeting (Attempt)", value: 'meetingAttempt' },
-  { name: "Followed Up (Call)", value: 'followedUpCall' },
-  { name: "Followed Up (Email)", value: 'followedUpEmail' },
-  { name: "Contacted Client (Call)", value: 'contactedClientCall' },
-  { name: "Contacted Client (Call Attempt)", value: 'contactedClientCallAttempt' },
-  { name: "Contacted Client (Email)", value: 'contactedClientEmail' },
+  { name: "New", value: "new" },
+  { name: "Closed (Lost)", value: "closedLost" },
+  { name: "Closed (Won)", value: "closedWon" },
+  { name: "Meeting (Done)", value: "meetingDone" },
+  { name: "Meeting (Attempt)", value: "meetingAttempt" },
+  { name: "Followed Up (Call)", value: "followedUpCall" },
+  { name: "Followed Up (Email)", value: "followedUpEmail" },
+  { name: "Contacted Client (Call)", value: "contactedClientCall" },
+  {
+    name: "Contacted Client (Call Attempt)",
+    value: "contactedClientCallAttempt",
+  },
+  { name: "Contacted Client (Email)", value: "contactedClientEmail" },
 ];
 
 const LeadsStat = () => {
-
   ////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////
-  const { stats, leads } = useSelector(state => state.lead)
-  const dispatch = useDispatch()
- 
+  const { stats, leads } = useSelector((state) => state.lead);
+  const dispatch = useDispatch();
 
   ////////////////////////////////////////////// STATES //////////////////////////////////////////////////////
-  const [type, setType] = useState('status')  // status, priority, property, source
+  const [type, setType] = useState("status"); // status, priority, property, source
 
   ////////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getLeadsStat(type))
-  }, [type])
+    dispatch(getLeadsStat(type));
+  }, [type]);
 
   ////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////
   const handleChange = (event) => {
@@ -57,7 +66,6 @@ const LeadsStat = () => {
     setType(selectedOption);
     setType(selectedOption); // Update the display value
   };
-
 
   return (
     <div>
@@ -70,14 +78,16 @@ const LeadsStat = () => {
                 color: "#B3B3B3",
                 fontFamily: "'Montserrat', sans-serif",
                 paddingTop: "8px",
-              }}></InputLabel>
+              }}
+            ></InputLabel>
           ) : null}
           <Select
             style={{ fontFamily: "'Montserrat', sans-serif" }}
             value={type}
             onChange={handleChange}
             fullWidth
-            size="small">
+            size="small"
+          >
             <MenuItem value="degree">Degree Vise</MenuItem>
             <MenuItem value="visa">VISA Vise</MenuItem>
             <MenuItem value="status">Status Vise</MenuItem>
@@ -95,7 +105,8 @@ const LeadsStat = () => {
           right: 30,
           left: 20,
           bottom: 5,
-        }}>
+        }}
+      >
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="name" />
         <YAxis />

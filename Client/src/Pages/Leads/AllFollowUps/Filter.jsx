@@ -1,28 +1,38 @@
 import React, { useState } from "react";
-import { Drawer, TextField, Autocomplete, Select, MenuItem } from "@mui/material";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../../constant";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { countries } from "../../../constant";
+import { Drawer, TextField, Autocomplete } from "@mui/material";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { pakistanCities, countries } from "@/constants";
 
 const Filter = ({ open, setOpen }) => {
-
   //////////////////////////////// VARIABLES ///////////////////////////////////////////////////
 
-  const initialFilterState = { city: '', startingDate: '', endingDate: '', status: '', priority: '', country: '', degree: '', visa: ''}
+  const initialFilterState = {
+    city: "",
+    startingDate: "",
+    endingDate: "",
+    status: "",
+    priority: "",
+    country: "",
+    degree: "",
+    visa: "",
+  };
   //////////////////////////////// STATES ///////////////////////////////////////////////////
-  const [filters, setFilters] = useState(initialFilterState)
+  const [filters, setFilters] = useState(initialFilterState);
 
   //////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
 
   //////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
 
-
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-      <div className="font-primary" style={{ minWidth: "50vh", maxWidth: "60vh" }}>
+      <div
+        className="font-primary"
+        style={{ minWidth: "50vh", maxWidth: "60vh" }}
+      >
         <div className="flex justify-between items-center h-[10vh] bg-[#20aee3] p-5 text-white font-thin">
           <div className="flex items-center text-[25px] gap-2">
             <PiFunnelLight className="text-[25px]" />
@@ -38,10 +48,15 @@ const Filter = ({ open, setOpen }) => {
             disablePortal
             id="combo-box-demo"
             options={pakistanCities}
-            onSelect={(e) => handleChange('city', e.target.value)}
+            onSelect={(e) => handleChange("city", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="City" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="City"
+              />
             )}
           />
           {/* <Autocomplete
@@ -63,7 +78,9 @@ const Filter = ({ open, setOpen }) => {
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
                       onChange={(date) => handleChange("startingDate", date.$d)}
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
                       label="From"
                     />
                   </DemoContainer>
@@ -88,10 +105,15 @@ const Filter = ({ open, setOpen }) => {
             disablePortal
             id="combo-box-demo"
             options={countries.map((country) => country.name)}
-            onSelect={(e) => handleChange('country', e.target.value)}
+            onSelect={(e) => handleChange("country", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} autoComplete="false" fullWidth label="Country" />
+              <TextField
+                {...params}
+                autoComplete="false"
+                fullWidth
+                label="Country"
+              />
             )}
           />
           {/* <Autocomplete
@@ -127,7 +149,7 @@ const Filter = ({ open, setOpen }) => {
               <TextField {...params} autoComplete="false" fullWidth label="Status" />
             )}
           /> */}
-{/* 
+          {/* 
           <Autocomplete
             size="small"
             disablePortal
@@ -146,7 +168,8 @@ const Filter = ({ open, setOpen }) => {
             </button>
             <button
               className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
-              autoFocus>
+              autoFocus
+            >
               Apply Filters
             </button>
           </div>

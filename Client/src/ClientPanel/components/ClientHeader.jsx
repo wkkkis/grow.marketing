@@ -1,7 +1,6 @@
-import { HomeOutlined } from "@mui/icons-material";
-import { AppBar, Avatar, Box, Toolbar, Tooltip } from "@mui/material";
 import React from "react";
 import { Link, Outlet } from "react-router-dom";
+import { AppBar, Avatar, Box, Toolbar, Tooltip } from "@mui/material";
 
 const ClientHeader = () => {
   return (
@@ -18,16 +17,27 @@ const ClientHeader = () => {
               <Link className="text-black hover:text-sky-600" to="/client/home">
                 HOME
               </Link>
-              <Link className="text-black hover:text-sky-600" to="/client/projects">
+              <Link
+                className="text-black hover:text-sky-600"
+                to="/client/projects"
+              >
                 YOUR PROJECTS
               </Link>
-              <Link className="text-black hover:text-sky-600" to="/client/contact">
+              <Link
+                className="text-black hover:text-sky-600"
+                to="/client/contact"
+              >
                 CONTACT US
               </Link>
               <Link className="text-black hover:text-sky-600" to="/login">
                 LOGOUT
               </Link>
-              <Tooltip title="Profile" arrow placement="bottom" className="cursor-pointer">
+              <Tooltip
+                title="Profile"
+                arrow
+                placement="bottom"
+                className="cursor-pointer"
+              >
                 <Avatar>H</Avatar>
               </Tooltip>
             </div>

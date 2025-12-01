@@ -1,11 +1,16 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Dialog, DialogContent, DialogTitle, Slide, DialogActions, TextField } from "@mui/material";
 import { PiXLight } from "react-icons/pi";
-import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { createEvent } from "../../../redux/action/event";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Slide,
+  DialogActions,
+  TextField,
+} from "@mui/material";
+
+import { createEvent } from "@/redux/action/event";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -51,7 +56,8 @@ const Create = ({ setOpen, open }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Event</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -79,7 +85,9 @@ const Create = ({ setOpen, open }) => {
                   <TextField
                     name="description"
                     value={eventData.description}
-                    onChange={(e) => handleChange("description", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("description", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -117,13 +125,15 @@ const Create = ({ setOpen, open }) => {
         <DialogActions className="mr-4 mb-2">
           <button
             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-            onClick={handleClose}>
+            onClick={handleClose}
+          >
             Cancel
           </button>
           <button
             className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
             onClick={handleSubmit}
-            autoFocus>
+            autoFocus
+          >
             {isFetching ? "Saving..." : "Save"}
           </button>
         </DialogActions>

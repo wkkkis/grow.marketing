@@ -1,32 +1,31 @@
-import React, { useRef, useState } from "react";
-// Import Swiper React components
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-
-// Import Swiper styles
-import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css";
 
 import "./ImageGalley.css";
 
-// import required modules
 import { Navigation, Pagination, Mousewheel, Keyboard } from "swiper/modules";
 
 const ImageGallery = () => {
   return (
-    <div>
-      <Swiper
-        cssMode={true}
-        navigation={true}
-        pagination={true}
-        mousewheel={true}
-        keyboard={true}
-        modules={[Navigation, Pagination, Mousewheel, Keyboard]}
-        className="mySwiper">
-        <SwiperSlide><img src="/logo192.png" /></SwiperSlide>
-        <SwiperSlide><img src="/images/background/login-1.png" /></SwiperSlide>
-      </Swiper>
-    </div>
+    <Swiper
+      cssMode={true}
+      navigation={true}
+      pagination={true}
+      mousewheel={true}
+      keyboard={true}
+      modules={[Navigation, Pagination, Mousewheel, Keyboard]}
+      className="mySwiper"
+    >
+      <SwiperSlide>
+        <img src="/logo192.png" />
+      </SwiperSlide>
+      <SwiperSlide>
+        <img src="/images/background/login-1.png" />
+      </SwiperSlide>
+    </Swiper>
   );
 };
 

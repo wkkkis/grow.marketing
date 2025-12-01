@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { createSale } from "../../redux/action/sale";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { PiNotepad, PiXLight } from "react-icons/pi";
+import { CFormSelect } from "@coreui/react";
 import {
   Divider,
   Dialog,
@@ -11,10 +12,10 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { getClients, getEmployees } from "../../redux/action/user";
-import { getLeadReducer } from "../../redux/reducer/lead";
-import { CFormSelect } from "@coreui/react";
+
+import { getClients, getEmployees } from "@/redux/action/user";
+import { getLeadReducer } from "@/redux/reducer/lead";
+import { createSale } from "@/redux/action/sale";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -43,7 +44,7 @@ const CreateSale = ({ open, setOpen, scroll }) => {
     if (employees.length === 0) {
       dispatch(getEmployees());
     }
-        dispatch(getClients());
+    dispatch(getClients());
   }, [open]);
   useEffect(() => {
     setSaleData({ ...saleData, staff: lead?.client?.username });
@@ -76,7 +77,8 @@ const CreateSale = ({ open, setOpen, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="sm"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Sale</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -101,7 +103,9 @@ const CreateSale = ({ open, setOpen, scroll }) => {
                   >
                     <option value={""}>Select an Option</option>
                     {employees.map((employee, key) => (
-                      <option key={key} value={employee.username}>{employee.username}</option>
+                      <option key={key} value={employee.username}>
+                        {employee.username}
+                      </option>
                     ))}
                   </CFormSelect>
                 </td>
@@ -180,14 +184,16 @@ const CreateSale = ({ open, setOpen, scroll }) => {
             onClick={handleClose}
             variant="contained"
             type="reset"
-            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all">
+            className="bg-[#d7d7d7] px-4 py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-thin transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin">
-            {isFetching  ? 'Submitting...' :'Submit'}
+            className="bg-primary-red px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-thin"
+          >
+            {isFetching ? "Submitting..." : "Submit"}
           </button>
         </DialogActions>
       </Dialog>

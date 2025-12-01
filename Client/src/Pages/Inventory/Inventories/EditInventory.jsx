@@ -1,14 +1,20 @@
-import { Autocomplete, DialogActions, TextField } from "@mui/material";
-import { useEffect, useRef, useState } from "react";
-import React from "react";
-import { updateInventory } from "../../../redux/action/inventory";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
-import { Loader, Upload } from "../../../utils";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
-import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { pakistanCities } from "../../../constant";
+import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
+import { DialogActions, TextField } from "@mui/material";
 import { CFormSelect } from "@coreui/react";
+import {
+  Divider,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Slide,
+} from "@mui/material";
+
+import { deleteAllImagesReducer } from "@/redux/reducer/upload";
+import { updateInventory } from "@/redux/action/inventory";
+
+import { pakistanCities } from "@/constants";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -17,8 +23,12 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentInventory: inventory, isFetching } = useSelector((state) => state.inventory);
-  const { isFetching: projectsFetching, projects } = useSelector((state) => state.project);
+  const { currentInventory: inventory, isFetching } = useSelector(
+    (state) => state.inventory
+  );
+  const { isFetching: projectsFetching, projects } = useSelector(
+    (state) => state.project
+  );
 
   //////////////////////////////////////// STATES ////////////////////////////////////////////
   const [inventoryData, setInventoryData] = useState(inventory);
@@ -56,7 +66,8 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="md"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Inventory</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -77,7 +88,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData?.sellerEmail}
-                      onChange={(e) => handleInputChange("sellerEmail", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("sellerEmail", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       placeholder="Optional"
@@ -90,7 +103,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData?.sellerPhone}
-                      onChange={(e) => handleInputChange("sellerPhone", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("sellerPhone", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="number"
@@ -102,7 +117,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData?.sellerName}
-                      onChange={(e) => handleInputChange("sellerName", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("sellerName", e.target.value)
+                      }
                       size="small"
                       type="text"
                       fullWidth
@@ -114,7 +131,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <td className="pb-4">
                     <TextField
                       value={inventoryData?.sellerCompamyName}
-                      onChange={(e) => handleInputChange("sellerCompamyName", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("sellerCompamyName", e.target.value)
+                      }
                       fullWidth
                       size="small"
                       type="text"
@@ -128,8 +147,11 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                     <CFormSelect
                       size="sm"
                       value={inventoryData?.sellerCity}
-                      onChange={(e) => handleInputChange("sellerCity", e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      onChange={(e) =>
+                        handleInputChange("sellerCity", e.target.value)
+                      }
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
                       {pakistanCities.map((city) => (
                         <option key={city} value={city}>
                           {city}
@@ -154,8 +176,11 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                   <CFormSelect
                     size="sm"
                     value={inventoryData?.project}
-                    onChange={(e) => handleInputChange("project", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleInputChange("project", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     {projects.map((project) => (
                       <option key={project._id} value={project._id}>
                         {project.title}
@@ -169,7 +194,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                 <td className="pb-4">
                   <TextField
                     value={inventoryData?.propertyNumber}
-                    onChange={(e) => handleInputChange("propertyNumber", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("propertyNumber", e.target.value)
+                    }
                     size="small"
                     placeholder="Plot/Shop/Appartment etc. No."
                     fullWidth
@@ -181,7 +208,9 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                 <td className="pb-4">
                   <TextField
                     value={inventoryData?.propertyStreetNumber}
-                    onChange={(e) => handleInputChange("propertyStreetNumber", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("propertyStreetNumber", e.target.value)
+                    }
                     size="small"
                     fullWidth
                   />
@@ -199,11 +228,15 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
                 </td>
               </tr>
               <tr>
-                <td className="text-lg pt-1 flex flex-col justify-start">Remarks </td>
+                <td className="text-lg pt-1 flex flex-col justify-start">
+                  Remarks{" "}
+                </td>
                 <td>
                   <TextField
                     value={inventoryData?.remarks}
-                    onChange={(e) => handleInputChange("remarks", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("remarks", e.target.value)
+                    }
                     size="small"
                     multiline
                     rows={4}
@@ -218,13 +251,15 @@ const EditInventory = ({ open, setOpen, openEdit, setOpenEdit, scroll }) => {
           <button
             onClick={handleClose}
             variant="contained"
-            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-primary transition-all">
+            className="bg-red-400 px-4 py-2 rounded-lg mt-4 text-white hover:bg-red-500 border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-primary transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-primary">
+            className="bg-sky-400 px-4 py-2 rounded-lg text-white mt-4 hover:bg-sky-500 font-primary"
+          >
             {isFetching ? "Submitting..." : "Submit"}
           </button>
         </DialogActions>

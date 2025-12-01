@@ -1,1 +1,1 @@
-export { default as Navbar } from './ClientNavbar'
+export { default as Navbar } from "./ClientNavbar";

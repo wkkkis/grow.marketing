@@ -1,25 +1,31 @@
 import React, { useEffect, useState } from "react";
-import { Table } from "../../../Components";
-import Topbar from "./Topbar";
 import { useDispatch, useSelector } from "react-redux";
-import { getProjects, updateProject } from "../../../redux/action/project";
-import { Loader } from "../../../utils";
-import { getProjectReducer, getProjectsReducer } from "../../../redux/reducer/project";
 import { Tooltip } from "@mui/material";
-import { PiArchiveBoxLight, PiArchiveLight, PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
 import { CiEdit } from "react-icons/ci";
-import DeleteProject from "./DeleteProject";
-import EditProject from "./EditProject";
-import ProjectFilter from "./ProjectFilter";
 import { format } from "timeago.js";
-import { Archive, Unarchive } from "@mui/icons-material";
+import {
+  PiArchiveBoxLight,
+  PiArchiveLight,
+  PiTrashLight,
+} from "react-icons/pi";
+
+import DeleteProject from "./DeleteProject";
+import ProjectFilter from "./ProjectFilter";
+import EditProject from "./EditProject";
+import Topbar from "./Topbar";
+
+import { Table } from "@/Components";
+
+import { getProjectReducer, getProjectsReducer } from "@/redux/reducer/project";
+import { getProjects, updateProject } from "@/redux/action/project";
 
 function Projects() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const descriptionElementRef = React.useRef(null);
   const dispatch = useDispatch();
-  const { projects, allProjects, isFetching, error } = useSelector((state) => state.project);
+  const { projects, allProjects, isFetching, error } = useSelector(
+    (state) => state.project
+  );
   const { loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
@@ -51,7 +57,9 @@ function Projects() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row?.description}</span>
+          <span className="font-primary capitalize">
+            {params.row?.description}
+          </span>
         </Tooltip>
       ),
     },
@@ -62,7 +70,9 @@ function Projects() {
       width: 140,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row?.society?.title}</span>
+          <span className="font-primary capitalize">
+            {params.row?.society?.title}
+          </span>
         </Tooltip>
       ),
     },
@@ -95,7 +105,9 @@ function Projects() {
       width: 150,
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{format(params.row?.createdAt)}</span>
+          <span className="font-primary capitalize">
+            {format(params.row?.createdAt)}
+          </span>
         </Tooltip>
       ),
     },
@@ -106,8 +118,7 @@ function Projects() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px] items-center transition-all">
-          {
-            loggedUser?.role != 'employee' &&
+          {loggedUser?.role != "employee" && (
             <Tooltip arrow placement="top" title="Delete">
               {" "}
               <PiTrashLight
@@ -115,7 +126,7 @@ function Projects() {
                 className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
               />
             </Tooltip>
-          }
+          )}
           <Tooltip arrow placement="top" title="Edit">
             {" "}
             <CiEdit
@@ -123,7 +134,11 @@ function Projects() {
               className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
             />
           </Tooltip>
-          <Tooltip arrow placement="top" title={params.row.isArchived ? "Un Archive" : "Archive"}>
+          <Tooltip
+            arrow
+            placement="top"
+            title={params.row.isArchived ? "Un Archive" : "Archive"}
+          >
             {" "}
             {params.row.isArchived ? (
               <PiArchiveLight
@@ -174,19 +189,23 @@ function Projects() {
   }, [open]);
   useEffect(() => {
     if (!isFiltered) {
-      dispatch(getProjectsReducer(allProjects))
+      dispatch(getProjectsReducer(allProjects));
     }
-  }, [isFiltered])
+  }, [isFiltered]);
   ////////////////////////////////////// FUNCTION //////////////////////////////\
   const handleOpenStatusModal = (project) => {
     setOpenStatusModal(true);
     dispatch(getProjectReducer(project));
   };
   const handleArchive = (project) => {
-    dispatch(updateProject(project._id, { isArchived: true }, { loading: false }));
+    dispatch(
+      updateProject(project._id, { isArchived: true }, { loading: false })
+    );
   };
   const handleUnArchive = (project) => {
-    dispatch(updateProject(project._id, { isArchived: false }, { loading: false }));
+    dispatch(
+      updateProject(project._id, { isArchived: false }, { loading: false })
+    );
   };
   const handleOpenViewModal = (leadId) => {
     setOpenViewModal(true);
@@ -203,20 +222,46 @@ function Projects() {
 
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
-      <EditProject scroll={scroll} openEdit={openEditModal} setOpenEdit={setOpenEditModal} />
-      <EditProject scroll={scroll} open={openEditModal} setOpen={setOpenEditModal} />
-      <DeleteProject open={openDeleteModal} setOpen={setOpenDeleteModal} projectId={selectedProjectId} />
-      <Topbar options={options} setOptions={setOptions} openFilters={openFilters} setOpenFilters={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />
-      <ProjectFilter open={openFilters} setOpen={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />
+      <EditProject
+        scroll={scroll}
+        openEdit={openEditModal}
+        setOpenEdit={setOpenEditModal}
+      />
+      <EditProject
+        scroll={scroll}
+        open={openEditModal}
+        setOpen={setOpenEditModal}
+      />
+      <DeleteProject
+        open={openDeleteModal}
+        setOpen={setOpenDeleteModal}
+        projectId={selectedProjectId}
+      />
+      <Topbar
+        options={options}
+        setOptions={setOptions}
+        openFilters={openFilters}
+        setOpenFilters={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
+      <ProjectFilter
+        open={openFilters}
+        setOpen={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
 
       <div className="flex justify-center items-center ">
-          <Table
-            rows={options.showArchivedProjects ? archivedProjects : unarchivedProjects}
-            columns={columns}
-            rowsPerPage={10}
-            isFetching={isFetching}
-            error={error}
-          />
+        <Table
+          rows={
+            options.showArchivedProjects ? archivedProjects : unarchivedProjects
+          }
+          columns={columns}
+          rowsPerPage={10}
+          isFetching={isFetching}
+          error={error}
+        />
       </div>
     </div>
   );

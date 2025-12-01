@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { PiNotepad, PiXLight } from "react-icons/pi";
+import { CFormSelect } from "@coreui/react";
 import {
   Divider,
   Dialog,
@@ -9,11 +11,10 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiNotepad, PiXLight } from "react-icons/pi";
-import { CFormSelect } from "@coreui/react";
-import { getEmployees } from "../../redux/action/user";
-import { createTranscript } from "../../redux/action/transcript";
-import { getDeductions } from "../../redux/action/deduction";
+
+import { createTranscript } from "@/redux/action/transcript";
+import { getDeductions } from "@/redux/action/deduction";
+import { getEmployees } from "@/redux/action/user";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -93,7 +94,8 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
         onClose={handleClose}
         fullWidth="sm"
         maxWidth="sm"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
           <div className="text-sky-400 font-primary">Add New Salary Slip</div>
           <div className="cursor-pointer" onClick={handleClose}>
@@ -113,8 +115,11 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                 <td className="pb-4">
                   <CFormSelect
                     value={transcriptData.employeeName}
-                    onChange={(e) => handleChange("employeeName", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleChange("employeeName", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value={""}>Select an Option</option>
                     {employees.map((employee, key) => (
                       <option key={key} value={employee.username}>
@@ -128,7 +133,9 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                 <td className="pb-4 text-lg">Designation </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("designation", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("designation", e.target.value)
+                    }
                     value={transcriptData.designation}
                     name="designation"
                     size="small"
@@ -153,8 +160,11 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                 <td className="pb-4">
                   <CFormSelect
                     value={transcriptData.salaryMonth}
-                    onChange={(e) => handleChange("salaryMonth", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    onChange={(e) =>
+                      handleChange("salaryMonth", e.target.value)
+                    }
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                  >
                     <option value={""}>Select an Option</option>
                     {months.map((employee, key) => (
                       <option key={key} value={employee}>
@@ -168,14 +178,18 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                 <td className="pb-4 text-lg">Total Salary </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("totalSalary", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("totalSalary", e.target.value)
+                    }
                     value={transcriptData.totalSalary}
                     name="totalSalary"
                     size="small"
                     type="number"
                     fullWidth
                     InputProps={{
-                      startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
+                      startAdornment: (
+                        <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>
+                      ),
                     }}
                   />
                 </td>
@@ -184,14 +198,20 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                 <td className="pb-4 text-lg">Late Arrivals </td>
                 <td className="pb-4">
                   <TextField
-                    onChange={(e) => handleChange("lateArrivals", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("lateArrivals", e.target.value)
+                    }
                     value={transcriptData.lateArrivals}
                     name="lateArrivals"
                     size="small"
                     type="number"
                     fullWidth
                     InputProps={{
-                      endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.lateArrivals}</div>,
+                      endAdornment: (
+                        <div style={{ marginRight: 8, opacity: 0.5 }}>
+                          X&nbsp;{deductions[0]?.lateArrivals}
+                        </div>
+                      ),
                     }}
                   />
                 </td>
@@ -207,7 +227,11 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                     type="number"
                     fullWidth
                     InputProps={{
-                      endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.halfDays}</div>,
+                      endAdornment: (
+                        <div style={{ marginRight: 8, opacity: 0.5 }}>
+                          X&nbsp;{deductions[0]?.halfDays}
+                        </div>
+                      ),
                     }}
                   />
                 </td>
@@ -226,7 +250,9 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                   />
                   <div>X</div>
                   <TextField
-                    onChange={(e) => handleChange("amountPerDayOff", e.target.value)}
+                    onChange={(e) =>
+                      handleChange("amountPerDayOff", e.target.value)
+                    }
                     value={transcriptData.amountPerDayOff}
                     placeholder="Amount Per Day Off"
                     name="amountPerDayOff"
@@ -244,7 +270,8 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                     value={
                       (transcriptData.netSalary =
                         transcriptData.totalSalary -
-                        transcriptData.lateArrivals * deductions[0]?.lateArrivals -
+                        transcriptData.lateArrivals *
+                          deductions[0]?.lateArrivals -
                         transcriptData.halfDays * deductions[0]?.halfDays -
                         transcriptData.dayOffs * transcriptData.amountPerDayOff)
                     }
@@ -253,7 +280,9 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
                     type="number"
                     fullWidth
                     InputProps={{
-                      startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
+                      startAdornment: (
+                        <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>
+                      ),
                     }}
                   />
                 </td>
@@ -266,13 +295,15 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
             onClick={handleClose}
             variant="contained"
             type="reset"
-            className="bg-[#d7d7d7] px-4 font-primary py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] transition-all">
+            className="bg-[#d7d7d7] px-4 font-primary py-2 rounded-lg text-gray-500 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] transition-all"
+          >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             variant="contained"
-            className="bg-primary-red px-4 py-2 font-primary rounded-lg text-white mt-4 hover:bg-red-400">
+            className="bg-primary-red px-4 py-2 font-primary rounded-lg text-white mt-4 hover:bg-red-400"
+          >
             Submit
           </button>
         </DialogActions>

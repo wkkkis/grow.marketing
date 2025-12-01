@@ -1,4 +1,6 @@
-import { Close } from "@mui/icons-material";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { PiXLight } from "react-icons/pi";
 import {
   Dialog,
   DialogActions,
@@ -7,15 +9,9 @@ import {
   TextField,
   Slide,
 } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { updateLead } from "../../../redux/action/lead";
-import { PiXLight } from "react-icons/pi";
-import { Loader } from "../../../utils";
-import { rejectRefundApproval } from "../../../redux/action/approval";
-import { acceptRefund, rejectRefund } from "../../../redux/action/refund";
 
+import { acceptRefund, rejectRefund } from "@/redux/action/refund";
+import { Loader } from "@/utils";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -25,13 +21,12 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
   ////////////////////////////////////// VARIABLES  /////////////////////////////////////
   const dispatch = useDispatch();
   const { currentLead, isFetching } = useSelector((state) => state.lead);
-  const { loggedUser } = useSelector(state => state.user)
+  const { loggedUser } = useSelector((state) => state.user);
 
   ////////////////////////////////////// STATES  /////////////////////////////////////
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
 
   ////////////////////////////////////// USE EFFECTS  /////////////////////////////////////
-
 
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleApprove = () => {
@@ -43,19 +38,17 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
       remarks: refund.reason,
       amount: refund.amount,
       type: "out",
-      password
+      password,
     };
     dispatch(acceptRefund(refund?._id, cashbookData));
-    setOpen(false)
-    setPassword('')
+    setOpen(false);
+    setPassword("");
   };
 
   const handleReject = () => {
     dispatch(rejectRefund(refund._id, password));
-    setOpen(false)
+    setOpen(false);
   };
-
-
 
   return (
     <div>
@@ -66,9 +59,12 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
         onClose={() => setOpen(false)}
         fullWidth="xs"
         maxWidth="xs"
-        aria-describedby="alert-dialog-slide-description">
+        aria-describedby="alert-dialog-slide-description"
+      >
         <DialogTitle className="flex items-center justify-between">
-          <div className="text-xl text-sky-400 font-primary">Enter Your Password:</div>
+          <div className="text-xl text-sky-400 font-primary">
+            Enter Your Password:
+          </div>
           <div className="cursor-pointer" onClick={() => setOpen(false)}>
             <PiXLight className="text-[25px]" />
           </div>
@@ -101,19 +97,22 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
           <button
             onClick={() => setOpen(false)}
             variant="contained"
-            className="bg-[#d7d7d7] font-primary px-4 py-2 rounded-lg text-gray-100 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-normal transition-all">
+            className="bg-[#d7d7d7] font-primary px-4 py-2 rounded-lg text-gray-100 mt-4 hover:text-white hover:bg-[#6c757d] border-[2px] border-[#efeeee] hover:border-[#d7d7d7] font-normal transition-all"
+          >
             Cancel
           </button>
           <button
-            onClick={() => { type == 'reject' ? handleReject() : handleApprove() }}
+            onClick={() => {
+              type == "reject" ? handleReject() : handleApprove();
+            }}
             variant="contained"
-            className="bg-primary-red font-primary px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-normal">
+            className="bg-primary-red font-primary px-4 py-2 rounded-lg text-white mt-4 hover:bg-red-400 font-normal"
+          >
             {isFetching ? "Processing..." : "Continue"}
           </button>
         </DialogActions>
       </Dialog>
     </div>
-
   );
 };
 

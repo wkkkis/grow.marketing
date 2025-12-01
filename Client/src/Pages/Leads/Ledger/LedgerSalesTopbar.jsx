@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-import { Add } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Path } from "../../../utils";
-import { FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
-import { PiMagnifyingGlass } from "react-icons/pi";
-import CreateSale from "../../Sales/CreateSale";
-import { searchSaleReducer } from "../../../redux/reducer/sale";
+import { Add } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
 
-const LedgerSalesTopbar = ({ }) => {
+import CreateSale from "@/Pages/Sales/CreateSale";
+
+import { searchSaleReducer } from "@/redux/reducer/sale";
+
+const LedgerSalesTopbar = ({}) => {
   ////////////////////////////////////////// VARIABLES //////////////////////////////////////
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -31,7 +31,7 @@ const LedgerSalesTopbar = ({ }) => {
   ////////////////////////////////////////// FUNCTIONS //////////////////////////////////////
   const handleSearch = (searchTerm) => {
     dispatch(searchSaleReducer(searchTerm));
-  }
+  };
 
   const handleCreateopen = (scrollType) => () => {
     setOpen(true);
@@ -40,7 +40,6 @@ const LedgerSalesTopbar = ({ }) => {
 
   return (
     <div className="flex flex-col tracking-wide pb-4 font-primary pt-10">
-
       <div className="md:flex justify-between items-center flex-none">
         <h1 className="text-primary-red text-[20px]">All Sales History</h1>
 
@@ -58,7 +57,6 @@ const LedgerSalesTopbar = ({ }) => {
       </div>
 
       <CreateSale open={open} setOpen={setOpen} />
-
     </div>
   );
 };

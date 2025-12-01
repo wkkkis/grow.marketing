@@ -1,12 +1,8 @@
-import React from "react";
-import { Search } from "@mui/icons-material";
-import { Box, CircularProgress } from "@mui/material";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { useState } from "react";
-import { Loader } from "../../utils";
-import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
-import Snackbar from "@mui/material/Snackbar";
+import React, { useState } from "react";
+import { Box, Snackbar } from "@mui/material";
+import { DataGrid } from "@mui/x-data-grid";
+
+import { Loader } from "@/utils";
 
 const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
   //////////////////////////////////////// VARIABLES ///////////////////////////////////
@@ -40,7 +36,11 @@ const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
         <Box sx={{ width: 500 }}>
           <Snackbar
             anchorOrigin={{ vertical, horizontal }}
-            open={error ? handleClick({ vertical: 'bottom', horizontal: 'right' }) : handleClose}
+            open={
+              error
+                ? handleClick({ vertical: "bottom", horizontal: "right" })
+                : handleClose
+            }
             onClose={handleClose}
             message={error}
             key={vertical + horizontal}
@@ -58,7 +58,8 @@ const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
                 color: "#20aee3",
                 fontFamily: "Montserrat, sans-serif",
               },
-            }}>
+            }}
+          >
             <DataGrid
               className="bg-white rounded-[6px] p-[15px]"
               rows={rows}

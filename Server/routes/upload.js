@@ -1,10 +1,11 @@
-import express from "express"
-const router = express.Router()
+import express from "express";
 
-import { uploadImage,deleteImage } from "../controllers/upload.js"
-import { upload } from "../multer.js"
+const router = express.Router();
 
-router.post('/upload_image', upload.single('image'), uploadImage)
-router.delete('/delete_image/:filename',  deleteImage)
+import { uploadImage, deleteImage } from "../controllers/upload.js";
+import { upload } from "../multer.js";
 
-export default router
+router.post("/upload_image", upload.single("image"), uploadImage);
+router.delete("/delete_image/:filename", deleteImage);
+
+export default router;

@@ -1,15 +1,14 @@
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
-  Modal,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-  Button,
   DialogContentText,
 } from "@mui/material";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteTranscript } from "../../redux/action/transcript";
+
+import { deleteTranscript } from "@/redux/action/transcript";
 
 const DeleteTranscript = ({ open, setOpen, transcriptId }) => {
   ////////////////////////////////////// VARIABLES ///////////////////////////////////////
@@ -32,19 +31,23 @@ const DeleteTranscript = ({ open, setOpen, transcriptId }) => {
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
-          <div className="font-primary">Are you sure you want to delete this Transcript?</div>
+          <div className="font-primary">
+            Are you sure you want to delete this Transcript?
+          </div>
         </DialogContentText>
       </DialogContent>
       <DialogActions className="mr-4 mb-2">
         <button
           className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-          onClick={handleClose}>
+          onClick={handleClose}
+        >
           Cancel
         </button>
         <button
           className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
           onClick={handleDelete}
-          autoFocus>
+          autoFocus
+        >
           {isFetching ? "Deleting..." : "Delete"}
         </button>
       </DialogActions>

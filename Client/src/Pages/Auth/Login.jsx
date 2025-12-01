@@ -1,10 +1,18 @@
-import { Checkbox, FormControl, FormControlLabel, FormGroup, Input, InputAdornment, } from "@mui/material";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { login } from "../../redux/action/user";
-import { PiEyeSlashThin, PiEyeThin, PiX } from "react-icons/pi";
+import { PiEyeSlashThin, PiEyeThin } from "react-icons/pi";
 import toast from "react-hot-toast";
+import {
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormGroup,
+  Input,
+  InputAdornment,
+} from "@mui/material";
+
+import { login } from "@/redux/action/user";
 
 const Login = () => {
   const PasswordButtonInitialStyle = {
@@ -17,10 +25,15 @@ const Login = () => {
   const { isFetching, error } = useSelector((state) => state.user);
 
   /////////////////////////////////// STATES /////////////////////////////////////
-  const [userData, setUserData] = useState({ username: "super_admin", password: "password" });
+  const [userData, setUserData] = useState({
+    username: "super_admin",
+    password: "password",
+  });
   const [inputError, setInputError] = useState({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
-  const [showPasswordButton, setShowPasswordButton] = useState(PasswordButtonInitialStyle);
+  const [showPasswordButton, setShowPasswordButton] = useState(
+    PasswordButtonInitialStyle
+  );
 
   /////////////////////////////////// USE EFFECTS ////////////////////////////////
 
@@ -49,7 +62,7 @@ const Login = () => {
       return false;
     }
     return true;
-  }
+  };
 
   const changeBackgroundColor = () => {
     setShowPasswordButton({
@@ -62,7 +75,6 @@ const Login = () => {
     e.preventDefault();
     setShowPassword((pre) => !pre);
   };
-
 
   return (
     <div className="font-primary">
@@ -80,7 +92,8 @@ const Login = () => {
             </p>
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-[10px] w-auto pl-[2rem] pt-[2rem] ">
+              className="flex flex-col gap-[10px] w-auto pl-[2rem] pt-[2rem] "
+            >
               <div className="flex flex-col gap-8">
                 <Input
                   type="text"
@@ -107,7 +120,8 @@ const Login = () => {
                         <button
                           style={showPasswordButton}
                           onClick={handleToggleVisibility}
-                          className="absolute right-0">
+                          className="absolute right-0"
+                        >
                           {showPassword ? (
                             <PiEyeSlashThin className="text-[25px] m-2 text-black" />
                           ) : (
@@ -127,19 +141,30 @@ const Login = () => {
                 />
               </FormGroup>
 
-              <Link to="/auth/forgot_password" className="font-primary font-light flex justify-end mr-10 mb-4 text-gray-500 hover:text-gray-700 cursor-pointer">
+              <Link
+                to="/auth/forgot_password"
+                className="font-primary font-light flex justify-end mr-10 mb-4 text-gray-500 hover:text-gray-700 cursor-pointer"
+              >
                 Forgot Password
               </Link>
 
               <button
                 type="submit"
-                className={`w-[20rem]  hover:bg-[#45b8e2] p-2 rounded-lg transition-all text-white font-medium tracking-wider ${isFetching ? "bg-[#17a2b8] cursor-not-allowed" : "bg-[#20aee3]"}`}
-                variant="contained">
+                className={`w-[20rem]  hover:bg-[#45b8e2] p-2 rounded-lg transition-all text-white font-medium tracking-wider ${
+                  isFetching
+                    ? "bg-[#17a2b8] cursor-not-allowed"
+                    : "bg-[#20aee3]"
+                }`}
+                variant="contained"
+              >
                 {isFetching ? "Submitting..." : "Continue"}
               </button>
               <div className="font-Mulish font-light text-slate-500 flex justify-center p-2 pr-7">
                 Don't have account?&nbsp;
-                <Link to="/auth/register" className="text-sky-400 hover:text-sky-600">
+                <Link
+                  to="/auth/register"
+                  className="text-sky-400 hover:text-sky-600"
+                >
                   {" "}
                   Sign Up
                 </Link>

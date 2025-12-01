@@ -1,44 +1,51 @@
 import React, { useEffect, useState } from "react";
-import { Drawer, TextField, Autocomplete } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { PiFunnelLight, PiXLight } from "react-icons/pi";
-import { pakistanCities } from "../../../constant";
-import { DatePicker, DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { Drawer, TextField, Autocomplete } from "@mui/material";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { getSocieties } from "../../../redux/action/society";
-import { Loader } from "../../../utils";
-import { filterProjectReducer } from "../../../redux/reducer/project";
+import { PiFunnelLight, PiXLight } from "react-icons/pi";
+
+import { filterProjectReducer } from "@/redux/reducer/project";
+import { getSocieties } from "@/redux/action/society";
+
+import { pakistanCities } from "@/constants";
 
 const ProjectFilter = ({ open, setOpen, isFiltered, setIsFiltered }) => {
-
   //////////////////////////////// VARIABLES ///////////////////////////////////////////////////
-  const dispatch = useDispatch()
-  const { societies } = useSelector(state => state.society)
-  const initialFilterState = { city: '', startingDate: '', endingDate: '', status: '', }
+  const dispatch = useDispatch();
+  const { societies } = useSelector((state) => state.society);
+  const initialFilterState = {
+    city: "",
+    startingDate: "",
+    endingDate: "",
+    status: "",
+  };
 
   //////////////////////////////// STATES ///////////////////////////////////////////////////
-  const [filters, setFilters] = useState(initialFilterState)
+  const [filters, setFilters] = useState(initialFilterState);
 
   //////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getSocieties())
-  }, [])
+    dispatch(getSocieties());
+  }, []);
   //////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleFilter = () => {
-    dispatch(filterProjectReducer(filters))
-    setIsFiltered(true)
-    setFilters(initialFilterState)
-    setOpen(false)
-  }
+    dispatch(filterProjectReducer(filters));
+    setIsFiltered(true);
+    setFilters(initialFilterState);
+    setOpen(false);
+  };
   const handleChange = (field, value) => {
-    setFilters((pre) => ({ ...pre, [field]: value }))
-  }
-
+    setFilters((pre) => ({ ...pre, [field]: value }));
+  };
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-      <div className="font-primary" style={{ minWidth: "50vh", maxWidth: "60vh" }}>
+      <div
+        className="font-primary"
+        style={{ minWidth: "50vh", maxWidth: "60vh" }}
+      >
         <div className="flex justify-between items-center h-[10vh] bg-[#20aee3] p-5 text-white">
           <div className="flex items-center text-[25px] gap-2 font-light">
             <PiFunnelLight className="text-[25px]" />
@@ -57,7 +64,12 @@ const ProjectFilter = ({ open, setOpen, isFiltered, setIsFiltered }) => {
             onSelect={(e) => handleChange("city", e.target.value)}
             className="w-full"
             renderInput={(params) => (
-              <TextField {...params} fullWidth label="City" value={filters.city} />
+              <TextField
+                {...params}
+                fullWidth
+                label="City"
+                value={filters.city}
+              />
             )}
           />
           <Autocomplete
@@ -65,10 +77,14 @@ const ProjectFilter = ({ open, setOpen, isFiltered, setIsFiltered }) => {
             disablePortal={false}
             options={societies}
             value={filters.society}
-            getOptionLabel={(society) => society.title ? society.title : society}
-            onChange={(e, society) => handleChange('society', society.title)}
+            getOptionLabel={(society) =>
+              society.title ? society.title : society
+            }
+            onChange={(e, society) => handleChange("society", society.title)}
             className="w-full"
-            renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+            renderInput={(params) => (
+              <TextField {...params} autoComplete="false" fullWidth />
+            )}
           />
 
           <div className="flex flex-col">
@@ -78,7 +94,9 @@ const ProjectFilter = ({ open, setOpen, isFiltered, setIsFiltered }) => {
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DemoContainer components={["DesktopDatePicker"]}>
                     <DesktopDatePicker
-                      slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                      slotProps={{
+                        textField: { size: "small", maxWidth: 200 },
+                      }}
                       label="Starting"
                       value={filters.startingDate}
                       onChange={(date) => handleChange("startingDate", date.$d)}
@@ -110,19 +128,23 @@ const ProjectFilter = ({ open, setOpen, isFiltered, setIsFiltered }) => {
             options={["active", "inactive"]}
             onSelect={(e) => handleChange("status", e.target.value)}
             className="w-full"
-            renderInput={(params) => <TextField {...params} fullWidth label="Status" />}
+            renderInput={(params) => (
+              <TextField {...params} fullWidth label="Status" />
+            )}
           />
 
           <div className="flex gap-4 justify-end">
             <button
               className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-primary"
-              onClick={() => setOpen(false)}>
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </button>
             <button
               className="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-primary"
               onClick={handleFilter}
-              autoFocus>
+              autoFocus
+            >
               Apply Filters
             </button>
           </div>

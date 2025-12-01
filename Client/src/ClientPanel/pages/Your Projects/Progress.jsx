@@ -52,7 +52,10 @@ const Progress = () => {
         <div className="flex gap-[4px] ">
           <Chip
             label="Under Process"
-            style={{ backgroundColor: rows.status == "Pending" ? "red" : "red", color: "white" }}
+            style={{
+              backgroundColor: rows.status == "Pending" ? "red" : "red",
+              color: "white",
+            }}
           />
         </div>
       ),

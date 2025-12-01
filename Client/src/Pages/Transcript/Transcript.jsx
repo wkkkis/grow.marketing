@@ -1,19 +1,24 @@
 import React, { useEffect } from "react";
-import Topbar from "./Topbar";
-import { useDispatch, useSelector } from "react-redux";
-import { IconButton, Tooltip } from "@mui/material";
-import { getTranscripts } from "../../redux/action/transcript";
-import Table from "../../Components/Table/Table";
-import { PiDownloadSimpleLight, PiTrashLight } from "react-icons/pi";
-import DeleteTranscript from "./DeleteTranscript";
 import { useNavigate } from "react-router-dom";
-import { getTranscriptReducer } from "../../redux/reducer/transcript";
+import { useDispatch, useSelector } from "react-redux";
+import { PiDownloadSimpleLight, PiTrashLight } from "react-icons/pi";
+import { Tooltip } from "@mui/material";
+
+import DeleteTranscript from "./DeleteTranscript";
+import Topbar from "./Topbar";
+
+import Table from "@/Components/Table/Table";
+
+import { getTranscriptReducer } from "@/redux/reducer/transcript";
+import { getTranscripts } from "@/redux/action/transcript";
 
 const Transcript = () => {
   //////////////////////////////// VARIABLES /////////////////////////////////
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { transcripts, isFetching, error } = useSelector((state) => state.transcript);
+  const { transcripts, isFetching, error } = useSelector(
+    (state) => state.transcript
+  );
 
   const columns = [
     {
@@ -34,7 +39,9 @@ const Transcript = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row?.employeeName}</span>
+          <span className="font-primary capitalize">
+            {params.row?.employeeName}
+          </span>
         </Tooltip>
       ),
     },
@@ -45,7 +52,9 @@ const Transcript = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row?.designation}</span>
+          <span className="font-primary capitalize">
+            {params.row?.designation}
+          </span>
         </Tooltip>
       ),
     },
@@ -67,7 +76,9 @@ const Transcript = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">Rs. {params.row?.totalSalary}</span>
+          <span className="font-primary capitalize">
+            Rs. {params.row?.totalSalary}
+          </span>
         </Tooltip>
       ),
     },
@@ -78,7 +89,9 @@ const Transcript = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">{params.row?.salaryMonth}</span>
+          <span className="font-primary capitalize">
+            {params.row?.salaryMonth}
+          </span>
         </Tooltip>
       ),
     },
@@ -89,7 +102,9 @@ const Transcript = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
-          <span className="font-primary capitalize">Rs. {params.row?.netSalary}</span>
+          <span className="font-primary capitalize">
+            Rs. {params.row?.netSalary}
+          </span>
         </Tooltip>
       ),
     },
@@ -136,7 +151,7 @@ const Transcript = () => {
   };
 
   const handleDownload = (transcript) => {
-    dispatch(getTranscriptReducer(transcript))
+    dispatch(getTranscriptReducer(transcript));
     navigate("/download/transcript");
   };
 
