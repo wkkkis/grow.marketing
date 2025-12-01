@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { MenuItem, menuItemClasses } from "@mui/base";
-import { styled, Tooltip } from "@mui/material";
-import { PiTrashLight } from "react-icons/pi";
+import { PiTrashLight, PiShieldCheck } from "react-icons/pi";
 import { Add } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
 import { CiEdit } from "react-icons/ci";
 
+import IntegrityHistory from "./IntegrityHistory";
 import CreateClient from "./CreateClient";
 import EditClient from "./EditClient";
 import DeleteClient from "./Delete";
@@ -18,92 +18,13 @@ import { Table } from "@/Components";
 import { getEmployeeClients, getClients } from "@/redux/action/user";
 import { getUserReducer } from "@/redux/reducer/user";
 
-const blue = {
-  100: "#DAECFF",
-  200: "#99CCF3",
-  400: "#3399FF",
-  500: "#007FFF",
-  600: "#0072E5",
-  900: "#003A75",
-};
-
-const grey = {
-  50: "#f6f8fa",
-  100: "#eaeef2",
-  200: "#d0d7de",
-  300: "#afb8c1",
-  400: "#8c959f",
-  500: "#6e7781",
-  600: "#57606a",
-  700: "#424a53",
-  800: "#32383f",
-  900: "#24292f",
-};
-
-const StyledListbox = styled("ul")(
-  ({ theme }) => `
-      font-family: IBM Plex Sans, sans-serif;
-      font-size: 0.875rem;
-      box-sizing: border-box;
-      transition:all;
-      padding: 10px;
-      margin: 12px 0;
-      width: auto;
-      border-radius: 12px;
-      overflow: auto;
-      outline: 0px;
-      background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${
-        theme.palette.mode === "dark" ? grey[700] : grey[200]
-      };
-      color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${
-        theme.palette.mode === "dark" ? grey[900] : grey[200]
-      };
-      z-index: 1;
-      `
-);
-
-const StyledMenuItem = styled(MenuItem)(
-  ({ theme }) => `
-      list-style: none;
-      padding: 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      user-select: none;
-      &:last-of-type {
-        border-bottom: none;
-      }
-    
-      &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${
-          theme.palette.mode === "dark" ? blue[600] : blue[200]
-        };
-        background-color: ${
-          theme.palette.mode === "dark" ? grey[800] : grey[100]
-        };
-        color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      }
-    
-      &.${menuItemClasses.disabled} {
-        color: ${theme.palette.mode === "dark" ? grey[700] : grey[400]};
-      }
-    
-      &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${
-          theme.palette.mode === "dark" ? grey[800] : grey[100]
-        };
-        color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      }
-      `
-);
-
 const Clients = () => {
   ////////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
   const { clients, isFetching, error, loggedUser } = useSelector(
     (state) => state.user
   );
+
   const columns = [
     {
       field: "uid",
@@ -161,6 +82,12 @@ const Clients = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px]">
+          <Tooltip placement="top" title="View Integrity History" arrow>
+            <PiShieldCheck
+              onClick={() => handleOpenIntegrityModal(params.row)}
+              className="cursor-pointer text-blue-500 text-[23px] hover:text-blue-600"
+            />
+          </Tooltip>
           <Tooltip placement="top" title="Edit" arrow>
             <CiEdit
               onClick={() => handleOpenEditModal(params.row)}
@@ -184,7 +111,9 @@ const Clients = () => {
   const [openCreateModal, setOpenCreateModal] = useState(false);
   const [openEditModal, setOpenEditModal] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [openIntegrityModal, setOpenIntegrityModal] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState("");
+  const [selectedClient, setSelectedClient] = useState(null);
   const [openFilters, setOpenFilters] = useState("");
   const [openUser, setOpenUser] = useState(false);
 
@@ -210,6 +139,10 @@ const Clients = () => {
     setSelectedUserId(userId);
     setOpenDeleteModal(true);
   };
+  const handleOpenIntegrityModal = (client) => {
+    setSelectedClient(client);
+    setOpenIntegrityModal(true);
+  };
 
   return (
     <div className="w-full">
@@ -223,6 +156,11 @@ const Clients = () => {
         open={openDeleteModal}
         setOpen={setOpenDeleteModal}
         userId={selectedUserId}
+      />
+      <IntegrityHistory
+        open={openIntegrityModal}
+        setOpen={setOpenIntegrityModal}
+        client={selectedClient}
       />
       <Filter open={openFilters} setOpen={setOpenFilters} />
       <User open={openUser} setOpen={setOpenUser} />

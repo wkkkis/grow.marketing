@@ -65,6 +65,12 @@ export const updateClient = (clientId, clientData) =>
   API.put(`/user/update/client/${clientId}`, clientData);
 export const deleteUser = (userId) => API.delete(`/user/delete/${userId}`);
 
+// CLIENT INTEGRITY / HASH HISTORY
+export const getClientHashes = (clientId) =>
+  API.get(`/user/${clientId}/hashes`);
+export const verifyClientHash = (clientId, hash) =>
+  API.get(`/user/${clientId}/hashes/verify?hash=${encodeURIComponent(hash)}`);
+
 // TASK
 export const getTasks = () => API.get(`/task/get/all`);
 export const getTask = (taskId) => API.get(`/task/get/single/${taskId}`);
