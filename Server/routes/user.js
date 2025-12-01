@@ -1,5 +1,5 @@
 import express from 'express'
-import { getUsers, getUser, getEmployeeClients,filterUser, createClient, createEmployee, updateRole, updateUser, deleteUser, getClients, getEmployees, deleteWholeCollection } from '../controllers/user.js'
+import { getUsers, getUser, getEmployeeClients, filterUser, createClient, createEmployee, updateRole, updateUser, updateClient, deleteUser, getClients, getEmployees, deleteWholeCollection } from '../controllers/user.js'
 import { verifyManager, verifyEmployee, verifyToken, verifySuperAdmin } from '../middleware/auth.js'
 import { createError } from '../utils/error.js'
 
@@ -30,6 +30,7 @@ router.post('/create/employee', verifyToken, verifyManager, createEmployee)
 // PUT
 router.put('/update-role/:userId', verifyToken, verifyManager, updateRole)
 router.put('/update/:userId', verifyToken, verifySuperAdmin, updateUser)
+router.put('/update/client/:userId', verifyToken, verifyEmployee, updateClient)
 
 // DELETE
 router.delete('/delete/:userId', verifyToken, verifySuperAdmin, deleteUser)

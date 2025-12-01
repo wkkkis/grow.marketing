@@ -146,12 +146,13 @@ export const getUser = (userId) => async (dispatch) => {
         dispatch(error(err.message))
     }
 }
-export const createClient = (clientData) => async (dispatch) => {
+export const createClient = (clientData, setOpen) => async (dispatch) => {
     try {
         dispatch(start())
         const { data } = await api.createClient(clientData)
         dispatch(createClientReducer(data.result))
-        navigate('/clients')
+        toast.success('Client created successfully')
+        if (setOpen) setOpen(false)
         dispatch(end())
     } catch (err) {
         const message = err?.response?.data?.message || err?.message || "Something went wrong"
@@ -190,6 +191,20 @@ export const updateUser = (userId, userData, role) => async (dispatch) => {
         dispatch(start())
         const { data } = await api.updateUser(userId, userData)
         dispatch(updateUserReducer(data.result))
+        dispatch(end())
+    } catch (err) {
+        const message = err?.response?.data?.message || err?.message || "Something went wrong"
+        toast.error(message)
+        dispatch(error(err.message))
+    }
+}
+export const updateClient = (clientId, clientData, setOpen) => async (dispatch) => {
+    try {
+        dispatch(start())
+        const { data } = await api.updateClient(clientId, clientData)
+        dispatch(updateUserReducer(data.result))
+        toast.success('Client updated successfully')
+        if (setOpen) setOpen(false)
         dispatch(end())
     } catch (err) {
         const message = err?.response?.data?.message || err?.message || "Something went wrong"

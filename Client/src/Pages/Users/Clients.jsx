@@ -2,17 +2,18 @@ import React, { useEffect, useState } from "react";
 import Topbar from "./Topbar";
 import { Table } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
 import { getClients, getEmployeeClients } from "../../redux/action/user";
-import { getClientsReducer, getUserReducer } from "../../redux/reducer/user";
+import { getUserReducer } from "../../redux/reducer/user";
 import { Tooltip, styled } from "@mui/material";
-import { PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
+import { PiTrashLight } from "react-icons/pi";
 import { CiEdit } from "react-icons/ci";
 import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
 import Filter from "./Filter";
 import User from "./User";
 import DeleteClient from "./Delete";
+import CreateClient from "./CreateClient";
+import EditClient from "./EditClient";
+import { Add } from "@mui/icons-material";
 
 const blue = {
   100: "#DAECFF",
@@ -139,22 +140,27 @@ const Clients = () => {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px]">
-          {
-            loggedUser?.role != 'employee' &&
+          <Tooltip placement="top" title="Edit" arrow>
+            <CiEdit
+              onClick={() => handleOpenEditModal(params.row)}
+              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+            />
+          </Tooltip>
+          {loggedUser?.role != "employee" && (
             <Tooltip placement="top" title="Delete" arrow>
-              {" "}
               <PiTrashLight
                 onClick={() => handleOpenDeleteModal(params.row._id)}
                 className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
               />
             </Tooltip>
-          }
+          )}
         </div>
       ),
     },
   ];
 
   ////////////////////////////////////// STATES ////////////////////////////////////////
+  const [openCreateModal, setOpenCreateModal] = useState(false);
   const [openEditModal, setOpenEditModal] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState("");
@@ -163,19 +169,20 @@ const Clients = () => {
 
   ////////////////////////////////////// USE EFFECTS ////////////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeClients())
-      :
-      dispatch(getClients());
+    loggedUser.role == "employee"
+      ? dispatch(getEmployeeClients())
+      : dispatch(getClients());
   }, []);
 
   ////////////////////////////////////// FUNCTIONS //////////////////////////////////////////
   const handleClickOpen = () => {
     setOpenUser(true);
   };
-  const handleOpenEditModal = (employee) => {
-    dispatch(getUserReducer(employee));
+  const handleOpenCreateModal = () => {
+    setOpenCreateModal(true);
+  };
+  const handleOpenEditModal = (client) => {
+    dispatch(getUserReducer(client));
     setOpenEditModal(true);
   };
   const handleOpenDeleteModal = (userId) => {
@@ -185,12 +192,24 @@ const Clients = () => {
 
   return (
     <div className="w-full">
-
+      <CreateClient open={openCreateModal} setOpen={setOpenCreateModal} scroll="paper" />
+      <EditClient open={openEditModal} setOpen={setOpenEditModal} />
       <DeleteClient open={openDeleteModal} setOpen={setOpenDeleteModal} userId={selectedUserId} />
       <Filter open={openFilters} setOpen={setOpenFilters} />
       <User open={openUser} setOpen={setOpenUser} />
 
-      <Topbar />
+      <div className="flex justify-between items-center mb-5">
+        <Topbar />
+        <Tooltip title="Add New Client" placement="top" arrow>
+          <button
+            onClick={handleOpenCreateModal}
+            className="bg-primary-red hover:bg-red-400 transition-all text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-xl"
+          >
+            <Add />
+          </button>
+        </Tooltip>
+      </div>
+      
       <Table
         rows={clients}
         columns={columns}

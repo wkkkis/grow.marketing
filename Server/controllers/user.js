@@ -169,6 +169,34 @@ export const updateUser = async (req, res, next) => {
     }
 }
 
+export const updateClient = async (req, res, next) => {
+    try {
+        const { userId } = req.params
+        const findedClient = await User.findById(userId)
+        
+        if (!findedClient) return next(createError(400, 'Client not found'))
+        if (findedClient.role !== 'client') return next(createError(400, 'User is not a client'))
+
+        // Check if email is being changed and if it already exists
+        if (req.body.email && req.body.email !== findedClient.email) {
+            const existingEmail = await User.findOne({ email: req.body.email, _id: { $ne: userId } })
+            if (existingEmail) return next(createError(400, 'Email already exists'))
+        }
+
+        const { _id, role, password, ...body } = req.body
+        const updatedClient = await User.findByIdAndUpdate(
+            userId, 
+            { $set: { ...body, role: 'client' } }, 
+            { new: true }
+        )
+        
+        res.status(200).json({ result: updatedClient, message: 'Client updated successfully', success: true })
+
+    } catch (err) {
+        next(createError(500, err.message))
+    }
+}
+
 export const deleteUser = async (req, res, next) => {
     try {
         const { userId } = req.params

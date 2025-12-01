@@ -106,14 +106,22 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
   /////////////////////////////////////////// STATES ////////////////////////////////////////////////
   const [date, setDate] = useState(new Date());
   const [openPasswordChange, setOpenPasswordChange] = useState(false);
+  const [userTimezone, setUserTimezone] = useState("");
 
   /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
+  useEffect(() => {
+    // Get user's timezone from browser
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    setUserTimezone(timezone);
+  }, []);
+
   useEffect(() => {
     var timer = setInterval(() => setDate(new Date()), 1000);
     return function cleanup() {
       clearInterval(timer);
     };
   });
+
   useEffect(() => {
     dispatch(getNotifications());
     dispatch(getTasks());
@@ -143,10 +151,13 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
               )}`}>
               <PiList className="text-[25px]" />
             </IconButton>
-            <div>
+            <div className="flex flex-col">
               <p className="text-sky-400 text-xl gap-1 flex items-center">
                 <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()}
               </p>
+              {userTimezone && (
+                <span className="text-xs text-gray-500 ml-8">{userTimezone}</span>
+              )}
             </div>
           </div>
 
