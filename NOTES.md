@@ -352,3 +352,261 @@ PUT /api/v1/user/update/client/:userId
 - `Server/routes/user.js` - Added updateClient route
 - `Server/package.json` - Added test dependencies
 - `Client/package.json` - Added Playwright
+
+---
+
+## Backend Engineer Assessment
+
+### Overview
+
+This section documents the Backend Engineer specific implementation focusing on Client API with robust validation, model enhancements, and automated testing.
+
+### New Client API Endpoints
+
+A dedicated `/api/v1/clients` route provides full CRUD operations with robust validation:
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/v1/clients` | List all clients (with pagination) | Employee+ |
+| GET | `/api/v1/clients/:id` | Get single client by ID | Employee+ |
+| POST | `/api/v1/clients` | Create new client | Employee+ |
+| PUT | `/api/v1/clients/:id` | Full update client | Employee+ |
+| PATCH | `/api/v1/clients/:id` | Partial update client | Employee+ |
+| DELETE | `/api/v1/clients/:id` | Delete client | Manager+ |
+| GET | `/api/v1/clients/:id/hashes` | Get integrity hash history | Employee+ |
+
+### Request/Response Examples
+
+#### Create Client
+
+```http
+POST /api/v1/clients
+Content-Type: application/json
+authtoken: <jwt_token>
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "phone": "1234567890",
+  "city": "New York",
+  "CNIC": "12345-1234567-1"
+}
+```
+
+**Success Response (201):**
+
+```json
+{
+  "success": true,
+  "message": "Client created successfully",
+  "result": {
+    "_id": "...",
+    "firstName": "John",
+    "lastName": "Doe",
+    "username": "johndoe",
+    "email": "john@example.com",
+    "phone": "1234567890",
+    "city": "New York",
+    "CNIC": "12345-1234567-1",
+    "role": "client",
+    "uid": "ABC123",
+    "isActive": true,
+    "createdAt": "...",
+    "updatedAt": "..."
+  }
+}
+```
+
+**Validation Error Response (400):**
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "firstName": "First name is required",
+    "email": "Email must be a valid email address"
+  }
+}
+```
+
+#### Update Client
+
+```http
+PUT /api/v1/clients/:id
+Content-Type: application/json
+authtoken: <jwt_token>
+
+{
+  "firstName": "Jane",
+  "city": "Los Angeles"
+}
+```
+
+**Not Found Response (404):**
+
+```json
+{
+  "success": false,
+  "message": "Client not found"
+}
+```
+
+### Validation Rules
+
+| Field | Required | Rules |
+|-------|----------|-------|
+| firstName | Yes (create) | 2-50 chars, letters only |
+| lastName | Yes (create) | 2-50 chars, letters only |
+| username | Yes (create) | 3-30 chars, alphanumeric + underscore, unique |
+| phone | Yes (create) | 10-20 digits, unique |
+| email | No | Valid email format, unique if provided |
+| city | No | 2-100 chars, letters only |
+| CNIC | No | Numbers and dashes only |
+
+### User Model Enhancements
+
+The User model (`Server/models/user.js`) has been enhanced with:
+
+#### Indexes
+
+```javascript
+// Efficient email lookups (unique for non-empty values)
+{ email: 1 } - unique, sparse
+
+// Username and phone must be unique
+{ username: 1 } - unique
+{ phone: 1 } - unique
+
+// Role-based filtering
+{ role: 1 }
+
+// Sorted client listings
+{ role: 1, createdAt: -1 }
+```
+
+#### Audit Logging Hooks
+
+Mongoose middleware logs all CRUD operations:
+
+```json
+{
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "event": "USER_CREATED",
+  "model": "User",
+  "userId": "...",
+  "role": "client",
+  "username": "johndoe"
+}
+```
+
+Events logged:
+- `USER_CREATED` - New user created
+- `USER_SAVED` - User saved successfully
+- `USER_UPDATE_INITIATED` - Update started
+- `USER_UPDATED` - Update completed
+- `USER_DELETE_INITIATED` - Delete started
+- `USER_DELETED` - Delete completed
+
+### Running Tests
+
+```bash
+cd Server
+
+# Run all tests
+npm test
+
+# Run only client API tests
+npm run test:client
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+**Test Coverage:**
+
+- ✅ GET /api/v1/clients - List clients with pagination
+- ✅ GET /api/v1/clients/:id - Get single client
+- ✅ POST /api/v1/clients - Create client (success + validation errors)
+- ✅ PUT /api/v1/clients/:id - Update client (success + not found + validation)
+- ✅ PATCH /api/v1/clients/:id - Partial update
+- ✅ DELETE /api/v1/clients/:id - Delete client
+- ✅ Validation logic tests for all field formats
+- ✅ Duplicate detection (email, username, phone)
+- ✅ Invalid ObjectId handling
+
+### Seed Script
+
+Use the seed script to populate demo client data:
+
+```bash
+cd Server
+
+# Seed sample clients
+npm run seed
+
+# Clear existing clients and reseed
+npm run seed:clear
+
+# Show help
+node scripts/seedClients.js --help
+```
+
+**Sample Output:**
+
+```
+═══════════════════════════════════════════════
+        GrowMarketing Client Seed Script
+═══════════════════════════════════════════════
+
+📡 Connecting to MongoDB...
+✅ Connected to MongoDB successfully
+
+🌱 Seeding 10 client(s)...
+
+   ✅ Created: John Doe (johndoe)
+   ✅ Created: Jane Smith (janesmith)
+   ...
+
+════════════════════════════════════════════════
+                    SUMMARY
+════════════════════════════════════════════════
+   ✅ Successfully created: 10
+   ❌ Failed/Skipped:       0
+════════════════════════════════════════════════
+
+📋 Current clients in database:
+
+   ID                         | Name                | Username        | Email
+   ----------------------------------------------------------------------------------
+   507f1f77bcf86cd799439011   | John Doe            | johndoe         | john.doe@example.com
+   ...
+
+✨ Seed script completed successfully!
+```
+
+### New Files (Backend Engineer)
+
+```
+Server/
+├── controllers/
+│   └── client.js              # Dedicated client controller
+├── routes/
+│   └── client.js              # Client API routes
+├── middleware/
+│   └── validation.js          # Validation middleware
+├── scripts/
+│   └── seedClients.js         # Database seed script
+├── __tests__/
+│   └── client.test.js         # Client API tests
+└── models/
+    └── user.js                # Enhanced with indexes & hooks
+```
+
+### Modified Files (Backend Engineer)
+
+- `Server/index.js` - Added client routes
+- `Server/package.json` - Added seed scripts
+- `Server/env.example` - Added TEST_MONGODB_URL
